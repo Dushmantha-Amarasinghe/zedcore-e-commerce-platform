@@ -1,3 +1,16 @@
 Process/config.php
 .local/
 *.log
+
+ProductPic/*
+!ProductPic/.gitkeep
+!ProductPic/slides/
+ProductPic/slides/*
+!ProductPic/slides/slide1.png
+!ProductPic/slides/slide2.png
+!ProductPic/slides/slide3.png
+!ProductPic/shopMsgImg/
+ProductPic/shopMsgImg/*
+!ProductPic/shopMsgImg/.gitkeep
+profilepic/changed/*
+!profilepic/changed/.gitkeep
