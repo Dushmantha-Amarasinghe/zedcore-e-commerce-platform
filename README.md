@@ -12,6 +12,18 @@ An online shop built with PHP, MySQL and JavaScript. Buyers search products, use
 ![Semantic UI](https://img.shields.io/badge/Semantic_UI-35BDB2?logo=semanticuireact&logoColor=white)
 ![PHPMailer](https://img.shields.io/badge/PHPMailer-4F5B93?logo=php&logoColor=white)
 
+## Screenshots
+
+![Home](docs/home.png)
+
+![Product](docs/product.png)
+
+![Cart](docs/cart.png)
+
+![Admin panel](docs/admin.png)
+
+The screenshots use made up sample data and generated placeholder images.
+
 ## What it does
 
 - Sign up, sign in and password reset with an emailed code
@@ -24,17 +36,15 @@ An online shop built with PHP, MySQL and JavaScript. Buyers search products, use
 
 ## Setup
 
-Runs on PHP 8.3 with MySQL 8.
+Runs on PHP 8.2 or newer with MySQL 8.
 
-1. Put the folder in your web server's root and name it `project` (`htdocs` in XAMPP). The links in the emails use that name.
+1. Put the folder in your web server's root and name it `project` (`htdocs` in XAMPP). The payment return links use that name.
 
-2. Import `database/zedcore.sql`, then `database/starter-data.sql`. They contain the tables and a few fixed lookup rows (gender, status, months, admin permissions), no user data. If you already have a database from an older version, do not import; run `database/security-migration.sql` on it instead.
+2. Import `database/zedcore.sql`, then `database/starter-data.sql`. They contain the tables and the fixed lookup rows the shop needs (gender, status, months, product conditions, provinces, districts, a few cities, delivery fees, admin and seller permissions), no user data. The cities and delivery fees are samples, change them to suit. If you already have a database from an older version, do not import; run `database/security-migration.sql` on it instead.
 
-3. Copy `Process/config.example.php` to `Process/config.php` and enter your database details.
+3. Copy `Process/config.example.php` to `Process/config.php` and fill it in: the database, your SMTP account for sending mail (admin sign-in sends an email, so it needs working SMTP), `base_url` for the links in emails and `support_email` for the admin who answers the chat.
 
-4. Enter your SMTP details in the files that send mail: `Process/addAdminProcess.php`, `Process/adminCodeVeri.php`, `Process/changeOrderStatus.php`, `Process/forgotPassword.php`, `Process/resetPasswordSendProcess.php` and `Process/saveInvoiceProcess.php`. Admin sign-in sends an email, so it needs working SMTP.
-
-5. Create the first admin. Make a password hash:
+4. Create the first admin. Make a password hash:
 
    ```
    php -r "echo password_hash('your-password', PASSWORD_DEFAULT);"
@@ -51,14 +61,17 @@ Runs on PHP 8.3 with MySQL 8.
    ('you@example.com', 6), ('you@example.com', 7), ('you@example.com', 8), ('you@example.com', 9);
    ```
 
-6. Open `http://localhost/project/index.php`. The admin login is `adminlogin.php`.
+   The chat stores messages against customer accounts, so also sign up once on the site with the `support_email` address.
 
-`ProductPic/` and `profilepic/` must be writable for image uploads.
+5. Open `http://localhost/project/index.php`. The admin login is `adminlogin.php`.
+
+`ProductPic/` and `profilepic/changed/` must be writable for image uploads.
 
 ## Tests
 
 ```
 php tests/passwords_test.php
+php tests/escape_test.php
 ```
 
 ## License
