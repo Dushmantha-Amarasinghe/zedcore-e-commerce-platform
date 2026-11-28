@@ -70,18 +70,18 @@ for ($i = 0; $i < $content_rs->num_rows; $i++) {
 
 
                 <?php
-                $smartPhone_rs = Database::search("SELECT * FROM `product` INNER JOIN category ON product.category_cat_id = category.cat_id WHERE `category_cat_id` = '" . $content["cat_id"] . "' LIMIT 8");
+                $smartPhone_rs = Database::searchP("SELECT * FROM `product` INNER JOIN category ON product.category_cat_id = category.cat_id WHERE `category_cat_id` = ? LIMIT 8", "s", [$content["cat_id"]]);
                 for ($x = 0; $x < $smartPhone_rs->num_rows; $x++) {
                     $smartPhone_data = $smartPhone_rs->fetch_assoc();
 
-                    $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $smartPhone_data["id"] . "'");
+                    $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$smartPhone_data["id"]]);
                     $product_img_data = $product_img_rs->fetch_assoc();
 
 
                     if ($smartPhone_data["status_status_id"] == 1 && $smartPhone_data["admin_status"] == 1) {
 
-                        $total_reviews = Database::search("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = '" . $smartPhone_data['id'] . "' ORDER BY `review_id` DESC");
-                        $onebyoneStar = Database::search("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = '" . $smartPhone_data['id'] . "' GROUP BY `stars` ORDER BY `stars` DESC");
+                        $total_reviews = Database::searchP("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = ? ORDER BY `review_id` DESC", "s", [$smartPhone_data['id']]);
+                        $onebyoneStar = Database::searchP("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = ? GROUP BY `stars` ORDER BY `stars` DESC", "s", [$smartPhone_data['id']]);
                         $totalScore = 0;
                         $totalreviewCount = 0;
                         $overallRating = 0;
@@ -119,7 +119,7 @@ for ($i = 0; $i < $content_rs->num_rows; $i++) {
                                             <div style="display: flex;">
                                                 <?php
                                                 if (isset($_SESSION["u"])) {
-                                                    $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $user_full_details["email"] . "' AND `wish_p_id` = '" . $smartPhone_data["id"] . "'");
+                                                    $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$user_full_details["email"], $smartPhone_data["id"]]);
 
                                                     if ($user_wish_rs->num_rows == 0) {
                                                 ?>
@@ -187,7 +187,7 @@ for ($i = 0; $i < $content_rs->num_rows; $i++) {
                                             <div style="display: flex;">
                                                 <?php
                                                 if (isset($_SESSION["u"])) {
-                                                    $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $user_full_details["email"] . "' AND `wish_p_id` = '" . $smartPhone_data["id"] . "'");
+                                                    $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$user_full_details["email"], $smartPhone_data["id"]]);
 
                                                     if ($user_wish_rs->num_rows == 0) {
                                                 ?>

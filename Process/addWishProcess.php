@@ -10,21 +10,21 @@ if (isset($_SESSION["u"])) {
 
     $wid = $_GET["wid"];
 
-    $user_rs = Database::search("SELECT  * FROM `user` WHERE `email` = '" . $email . "'");
+    $user_rs = Database::searchP("SELECT  * FROM `user` WHERE `email` = ?", "s", [$email]);
     if ($user_rs->num_rows == 1) {
 
-        $product_rs = Database::search("SELECT * FROM `product` WHERE  `id`='" . $wid . "' ");
+        $product_rs = Database::searchP("SELECT * FROM `product` WHERE  `id`=? ", "s", [$wid]);
 
         if ($product_rs->num_rows == 1) {  //if product exist in database 
 
-            $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $email . "' AND `wish_p_id` = '" . $wid . "'");
+            $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$email, $wid]);
 
             
             if ($user_wish_rs->num_rows == 0) { // if the product new to wishlist
-                Database::iud("INSERT INTO `wishlist` (`userwish_id`,`wish_p_id`) VALUES ('".$email."','".$wid."')");
+                Database::iudP("INSERT INTO `wishlist` (`userwish_id`,`wish_p_id`) VALUES (?,?)", "ss", [$email, $wid]);
                 echo ("success");
             }else if ($user_wish_rs->num_rows == 1) { // if the product already on the wishlist remove it
-                Database::iud("DELETE FROM `wishlist` WHERE `userwish_id` = '".$email."' AND `wish_p_id` = '".$wid."'");
+                Database::iudP("DELETE FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$email, $wid]);
                 echo ("remove");
             }else if ($user_wish_rs->num_rows > 1) { // if the product already on the wishlist remove it
                 echo ("something");

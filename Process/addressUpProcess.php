@@ -26,15 +26,15 @@ if (isset($_SESSION["u"])) {
         echo ("Please enter the zip code!");
     } else {
 
-        $preData_rs = Database::search("SELECT * FROM `user_has_address` WHERE `user_email` = '" . $email . "'");
+        $preData_rs = Database::searchP("SELECT * FROM `user_has_address` WHERE `user_email` = ?", "s", [$email]);
 
         if ($preData_rs->num_rows == 1) {
             //update user address information
-            Database::iud("UPDATE `user_has_address` SET `city_city_id` = '" . $city . "' , `line1` = '" . $address1 . "' , `postal_code` = '" . $zipcode . "' WHERE `user_email` = '" . $email . "'");
+            Database::iudP("UPDATE `user_has_address` SET `city_city_id` = ? , `line1` = ? , `postal_code` = ? WHERE `user_email` = ?", "ssss", [$city, $address1, $zipcode, $email]);
             echo ("success");
         } else if ($preData_rs->num_rows == 0) {
             //insert new user address information
-            Database::iud("INSERT INTO `user_has_address` (`user_email` , `city_city_id`, `line1` , `postal_code`) VALUES ('" . $email . "' , '" . $city . "' , '" . $address1 . "' , '" . $zipcode . "') ");
+            Database::iudP("INSERT INTO `user_has_address` (`user_email` , `city_city_id`, `line1` , `postal_code`) VALUES (? , ? , ? , ?) ", "ssss", [$email, $city, $address1, $zipcode]);
             echo ("success");
         } else {
             die("Error: More than one record found! Please contact support for assistance.");

@@ -3,13 +3,13 @@ session_start();
 include "connection.php";
 
 if (isset($_SESSION["admin"])) {
-    $permissionValidation = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "' AND `cat_id` = '9'");
+    $permissionValidation = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ? AND `cat_id` = '9'", "s", [$_SESSION["admin"]["admin_id"]]);
     if ($permissionValidation->num_rows  == 1) {
         $img1 = "";
         $img2 = "";
         $img3 = "";
         if (isset($_POST["id"]) && !empty($_POST["id"])) {
-            $id_verify = Database::search("SELECT * FROM `home_content_manage` WHERE `category_id`='" . $_POST["id"] . "'");
+            $id_verify = Database::searchP("SELECT * FROM `home_content_manage` WHERE `category_id`=?", "s", [$_POST["id"]]);
             if ($id_verify->num_rows == 1) {
                 $oldImgs = $id_verify->fetch_assoc();
                 $allowed_extentions = array("image/jpeg", "image/jpg", "image/png", "image/svg+xml");
@@ -111,7 +111,7 @@ if (isset($_SESSION["admin"])) {
                     }
                 }
 
-                Database::iud("UPDATE `home_content_manage` SET `img1`='$img1',`img2`='$img2',`img3`='$img3' WHERE `category_id`='" . $oldImgs["category_id"] . "'");
+                Database::iudP("UPDATE `home_content_manage` SET `img1`=?,`img2`=?,`img3`=? WHERE `category_id`=?", "ssss", [$img1, $img2, $img3, $oldImgs["category_id"]]);
                 echo ("success");
             } else {
                 echo "Category Not found!";

@@ -20,21 +20,21 @@
         }
 
 
-        $user_all_pro_rs = Database::search("SELECT * FROM `product` WHERE `user_email` = '" . $user_ses["email"] . "'");
+        $user_all_pro_rs = Database::searchP("SELECT * FROM `product` WHERE `user_email` = ?", "s", [$user_ses["email"]]);
         $user_all_pro_num = $user_all_pro_rs->num_rows;
 
         $results_per_page = 8;
         $number_of_pages = ceil($user_all_pro_num / $results_per_page);
 
         $page_results = ($pageno - 1) * $results_per_page;
-        $user_product_rs = Database::search("SELECT * FROM `product` WHERE `user_email` = '" . $user_ses["email"] . "' LIMIT " . $results_per_page . " OFFSET " . $page_results . "");
+        $user_product_rs = Database::searchP("SELECT * FROM `product` WHERE `user_email` = ? LIMIT ? OFFSET ?", "sii", [$user_ses["email"], (int)$results_per_page, (int)$page_results]);
 
 
         if ($user_product_rs->num_rows > 0) {
             for ($x = 0; $x < $user_product_rs->num_rows; $x++) {
                 $user_product_data = $user_product_rs->fetch_assoc();
 
-                $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $user_product_data["id"] . "'");
+                $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$user_product_data["id"]]);
                 $product_img_data = $product_img_rs->fetch_assoc();
 
                 if ($user_product_data["admin_status"] == 1) {
@@ -50,7 +50,7 @@
                                     <span class=" fontSize1"><?php echo $user_product_data["title"]; ?></span>
                                     <div class="meta">
                                         <?php
-                                        $date_rs = Database::search("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = '" . $user_product_data["id"] . "';");
+                                        $date_rs = Database::searchP("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = ?;", "s", [$user_product_data["id"]]);
                                         $date = $date_rs->fetch_assoc();
                                         ?>
                                         <span class="date fontSize2">Added on <?php echo $date["dateonly"] ?></span>
@@ -82,7 +82,7 @@
                                     <span class=" fontSize1" style="color: rgb(151, 151, 151);"><?php echo $user_product_data["title"]; ?></span>
                                     <div class="meta">
                                         <?php
-                                        $date_rs = Database::search("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = '" . $user_product_data["id"] . "';");
+                                        $date_rs = Database::searchP("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = ?;", "s", [$user_product_data["id"]]);
                                         $date = $date_rs->fetch_assoc();
                                         ?>
                                         <span class="date fontSize2">Added on <?php echo $date["dateonly"] ?></span>
@@ -116,7 +116,7 @@
                                 <span class=" fontSize1" style="color: rgb(151, 151, 151);"><?php echo $user_product_data["title"]; ?></span>
                                 <div class="meta">
                                     <?php
-                                    $date_rs = Database::search("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = '" . $user_product_data["id"] . "';");
+                                    $date_rs = Database::searchP("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = ?;", "s", [$user_product_data["id"]]);
                                     $date = $date_rs->fetch_assoc();
                                     ?>
                                     <span class="date fontSize2">Added on <?php echo $date["dateonly"] ?></span>

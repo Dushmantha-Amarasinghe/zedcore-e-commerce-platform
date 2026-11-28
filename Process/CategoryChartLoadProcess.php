@@ -3,7 +3,7 @@ session_start();
 include "connection.php";
 
 if (isset($_SESSION["admin"])) {
-    $permissionValidation = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "' AND `cat_id` = '9'");
+    $permissionValidation = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ? AND `cat_id` = '9'", "s", [$_SESSION["admin"]["admin_id"]]);
     if ($permissionValidation->num_rows  == 1) {
 
         $result = Database::search("SELECT COUNT(category.cat_id) AS cat_num, category.cat_name FROM invoice INNER JOIN product ON product.id = invoice.p_invoice_id INNER JOIN category ON category.cat_id = product.category_cat_id GROUP BY category.cat_name");

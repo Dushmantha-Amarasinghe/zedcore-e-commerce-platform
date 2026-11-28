@@ -14,7 +14,7 @@ if (isset($_SESSION["admin"])) {
         $fname = $_POST["fname"];
         $lname = $_POST["lname"];
 
-        $adminDetails_rs = Database::search("SELECT * FROM `admin` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "'");
+        $adminDetails_rs = Database::searchP("SELECT * FROM `admin` WHERE `admin_id` = ?", "s", [$_SESSION["admin"]["admin_id"]]);
         if ($adminDetails_rs->num_rows == 1) {
             $admin = $adminDetails_rs->fetch_assoc();
 
@@ -50,7 +50,7 @@ if (isset($_SESSION["admin"])) {
 
 
 
-            Database::iud("UPDATE `admin` SET `fname` = '$fname', `lname`='$lname', `img`='$direct' WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "'");
+            Database::iudP("UPDATE `admin` SET `fname` = ?, `lname`=?, `img`=? WHERE `admin_id` = ?", "ssss", [$fname, $lname, $direct, $_SESSION["admin"]["admin_id"]]);
             echo "success";
         } else {
             echo "Something went wrong";

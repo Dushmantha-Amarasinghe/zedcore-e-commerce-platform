@@ -4,7 +4,7 @@ session_start();
 include "connection.php";
 
 if (isset($_SESSION["admin"])) {
-    $permissionValidation = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "' AND `cat_id` = '8'");
+    $permissionValidation = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ? AND `cat_id` = '8'", "s", [$_SESSION["admin"]["admin_id"]]);
     if ($permissionValidation->num_rows  == 1) {
 
 
@@ -12,7 +12,7 @@ if (isset($_SESSION["admin"])) {
             $term = $_GET["term"];
             $page = $_GET["page"];
 
-            $invoice_rs = Database::search("SELECT * FROM `invoice` INNER JOIN `product` ON `invoice`.`p_invoice_id` = `product`.`id` WHERE `title` LIKE '%" . $term . "%' OR `invoice_id` LIKE '%" . $term . "%' OR `order_id` LIKE '%" . $term . "%'");
+            $invoice_rs = Database::searchP("SELECT * FROM `invoice` INNER JOIN `product` ON `invoice`.`p_invoice_id` = `product`.`id` WHERE `title` LIKE ? OR `invoice_id` LIKE ? OR `order_id` LIKE ?", "sss", ["%" . $term . "%", "%" . $term . "%", "%" . $term . "%"]);
             $invoice_num = $invoice_rs->num_rows;
 
             $results_per_page = 9;
@@ -20,7 +20,7 @@ if (isset($_SESSION["admin"])) {
 
             $page_results = ($page - 1) * $results_per_page;
 
-            $result = Database::search("SELECT * FROM `invoice` INNER JOIN `product` ON `invoice`.`p_invoice_id` = `product`.`id` WHERE `title` LIKE '%" . $term . "%' OR `invoice_id` LIKE '%" . $term . "%' OR `order_id` LIKE '%" . $term . "%' ORDER BY `invoice_id` DESC LIMIT " . $results_per_page . " OFFSET " . $page_results . "");
+            $result = Database::searchP("SELECT * FROM `invoice` INNER JOIN `product` ON `invoice`.`p_invoice_id` = `product`.`id` WHERE `title` LIKE ? OR `invoice_id` LIKE ? OR `order_id` LIKE ? ORDER BY `invoice_id` DESC LIMIT ? OFFSET ?", "sssii", ["%" . $term . "%", "%" . $term . "%", "%" . $term . "%", (int)$results_per_page, (int)$page_results]);
             $result_num = $result->num_rows;
 
             if ($result_num != 0) {
@@ -44,9 +44,9 @@ if (isset($_SESSION["admin"])) {
                         <?php
                         for ($x = 0; $x < $result_num; $x++) {
                             $total_product_data = $result->fetch_assoc();
-                            $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $total_product_data["id"] . "'");
+                            $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$total_product_data["id"]]);
                             $product_img_data = $product_img_rs->fetch_assoc();
-                            $user_img_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $total_product_data["in_user_email"] . "'");
+                            $user_img_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$total_product_data["in_user_email"]]);
                             $user_img = $user_img_rs->fetch_assoc();
                             $product_add_date = explode(" ", $total_product_data["date"]);
                         ?>

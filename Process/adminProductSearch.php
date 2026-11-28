@@ -4,7 +4,7 @@ session_start();
 include("connection.php");
 
 if (isset($_SESSION["admin"])) {
-    $permissionValidation = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "' AND `cat_id` = '2'");
+    $permissionValidation = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ? AND `cat_id` = '2'", "s", [$_SESSION["admin"]["admin_id"]]);
     if ($permissionValidation->num_rows  == 1) {
 
 
@@ -13,7 +13,7 @@ if (isset($_SESSION["admin"])) {
             $term = $_GET["term"];
             $page = $_GET["page"];
 
-            $product_rs = Database::search("SELECT * FROM `product` INNER JOIN `shop` ON shop.seller_id = product.user_email WHERE `title` LIKE '%" . $term . "%' OR `id` LIKE '%" . $term . "%' OR `shop_name` LIKE '%" . $term . "%'");
+            $product_rs = Database::searchP("SELECT * FROM `product` INNER JOIN `shop` ON shop.seller_id = product.user_email WHERE `title` LIKE ? OR `id` LIKE ? OR `shop_name` LIKE ?", "sss", ["%" . $term . "%", "%" . $term . "%", "%" . $term . "%"]);
             $product_num = $product_rs->num_rows;
 
             $results_per_page = 9;
@@ -21,7 +21,7 @@ if (isset($_SESSION["admin"])) {
 
             $page_results = ($page - 1) * $results_per_page;
 
-            $result = Database::search("SELECT * FROM `product` INNER JOIN `shop` ON shop.seller_id = product.user_email WHERE `title` LIKE '%" . $term . "%' OR `id` LIKE '%" . $term . "%' OR `shop_name` LIKE '%" . $term . "%' ORDER BY `id` DESC LIMIT " . $results_per_page . " OFFSET " . $page_results . "");
+            $result = Database::searchP("SELECT * FROM `product` INNER JOIN `shop` ON shop.seller_id = product.user_email WHERE `title` LIKE ? OR `id` LIKE ? OR `shop_name` LIKE ? ORDER BY `id` DESC LIMIT ? OFFSET ?", "sssii", ["%" . $term . "%", "%" . $term . "%", "%" . $term . "%", (int)$results_per_page, (int)$page_results]);
             $result_num = $result->num_rows;
 
             if ($result_num != 0) {
@@ -44,7 +44,7 @@ if (isset($_SESSION["admin"])) {
                         <?php
                         for ($x = 0; $x < $result_num; $x++) {
                             $total_product_data = $result->fetch_assoc();
-                            $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $total_product_data["id"] . "'");
+                            $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$total_product_data["id"]]);
                             $product_img_data = $product_img_rs->fetch_assoc();
                             $product_add_date = explode(" ", $total_product_data["datetime_added"]);
                         ?>

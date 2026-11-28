@@ -31,9 +31,9 @@ if (isset($_SESSION["admin"])) {
                 <?php
                 for ($x = 0; $x < $result_num; $x++) {
                     $total_product_data = $result->fetch_assoc();
-                    $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $total_product_data["id"] . "'");
+                    $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$total_product_data["id"]]);
                     $product_img_data = $product_img_rs->fetch_assoc();
-                    $user_img_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $total_product_data["in_user_email"] . "'");
+                    $user_img_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$total_product_data["in_user_email"]]);
                     $user_img = $user_img_rs->fetch_assoc();
                     $product_add_date = explode(" ", $total_product_data["date"]);
                 ?>

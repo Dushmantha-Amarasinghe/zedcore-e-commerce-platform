@@ -15,7 +15,7 @@ if (isset($_SESSION["u"])) {
     $zipcode = $_POST["z"];
     $order_id = $_POST["id"];
 
-    $order_rs = Database::search("SELECT * FROM `invoice_address` WHERE `o_id` = '$order_id' AND `user_id` = '" . $_SESSION["u"]["id"] . "'");
+    $order_rs = Database::searchP("SELECT * FROM `invoice_address` WHERE `o_id` = ? AND `user_id` = ?", "ss", [$order_id, $_SESSION["u"]["id"]]);
 
     if ($order_rs->num_rows == 1) {
 
@@ -33,7 +33,7 @@ if (isset($_SESSION["u"])) {
             echo ("5");
         } else {
 
-            Database::iud("UPDATE `invoice_address` SET `city_city_id` = '$city', `line1` = '$address1', `postal_code` = '$zipcode' WHERE `o_id` = '$order_id' AND `user_id` = '" . $_SESSION["u"]["id"] . "'");
+            Database::iudP("UPDATE `invoice_address` SET `city_city_id` = ?, `line1` = ?, `postal_code` = ? WHERE `o_id` = ? AND `user_id` = ?", "sssss", [$city, $address1, $zipcode, $order_id, $_SESSION["u"]["id"]]);
             echo($address1);
         }
     } else {

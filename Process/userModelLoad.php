@@ -5,10 +5,10 @@ include "connection.php";
 if (isset($_GET["pid"])) {
     $pid = $_GET["pid"];
 
-    $user_rs = Database::search("SELECT * FROM `user` LEFT JOIN `user_has_address` ON `user_has_address`.`user_email` = `user`.`email` WHERE `id` = '" . $pid . "'");
+    $user_rs = Database::searchP("SELECT * FROM `user` LEFT JOIN `user_has_address` ON `user_has_address`.`user_email` = `user`.`email` WHERE `id` = ?", "s", [$pid]);
     $user_data = $user_rs->fetch_assoc();
 
-    $sold_rs = Database::search("SELECT * FROM `invoice` WHERE `in_user_email` = '" . $user_data["email"] . "'");
+    $sold_rs = Database::searchP("SELECT * FROM `invoice` WHERE `in_user_email` = ?", "s", [$user_data["email"]]);
     $sold = $sold_rs->num_rows;
 
     $joined_date = explode(" ",$user_data["joined_date"]);

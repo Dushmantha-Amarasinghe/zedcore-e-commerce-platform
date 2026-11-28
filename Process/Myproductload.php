@@ -17,14 +17,18 @@
 
 
 
-        $query = "SELECT * FROM `product` WHERE `user_email` = '" . $user["email"] . "'";
+        $query = "SELECT * FROM `product` WHERE `user_email` = ?";
+        $queryTypes = "s";
+        $queryParams = [$user["email"]];
 
 
         if (!empty($_POST["pid"])) {
 
             $pid = $_POST["pid"];
 
-            $query .= " AND `id` = '" . $pid . "'";
+            $query .= " AND `id` = ?";
+            $queryTypes .= "s";
+            $queryParams = array_merge($queryParams, [$pid]);;
         } else {
 
 
@@ -69,29 +73,45 @@
 
             if (!empty($searched_Txt)) {
 
-                $query .= " AND `title` LIKE '%" . $searched_Txt . "%'";
+                $query .= " AND `title` LIKE ?";
+                $queryTypes .= "s";
+                $queryParams = array_merge($queryParams, ["%" . $searched_Txt . "%"]);;
             }
 
             if (!empty($minPrice) && !empty($maxPrice)) {
-                $query .= " AND `price` BETWEEN '" . $minPrice . "' AND '" . $maxPrice . "'";
+                $query .= " AND `price` BETWEEN ? AND ?";
+                $queryTypes .= "ss";
+                $queryParams = array_merge($queryParams, [$minPrice, $maxPrice]);;
             } else if (!empty($minPrice)) {
-                $query .= " AND `price` >= '" . $minPrice . "'";
+                $query .= " AND `price` >= ?";
+                $queryTypes .= "s";
+                $queryParams = array_merge($queryParams, [$minPrice]);;
             } else if (!empty($maxPrice)) {
-                $query .= " AND `price` <= '" . $maxPrice . "'";
+                $query .= " AND `price` <= ?";
+                $queryTypes .= "s";
+                $queryParams = array_merge($queryParams, [$maxPrice]);;
             }
 
             if (!empty($category) && $category != 0) {
-                $query .= " AND `category_cat_id` = '" . $category . "'";
+                $query .= " AND `category_cat_id` = ?";
+                $queryTypes .= "s";
+                $queryParams = array_merge($queryParams, [$category]);;
             }
             if (!empty($category2 && $category2 != 0)) {
-                $query .= " AND `category_cat_id` = '" . $category2 . "'";
+                $query .= " AND `category_cat_id` = ?";
+                $queryTypes .= "s";
+                $queryParams = array_merge($queryParams, [$category2]);;
             }
 
             if ($condition != 0) {
                 if ($condition == 1) {
-                    $query .= " AND `condition_condition_id` = '" . $condition . "'";
+                    $query .= " AND `condition_condition_id` = ?";
+                    $queryTypes .= "s";
+                    $queryParams = array_merge($queryParams, [$condition]);;
                 } else if ($condition == 2) {
-                    $query .= " AND `condition_condition_id` = '" . $condition . "'";
+                    $query .= " AND `condition_condition_id` = ?";
+                    $queryTypes .= "s";
+                    $queryParams = array_merge($queryParams, [$condition]);;
                 }
             }
         }
@@ -122,16 +142,18 @@
 
 
 
-        $user_result = Database::search($query);
+        $user_result = Database::searchP($query, $queryTypes, $queryParams);
         $user_all_result = $user_result->num_rows;
 
         $results_per_page = 8;
         $number_of_pages = ceil($user_all_result / $results_per_page);
 
         $page_results = ($pageno - 1) * $results_per_page;
-        $query .= " LIMIT " . $results_per_page . " OFFSET " . $page_results . "";
+        $query .= " LIMIT ? OFFSET ?";
+        $queryTypes .= "ii";
+        $queryParams = array_merge($queryParams, [(int)$results_per_page, (int)$page_results]);;
 
-        $result = Database::search($query);
+        $result = Database::searchP($query, $queryTypes, $queryParams);
         $result_num = $result->num_rows;
 
 
@@ -142,7 +164,7 @@
             for ($x = 0; $x < $result->num_rows; $x++) {
                 $result_data = $result->fetch_assoc();
 
-                $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $result_data["id"] . "'");
+                $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$result_data["id"]]);
                 $product_img_data = $product_img_rs->fetch_assoc();
 
                 if ($result_data["status_status_id"] == 1) {
@@ -157,7 +179,7 @@
                                 <span class=" fontSize1"><?php echo $result_data["title"]; ?></span>
                                 <div class="meta">
                                     <?php
-                                    $date_rs = Database::search("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = '" . $result_data["id"] . "';");
+                                    $date_rs = Database::searchP("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = ?;", "s", [$result_data["id"]]);
                                     $date = $date_rs->fetch_assoc();
                                     ?>
                                     <span class="date fontSize2">Added on <?php echo $date["dateonly"] ?></span>
@@ -189,7 +211,7 @@
                                 <span class=" fontSize1" style="color: rgb(151, 151, 151);"><?php echo $result_data["title"]; ?></span>
                                 <div class="meta">
                                     <?php
-                                    $date_rs = Database::search("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = '" . $result_data["id"] . "';");
+                                    $date_rs = Database::searchP("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = ?;", "s", [$result_data["id"]]);
                                     $date = $date_rs->fetch_assoc();
                                     ?>
                                     <span class="date fontSize2">Added on <?php echo $date["dateonly"] ?></span>

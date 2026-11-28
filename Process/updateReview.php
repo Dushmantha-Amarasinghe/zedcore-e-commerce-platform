@@ -14,9 +14,9 @@ if (isset($_SESSION["u"])) {
 
         $email = $_SESSION["u"]["email"];
 
-        $alert_rs =  Database::search("SELECT * FROM `alerts` WHERE `id` = '" . $reviewId . "'");
+        $alert_rs =  Database::searchP("SELECT * FROM `alerts` WHERE `id` = ?", "s", [$reviewId]);
         $alert = $alert_rs->fetch_assoc();
 
-        Database::iud("INSERT INTO `review` (`review`,`stars`,`product_id`,`rev_user_id`,`alert_id`) VALUES ('" . $txt . "','" . $starRate . "','" . $alert["pid"] . "','" . $email . "','$alert_id')");
+        Database::iudP("INSERT INTO `review` (`review`,`stars`,`product_id`,`rev_user_id`,`alert_id`) VALUES (?,?,?,?,?)", "sssss", [$txt, $starRate, $alert["pid"], $email, $alert_id]);
     }
 }

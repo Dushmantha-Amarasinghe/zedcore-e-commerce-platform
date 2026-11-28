@@ -6,18 +6,18 @@ session_start();
 $pid = $_GET["id"];
 
 
-$product_rs = Database::search("SELECT * FROM `product` WHERE `id` = '" . $pid . "'");
+$product_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ?", "s", [$pid]);
 
 if ($product_rs->num_rows == 1) {
     $product_data = $product_rs->fetch_assoc();
 
     $view = (int)$product_data["view"] + 1;
-    Database::iud("UPDATE `product` SET `view`='" . $view . "' WHERE  `id`= '" . $pid . "'");
+    Database::iudP("UPDATE `product` SET `view`=? WHERE  `id`= ?", "ss", [$view, $pid]);
 
     echo ("success");
 
     if (isset($_SESSION["u"])) {
-        Database::iud("INSERT INTO `recommend_product` (`user_id`,`product_id`) VALUES ('" . $_SESSION["u"]["id"] . "','$pid')");
+        Database::iudP("INSERT INTO `recommend_product` (`user_id`,`product_id`) VALUES (?,?)", "ss", [$_SESSION["u"]["id"], $pid]);
     }
 } else {
     echo ("Something went wrong! Product not found!");

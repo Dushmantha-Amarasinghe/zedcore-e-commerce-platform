@@ -11,17 +11,17 @@ if (isset($_SESSION["u"])) {
         $id = $_GET["id"];
         include "connection.php";
 
-        $user_product_rs = Database::search("SELECT * FROM `product` WHERE `id` = '" . $id . "' AND `user_email` = '" . $email . "'");
+        $user_product_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ? AND `user_email` = ?", "ss", [$id, $email]);
 
         if ($user_product_rs->num_rows == 1) {
 
             $user_product_data = $user_product_rs->fetch_assoc();
 
             if ($user_product_data["status_status_id"] == 1) {
-                Database::iud("UPDATE `product` SET `status_status_id` ='2' WHERE `id` = '" . $id . "' AND `user_email` = '" . $email . "'");
+                Database::iudP("UPDATE `product` SET `status_status_id` ='2' WHERE `id` = ? AND `user_email` = ?", "ss", [$id, $email]);
                 echo("success");
             } else if ($user_product_data["status_status_id"] == 2) {
-                Database::iud("UPDATE `product` SET `status_status_id` ='1' WHERE `id` = '" . $id . "' AND `user_email` = '" . $email . "'");
+                Database::iudP("UPDATE `product` SET `status_status_id` ='1' WHERE `id` = ? AND `user_email` = ?", "ss", [$id, $email]);
                 echo("success");
             }
         } else if ($user_product_rs->num_rows == 0) {

@@ -42,7 +42,7 @@ if (empty($model)) {
 } else {
 
     //if category has brand table hasnt any model from brand
-    $mhb_rs = Database::search("SELECT * FROM `model_has_brand` WHERE `model_model_id` = '" . $model . "' AND `brand_brand_id` = '$brand'");
+    $mhb_rs = Database::searchP("SELECT * FROM `model_has_brand` WHERE `model_model_id` = ? AND `brand_brand_id` = ?", "ss", [$model, $brand]);
 
     $model_has_brand_id;
 
@@ -50,16 +50,16 @@ if (empty($model)) {
         $mhb_data = $mhb_rs->fetch_assoc();
         $model_has_brand_id = $mhb_data["id"];
     } else {
-        Database::iud("INSERT INTO `model_has_brand` (`model_model_id`,`brand_brand_id`) VALUES ('" . $model . "','" . $brand . "')");
+        Database::iudP("INSERT INTO `model_has_brand` (`model_model_id`,`brand_brand_id`) VALUES (?,?)", "ss", [$model, $brand]);
         $model_has_brand_id = Database::$connection->insert_id;
     }
 
     //if category has brand table hasnt any brand from category
-    $chb_rs = Database::search("SELECT * FROM `category_has_brand` WHERE `category_cat_id` = '" . $category . "' AND `brand_brand_id` = '$brand'");
+    $chb_rs = Database::searchP("SELECT * FROM `category_has_brand` WHERE `category_cat_id` = ? AND `brand_brand_id` = ?", "ss", [$category, $brand]);
     if ($chb_rs->num_rows > 0) {
     } else {
-        Database::iud("INSERT INTO `category_has_brand` (`category_cat_id`,`brand_brand_id`) VALUES ('" . $category . "','" . $brand . "')");
-        Database::iud("INSERT INTO `home_content_manage` (`category_id`,`img1`,`img2`,`img3`,`status`) VALUES ('$category','','','','2')");
+        Database::iudP("INSERT INTO `category_has_brand` (`category_cat_id`,`brand_brand_id`) VALUES (?,?)", "ss", [$category, $brand]);
+        Database::iudP("INSERT INTO `home_content_manage` (`category_id`,`img1`,`img2`,`img3`,`status`) VALUES (?,'','','','2')", "s", [$category]);
     }
 
 
@@ -70,13 +70,13 @@ if (empty($model)) {
 
     $tatus = 1;
 
-    Database::iud("INSERT INTO `product` (`price`,`qty`,`description`,`spec`,`title`,`datetime_added`,`view`,`category_cat_id`,`model_has_brand_id`,`condition_condition_id`,`status_status_id`,`admin_status`,`user_email`) VALUES 
-    ('" . $price . "','" . $qty . "','" . $desc . "','" . $spec . "','" . $title . "','" . $date . "','0','" . $category . "','" . $model_has_brand_id . "','" . $condition . "','" . $tatus . "','1','" . $email . "')");
+    Database::iudP("INSERT INTO `product` (`price`,`qty`,`description`,`spec`,`title`,`datetime_added`,`view`,`category_cat_id`,`model_has_brand_id`,`condition_condition_id`,`status_status_id`,`admin_status`,`user_email`) VALUES 
+    (?,?,?,?,?,?,'0',?,?,?,?,'1',?)", "sssssssssss", [$price, $qty, $desc, $spec, $title, $date, $category, $model_has_brand_id, $condition, $tatus, $email]);
 
     $product_id = Database::$connection->insert_id;
 
     //adding brand color
-    Database::iud("INSERT INTO `product_has_color` (`product_id`,`color_clr_id`) VALUES ('" . $product_id . "','" . $color . "')");
+    Database::iudP("INSERT INTO `product_has_color` (`product_id`,`color_clr_id`) VALUES (?,?)", "ss", [$product_id, $color]);
 
     $length = sizeof($_FILES);
 
@@ -117,7 +117,7 @@ if (empty($model)) {
                     $file_name = "../ProductPic//" . $title . "_" . $x . "_" . $name;
 
                     if (move_uploaded_file($img["tmp_name"], $file_name)) {
-                        Database::iud("INSERT INTO `product_img` (`img_path`,`product_id`) VALUES ('" . $direct . "','" . $product_id . "')");
+                        Database::iudP("INSERT INTO `product_img` (`img_path`,`product_id`) VALUES (?,?)", "ss", [$direct, $product_id]);
                     }
                 } else {
                     echo ("File format not supported!");

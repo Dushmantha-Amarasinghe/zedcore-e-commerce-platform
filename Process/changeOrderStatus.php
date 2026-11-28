@@ -11,28 +11,28 @@ session_start();
 
 
 if (isset($_SESSION["admin"])) {
-    $permissionValidation = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "' AND `cat_id` = '8'");
+    $permissionValidation = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ? AND `cat_id` = '8'", "s", [$_SESSION["admin"]["admin_id"]]);
     if ($permissionValidation->num_rows  == 1) {
         if (isset($_POST["cid"])) {
             if (!empty($_POST["cid"])) {
                 $cid = $_POST["cid"];
 
-                $status_rs = Database::search("SELECT * FROM `invoice` WHERE `invoice_id` = '" . $cid . "'");
+                $status_rs = Database::searchP("SELECT * FROM `invoice` WHERE `invoice_id` = ?", "s", [$cid]);
                 $status = $status_rs->fetch_assoc();
                 $user_email = $status["in_user_email"];
-                $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $status["p_invoice_id"] . "'");
+                $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$status["p_invoice_id"]]);
                 $product_img = $product_img_rs->fetch_assoc();
 
 
 
-                $product_rs = Database::search("SELECT * FROM `product` WHERE `id` = '" . $status["p_invoice_id"] . "'");
+                $product_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ?", "s", [$status["p_invoice_id"]]);
                 $product_data = $product_rs->fetch_assoc();
 
                 $p_total = $product_data["price"] * $status["in_qty"] + $status["delivery_price"];
 
                 if ($status["status"] == 0) {
-                    Database::iud("UPDATE `invoice` SET `status` = '1' WHERE `invoice_id` = '" . $cid . "'");
-                    Database::iud("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Delivery','0','Your package has been packed.','" . $status["in_user_email"] . "','0','" . $status["p_invoice_id"] . "','" . $product_img["img_path"] . "')");
+                    Database::iudP("UPDATE `invoice` SET `status` = '1' WHERE `invoice_id` = ?", "s", [$cid]);
+                    Database::iudP("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Delivery','0','Your package has been packed.',?,'0',?,?)", "sss", [$status["in_user_email"], $status["p_invoice_id"], $product_img["img_path"]]);
                     $mail = new PHPMailer;
                     $mail->IsSMTP();
                     $mail->Host = 'smtp.gmail.com';
@@ -111,8 +111,8 @@ if (isset($_SESSION["admin"])) {
                     }
                     echo ("1");
                 } else if ($status["status"] == 1) {
-                    Database::iud("UPDATE `invoice` SET `status` = '2' WHERE `invoice_id` = '" . $cid . "'");
-                    Database::iud("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Delivery','0','Your package has been dispatched.','" . $status["in_user_email"] . "','0','" . $status["p_invoice_id"] . "','" . $product_img["img_path"] . "')");
+                    Database::iudP("UPDATE `invoice` SET `status` = '2' WHERE `invoice_id` = ?", "s", [$cid]);
+                    Database::iudP("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Delivery','0','Your package has been dispatched.',?,'0',?,?)", "sss", [$status["in_user_email"], $status["p_invoice_id"], $product_img["img_path"]]);
 
                     $mail = new PHPMailer;
                     $mail->IsSMTP();
@@ -194,8 +194,8 @@ if (isset($_SESSION["admin"])) {
 
                     echo ("2");
                 } else if ($status["status"] == 2) {
-                    Database::iud("UPDATE `invoice` SET `status` = '3' WHERE `invoice_id` = '" . $cid . "'");
-                    Database::iud("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Delivery','1','Your package has been delivered.','" . $status["in_user_email"] . "','0','" . $status["p_invoice_id"] . "','" . $product_img["img_path"] . "')");
+                    Database::iudP("UPDATE `invoice` SET `status` = '3' WHERE `invoice_id` = ?", "s", [$cid]);
+                    Database::iudP("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Delivery','1','Your package has been delivered.',?,'0',?,?)", "sss", [$status["in_user_email"], $status["p_invoice_id"], $product_img["img_path"]]);
 
                     $mail = new PHPMailer;
                     $mail->IsSMTP();

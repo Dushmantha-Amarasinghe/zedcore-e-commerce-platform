@@ -15,33 +15,33 @@ if (isset($_SESSION["u"])) {
     $order_id = $_POST["o"];
     $uid = $_POST["id"];
 
-    $user_full_rs = Database::search("SELECT * FROM `user` WHERE `id` = '$uid'");
+    $user_full_rs = Database::searchP("SELECT * FROM `user` WHERE `id` = ?", "s", [$uid]);
     $user_full_data = $user_full_rs->fetch_assoc();
     $email = $user_full_data["email"];
-    $order_details_rs = Database::search("SELECT * FROM `purchase_history` WHERE `u_id` = '$uid' AND `or_id` = '$order_id' AND `status` = '0'");
+    $order_details_rs = Database::searchP("SELECT * FROM `purchase_history` WHERE `u_id` = ? AND `or_id` = ? AND `status` = '0'", "ss", [$uid, $order_id]);
 
     if ($order_details_rs->num_rows > 0) {
-        Database::iud("UPDATE `purchase_history` SET `status` = '1' WHERE `u_id` = '$uid' AND `or_id` = '$order_id'");
+        Database::iudP("UPDATE `purchase_history` SET `status` = '1' WHERE `u_id` = ? AND `or_id` = ?", "ss", [$uid, $order_id]);
         for ($i = 0; $i < $order_details_rs->num_rows; $i++) {
             $order_details = $order_details_rs->fetch_assoc();
 
 
-            $product_rs = Database::search("SELECT * FROM `product` WHERE `id` = '" . $order_details["p_id"] . "'");
+            $product_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ?", "s", [$order_details["p_id"]]);
             $product_data = $product_rs->fetch_assoc();
-            $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $order_details["p_id"] . "'");
+            $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$order_details["p_id"]]);
             $product_img = $product_img_rs->fetch_assoc();
 
             $new_qty = (int)$product_data["qty"] - $order_details["qty"];
 
-            Database::iud("UPDATE `product` SET `qty` = '" . $new_qty . "' WHERE `id` = '" . $order_details["p_id"] . "'");
+            Database::iudP("UPDATE `product` SET `qty` = ? WHERE `id` = ?", "ss", [$new_qty, $order_details["p_id"]]);
 
 
-            $address_rs = Database::search("SELECT * FROM `invoice_address` WHERE `o_id` = '" . $order_id . "' AND `user_id` = '$uid'");
+            $address_rs = Database::searchP("SELECT * FROM `invoice_address` WHERE `o_id` = ? AND `user_id` = ?", "ss", [$order_id, $uid]);
             $address = $address_rs->fetch_assoc();
-            $city_rs = Database::search("SELECT * FROM `city` WHERE `city_id` = '" . $address["city_city_id"] . "'");
+            $city_rs = Database::searchP("SELECT * FROM `city` WHERE `city_id` = ?", "s", [$address["city_city_id"]]);
             $cityfetch_rs = $city_rs->fetch_assoc();
             $delivery_fee = 700;
-            $delivery_fee_cal = Database::search("SELECT * FROM `delivery_fees` WHERE `district_id_del` = '" . $cityfetch_rs["district_district_id"] . "'");
+            $delivery_fee_cal = Database::searchP("SELECT * FROM `delivery_fees` WHERE `district_id_del` = ?", "s", [$cityfetch_rs["district_district_id"]]);
             if ($delivery_fee_cal->num_rows == 1) {
                 $delivery = $delivery_fee_cal->fetch_assoc();
                 $delivery_fee = $delivery["fee"];
@@ -55,10 +55,10 @@ if (isset($_SESSION["u"])) {
             $d->setTimezone($tz);
             $date = $d->format('Y-m-d H:i:s');
 
-            Database::iud("INSERT INTO `invoice` (`order_id`,`date`,`total`,`in_qty`,`status`,`p_invoice_id`,`in_user_email`,`delivery_price`) VALUES 
-        ('" . $order_id . "','" . $date . "','" . $product_data["price"] . "','" . $order_details["qty"] . "','0','" . $order_details["p_id"] . "','" . $user_full_data["email"] . "','$delivery_fee')");
+            Database::iudP("INSERT INTO `invoice` (`order_id`,`date`,`total`,`in_qty`,`status`,`p_invoice_id`,`in_user_email`,`delivery_price`) VALUES 
+        (?,?,?,?,'0',?,?,?)", "sssssss", [$order_id, $date, $product_data["price"], $order_details["qty"], $order_details["p_id"], $user_full_data["email"], $delivery_fee]);
 
-            $id_result = Database::search("SELECT * FROM `invoice` WHERE `order_id` = '" . $order_id . "'");
+            $id_result = Database::searchP("SELECT * FROM `invoice` WHERE `order_id` = ?", "s", [$order_id]);
             $id_rs_set = $id_result->fetch_assoc();
             $id = $id_rs_set["invoice_id"];
 
@@ -140,7 +140,7 @@ if (isset($_SESSION["u"])) {
                 echo ("Verification code sending failed");
             }
 
-            Database::iud("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Delivery','0','Your order has been placed.','" . $user_full_data["email"] . "','0','" . $order_details["p_id"] . "','" . $product_img["img_path"] . "')");
+            Database::iudP("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Delivery','0','Your order has been placed.',?,'0',?,?)", "sss", [$user_full_data["email"], $order_details["p_id"], $product_img["img_path"]]);
 
             echo ("success");
         }

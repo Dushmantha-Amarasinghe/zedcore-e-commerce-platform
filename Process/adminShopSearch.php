@@ -3,7 +3,7 @@
 session_start();
 include "connection.php";
 if (isset($_SESSION["admin"])) {
-    $permissionValidation = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "' AND `cat_id` = '6'");
+    $permissionValidation = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ? AND `cat_id` = '6'", "s", [$_SESSION["admin"]["admin_id"]]);
     if ($permissionValidation->num_rows  == 1) {
 
 
@@ -12,7 +12,7 @@ if (isset($_SESSION["admin"])) {
             $term = $_GET["term"];
             $page = $_GET["page"];
 
-            $invoice_rs = Database::search("SELECT * FROM shop INNER JOIN user ON user.email = shop.seller_id WHERE `shop_name` LIKE '%" . $term . "%' OR `shop_id` LIKE '%" . $term . "%' OR `email` LIKE '%" . $term . "%' OR `fname` LIKE '%" . $term . "%' OR `lname` LIKE '%" . $term . "%'");
+            $invoice_rs = Database::searchP("SELECT * FROM shop INNER JOIN user ON user.email = shop.seller_id WHERE `shop_name` LIKE ? OR `shop_id` LIKE ? OR `email` LIKE ? OR `fname` LIKE ? OR `lname` LIKE ?", "sssss", ["%" . $term . "%", "%" . $term . "%", "%" . $term . "%", "%" . $term . "%", "%" . $term . "%"]);
             $invoice_num = $invoice_rs->num_rows;
 
             $results_per_page = 9;
@@ -20,7 +20,7 @@ if (isset($_SESSION["admin"])) {
 
             $page_results = ($page - 1) * $results_per_page;
 
-            $result = Database::search("SELECT * FROM shop INNER JOIN user ON user.email = shop.seller_id WHERE `shop_name` LIKE '%" . $term . "%' OR `shop_id` LIKE '%" . $term . "%' OR `email` LIKE '%" . $term . "%' OR `fname` LIKE '%" . $term . "%' OR `lname` LIKE '%" . $term . "%' ORDER BY `shop_id` DESC LIMIT " . $results_per_page . " OFFSET " . $page_results . "");
+            $result = Database::searchP("SELECT * FROM shop INNER JOIN user ON user.email = shop.seller_id WHERE `shop_name` LIKE ? OR `shop_id` LIKE ? OR `email` LIKE ? OR `fname` LIKE ? OR `lname` LIKE ? ORDER BY `shop_id` DESC LIMIT ? OFFSET ?", "sssssii", ["%" . $term . "%", "%" . $term . "%", "%" . $term . "%", "%" . $term . "%", "%" . $term . "%", (int)$results_per_page, (int)$page_results]);
             $result_num = $result->num_rows;
 
             if ($result_num != 0) {

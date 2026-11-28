@@ -2,8 +2,8 @@
 session_start();
 include "connection.php";
 $pid = $_POST["pid"];
-$question_rs = Database::search("SELECT * FROM `question` INNER JOIN `user` ON `user`.email = `question`.ques_user_id INNER JOIN `product` ON `product`.id = `question`.pid 
-INNER JOIN `shop` ON `shop`.seller_id = `product`.user_email WHERE `pid` = '" . $pid . "' ORDER BY `time` DESC");
+$question_rs = Database::searchP("SELECT * FROM `question` INNER JOIN `user` ON `user`.email = `question`.ques_user_id INNER JOIN `product` ON `product`.id = `question`.pid 
+INNER JOIN `shop` ON `shop`.seller_id = `product`.user_email WHERE `pid` = ? ORDER BY `time` DESC", "s", [$pid]);
 
 if ($question_rs->num_rows > 0) {
     for ($z = 0; $question_rs->num_rows > $z; $z++) {

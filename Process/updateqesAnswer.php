@@ -8,7 +8,7 @@ if (isset($_SESSION["u"])) {
         if (!empty($_POST["t"]) & !empty($_POST["sid"])) {
             $txt = $_POST["t"];
             $sid = $_POST["sid"];
-            Database::iud("UPDATE `question` SET `answer` = '".$txt."' WHERE `id` = '" . $sid . "'");
+            Database::iudP("UPDATE `question` SET `answer` = ? WHERE `id` = ?", "ss", [$txt, $sid]);
         }
     }
 }

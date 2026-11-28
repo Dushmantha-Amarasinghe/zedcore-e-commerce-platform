@@ -8,7 +8,7 @@ $page = 1;
 if (isset($_POST["page"]) && !empty($_POST["page"])) {
     $page = $_POST["page"];
 }
-$order_details_rs = Database::search("SELECT * FROM `purchase_history` WHERE `u_id` = '" . $_SESSION["u"]["id"] . "' ORDER BY `h_id` DESC");
+$order_details_rs = Database::searchP("SELECT * FROM `purchase_history` WHERE `u_id` = ? ORDER BY `h_id` DESC", "s", [$_SESSION["u"]["id"]]);
 
 $order_details = $order_details_rs->num_rows;
 
@@ -16,7 +16,7 @@ $results_per_page = 5;
 $resultPage = 5 * $page;
 $number_of_pages = ceil($order_details / $results_per_page);
 
-$order_details_rs = Database::search("SELECT * FROM `purchase_history` WHERE `u_id` = '" . $_SESSION["u"]["id"] . "' ORDER BY `h_id` DESC LIMIT " . $resultPage . "");
+$order_details_rs = Database::searchP("SELECT * FROM `purchase_history` WHERE `u_id` = ? ORDER BY `h_id` DESC LIMIT ?", "si", [$_SESSION["u"]["id"], (int)$resultPage]);
 
 if ($order_details_rs->num_rows > 0) {
 ?>
@@ -39,10 +39,10 @@ if ($order_details_rs->num_rows > 0) {
             for ($i = 0; $i < $order_details_rs->num_rows; $i++) {
                 $list = $order_details_rs->fetch_assoc();
 
-                $product_details_rs = Database::search("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` WHERE `product`.`id` = '" . $list['p_id'] . "'");
+                $product_details_rs = Database::searchP("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` WHERE `product`.`id` = ?", "s", [$list['p_id']]);
                 $product_details = $product_details_rs->fetch_assoc();
 
-                $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $list['p_id'] . "'");
+                $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$list['p_id']]);
                 $product_img_data = $product_img_rs->fetch_assoc();
 
 
@@ -63,7 +63,7 @@ if ($order_details_rs->num_rows > 0) {
                     </td>
                     <td>
                         <?php
-                        $order_status_rs = Database::search("SELECT * FROM `invoice` WHERE `order_id` = '" . $list['or_id'] . "'");
+                        $order_status_rs = Database::searchP("SELECT * FROM `invoice` WHERE `order_id` = ?", "s", [$list['or_id']]);
 
                         if ($order_status_rs->num_rows > 0) {
                             $order_status = $order_status_rs->fetch_assoc();

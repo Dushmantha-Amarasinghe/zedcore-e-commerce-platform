@@ -6,7 +6,7 @@ include "connection.php";
 if (isset($_SESSION["u"])) {
     $email = $_SESSION["u"]["email"];
 
-    $notificatons_rs = Database::search("SELECT * FROM `alerts` WHERE `user_id` = '" . $email . "' ORDER BY `id` DESC");
+    $notificatons_rs = Database::searchP("SELECT * FROM `alerts` WHERE `user_id` = ? ORDER BY `id` DESC", "s", [$email]);
     $notifications_num = $notificatons_rs->num_rows;
 
     if ($notifications_num > 0) {
@@ -87,7 +87,7 @@ if (isset($_SESSION["u"])) {
             } else {
                 if (!empty($notifications["shop_id"])) {
                     
-                    $shop_name_rs = Database::search("SELECT * FROM `shop` WHERE `seller_id` = '" . $notifications["shop_id"] . "'");
+                    $shop_name_rs = Database::searchP("SELECT * FROM `shop` WHERE `seller_id` = ?", "s", [$notifications["shop_id"]]);
 
                     if ($shop_name_rs->num_rows > 0) {
                         $shop_name = $shop_name_rs->fetch_assoc();

@@ -9,16 +9,16 @@ if (isset($_SESSION["u"])) {
     $orderId = $_POST["id"];
 
 
-    $order_details_rs = Database::search("SELECT * FROM `purchase_history` WHERE `u_id` = '" . $_SESSION["u"]["id"] . "' AND `or_id` = '$orderId' AND `status` = '0'");
+    $order_details_rs = Database::searchP("SELECT * FROM `purchase_history` WHERE `u_id` = ? AND `or_id` = ? AND `status` = '0'", "ss", [$_SESSION["u"]["id"], $orderId]);
     if ($order_details_rs->num_rows > 0) {
 
-        $address_rs = Database::search("SELECT * FROM `invoice_address` WHERE `o_id` = '" . $orderId . "' AND `user_id` = '" . $_SESSION["u"]["id"] . "'");
+        $address_rs = Database::searchP("SELECT * FROM `invoice_address` WHERE `o_id` = ? AND `user_id` = ?", "ss", [$orderId, $_SESSION["u"]["id"]]);
         if ($address_rs->num_rows > 0) {
             $address = $address_rs->fetch_assoc();
-            $city_rs = Database::search("SELECT * FROM `city` WHERE `city_id` = '" . $address["city_city_id"] . "'");
+            $city_rs = Database::searchP("SELECT * FROM `city` WHERE `city_id` = ?", "s", [$address["city_city_id"]]);
             $cityfetch_rs = $city_rs->fetch_assoc();
             $delivery_fee = 700;
-            $delivery_fee_cal = Database::search("SELECT * FROM `delivery_fees` WHERE `district_id_del` = '" . $cityfetch_rs["district_district_id"] . "'");
+            $delivery_fee_cal = Database::searchP("SELECT * FROM `delivery_fees` WHERE `district_id_del` = ?", "s", [$cityfetch_rs["district_district_id"]]);
             if ($delivery_fee_cal->num_rows == 1) {
                 $delivery = $delivery_fee_cal->fetch_assoc();
                 $delivery_fee = $delivery["fee"];
@@ -33,7 +33,7 @@ if (isset($_SESSION["u"])) {
             $items = $order_details_rs->num_rows;
             for ($x = 0; $order_details_rs->num_rows > $x; $x++) {
                 $order_details = $order_details_rs->fetch_assoc();
-                $product_rs = Database::search("SELECT * FROM `product` WHERE `id` = '" . $order_details["p_id"] . "'");
+                $product_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ?", "s", [$order_details["p_id"]]);
                 $product_data = $product_rs->fetch_assoc();
 
                 $amount = $amount + ($product_data["price"] * $order_details["qty"]) + $delivery_fee;

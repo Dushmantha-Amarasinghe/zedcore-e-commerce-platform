@@ -8,10 +8,10 @@ if (isset($_SESSION["u"])) {
     if (!empty($_GET["id"])) {
         $id = $_GET["id"];
         $email = $_SESSION["u"]["email"];
-        $review_rs = Database::search("SELECT * FROM `review` WHERE `alert_id` = '$id'");
-        $alert_rs =  Database::search("SELECT * FROM `alerts` WHERE `id` = '" . $id . "'");
+        $review_rs = Database::searchP("SELECT * FROM `review` WHERE `alert_id` = ?", "s", [$id]);
+        $alert_rs =  Database::searchP("SELECT * FROM `alerts` WHERE `id` = ?", "s", [$id]);
         $alert = $alert_rs->fetch_assoc();
-        $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $alert["pid"] . "'");
+        $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$alert["pid"]]);
         $product_img = $product_img_rs->fetch_assoc();
         if ($review_rs->num_rows == 1) {
             $review = $review_rs->fetch_assoc();

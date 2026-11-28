@@ -10,7 +10,7 @@ if (isset($_SESSION["u"])) {
 
         $product_id = $_GET["id"];
 
-        $product_details_rs = Database::search("SELECT * FROM `product` WHERE `id` = '" . $product_id . "' AND `user_email` = '" . $email . "'");
+        $product_details_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ? AND `user_email` = ?", "ss", [$product_id, $email]);
 
         if ($product_details_rs->num_rows == 1) {
             $product_details_data = $product_details_rs->fetch_assoc();

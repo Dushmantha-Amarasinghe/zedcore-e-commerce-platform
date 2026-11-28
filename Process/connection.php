@@ -29,6 +29,9 @@ class Database{
         }
         $stmt->execute();
         $resultset = $stmt->get_result();
+        if ($resultset === false && $stmt->errno === 0) {
+            $resultset = true;
+        }
         $stmt->close();
         return $resultset;
     }

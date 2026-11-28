@@ -11,7 +11,7 @@ if (isset($_SESSION["u"])) {
     if (!empty($sender)) {
         $admin_rs = Database::search("SELECT * FROM `admin` WHERE `admin_email` = 'admin.email@gmail.com'");
         $admin = $admin_rs->fetch_assoc();
-        $msg_rs = Database::search("SELECT * FROM `msgadmin` WHERE `sender` = '" . $sender . "' AND `receiver` = '" . $admin["admin_email"] . "' OR `sender` = '" . $admin["admin_email"] . "' AND `receiver` = '" . $sender . "' ORDER BY `date` ASC");
+        $msg_rs = Database::searchP("SELECT * FROM `msgadmin` WHERE `sender` = ? AND `receiver` = ? OR `sender` = ? AND `receiver` = ? ORDER BY `date` ASC", "ssss", [$sender, $admin["admin_email"], $admin["admin_email"], $sender]);
 
         if ($msg_rs->num_rows > 0) {
             for ($x = 0; $msg_rs->num_rows > $x; $x++) {
@@ -44,10 +44,10 @@ if (isset($_SESSION["u"])) {
         if (isset($_GET["cid"])) {
             $cid = $_GET["cid"];
 
-            $user_details_rs = Database::search("SELECT * FROM `user` WHERE `id` = '" . $cid . "'");
+            $user_details_rs = Database::searchP("SELECT * FROM `user` WHERE `id` = ?", "s", [$cid]);
             $user = $user_details_rs->fetch_assoc();
         }
-        $msg_rs = Database::search("SELECT * FROM `msgadmin` WHERE `sender` = '" . $user["email"] . "' AND `receiver` = '" . $admin["admin_email"] . "' OR `sender` = '" . $admin["admin_email"] . "' AND `receiver` = '" . $user["email"] . "' ORDER BY `date` ASC");
+        $msg_rs = Database::searchP("SELECT * FROM `msgadmin` WHERE `sender` = ? AND `receiver` = ? OR `sender` = ? AND `receiver` = ? ORDER BY `date` ASC", "ssss", [$user["email"], $admin["admin_email"], $admin["admin_email"], $user["email"]]);
 
         if (empty($user["img"])) {
             if ($user["gender_gender_id"] == 1) {

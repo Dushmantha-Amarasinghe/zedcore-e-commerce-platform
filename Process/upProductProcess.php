@@ -28,20 +28,20 @@ if (isset($_SESSION["u"])) {
         } else {
 
 
-            $qty_rs = Database::search("SELECT * FROM `product` WHERE `id` = '$pid'");
+            $qty_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ?", "s", [$pid]);
             $pQty = $qty_rs->fetch_assoc();
             if ($pQty["qty"] == 0) {
-                $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '$pid'");
+                $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$pid]);
                 $product_img = $product_img_rs->fetch_assoc();
-                $user_list_rs = Database::search("SELECT * FROM `wishlist` WHERE `wish_p_id` = '$pid'");
+                $user_list_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `wish_p_id` = ?", "s", [$pid]);
                 for ($i = 0; $i < $user_list_rs->num_rows; $i++) {
                     $user_list = $user_list_rs->fetch_assoc();
                     $title = $pQty["title"];
-                    Database::iud("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Product is back!','0','$title product is available to purchase! Buy Now','" . $user_list["userwish_id"] . "','0','$pid','" . $product_img["img_path"] . "')");
+                    Database::iudP("INSERT `alerts` (`msg_header`,`d-status`,`alert_msg`,`user_id`,`read_status`,`pid`,`p_img`) VALUES ('Product is back!','0',?,?,'0',?,?)", "ssss", [$title . " product is available to purchase! Buy Now", $user_list["userwish_id"], $pid, $product_img["img_path"]]);
                 }
             }
 
-            Database::iud("UPDATE `product` SET `spec` = '" . $spec . "' , `title` = '" . $title . "' , `qty` = '" . $qty . "' , `description` = '" . $desc . "' WHERE `id` = '" . $pid . "'");
+            Database::iudP("UPDATE `product` SET `spec` = ? , `title` = ? , `qty` = ? , `description` = ? WHERE `id` = ?", "sssss", [$spec, $title, $qty, $desc, $pid]);
 
 
             $length = sizeof($_FILES);
@@ -55,13 +55,13 @@ if (isset($_SESSION["u"])) {
                 $allowed_extentions = array("image/jpeg", "image/jpg", "image/png", "image/svg+xml","image/webp");
                 $title = sanitizeFileName($title);
 
-                $img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '$pid'");
+                $img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$pid]);
                 $img_num = $img_rs->num_rows;
 
                 for ($y = 0; $y < $img_num; $y++) {
                     $img_data = $img_rs->fetch_assoc();
                     unlink('../' . $img_data['img_path']);
-                    Database::iud("DELETE FROM `product_img` WHERE `product_id` = '" . $pid . "'");
+                    Database::iudP("DELETE FROM `product_img` WHERE `product_id` = ?", "s", [$pid]);
                 }
 
 
@@ -97,7 +97,7 @@ if (isset($_SESSION["u"])) {
 
                             if (move_uploaded_file($img["tmp_name"], $file_name)) {
 
-                                Database::iud("INSERT INTO `product_img` (`img_path`, `product_id`) VALUES ('" . $direct . "', '" . $pid . "')");
+                                Database::iudP("INSERT INTO `product_img` (`img_path`, `product_id`) VALUES (?, ?)", "ss", [$direct, $pid]);
                             }
                         } else {
                             echo ("File format not supported!");

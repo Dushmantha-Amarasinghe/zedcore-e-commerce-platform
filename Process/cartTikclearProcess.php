@@ -8,7 +8,7 @@ if (isset($_SESSION["u"])) {
 
     $email = $_SESSION["u"]["email"];
 
-    Database::iud("UPDATE `cart`  SET `tik` = '0' WHERE `user_id` = '$email'");
+    Database::iudP("UPDATE `cart`  SET `tik` = '0' WHERE `user_id` = ?", "s", [$email]);
     echo ("success");
 } else {
     header("Location: home.php");

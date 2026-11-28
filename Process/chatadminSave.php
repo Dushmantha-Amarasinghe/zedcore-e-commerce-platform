@@ -22,13 +22,13 @@ if (!empty($_POST["t"])) {
     if (!empty($sender)) {
         $admin_rs = Database::search("SELECT * FROM `admin` WHERE `admin_email` = 'admin.email@gmail.com'");
         $admin = $admin_rs->fetch_assoc();
-        Database::iud("INSERT INTO `msgadmin` (`sender`,`receiver`,`date`,`read_status`,`content`) VALUES ('".$sender."','".$admin["admin_email"]."','".$date."','0','".$txt."')");
+        Database::iudP("INSERT INTO `msgadmin` (`sender`,`receiver`,`date`,`read_status`,`content`) VALUES (?,?,?,'0',?)", "ssss", [$sender, $admin["admin_email"], $date, $txt]);
     }else if (!empty($admin)) {
         if(!empty($_POST["sid"])){
             $user_id = $_POST["sid"];
         }
-        $user_rs = Database::search("SELECT * FROM `user` WHERE `id` = '".$user_id."'");
+        $user_rs = Database::searchP("SELECT * FROM `user` WHERE `id` = ?", "s", [$user_id]);
         $user = $user_rs->fetch_assoc();
-        Database::iud("INSERT INTO `msgadmin` (`sender`,`receiver`,`date`,`read_status`,`content`) VALUES ('".$admin["admin_email"]."','".$user["email"]."','".$date."','0','".$txt."')");
+        Database::iudP("INSERT INTO `msgadmin` (`sender`,`receiver`,`date`,`read_status`,`content`) VALUES (?,?,?,'0',?)", "ssss", [$admin["admin_email"], $user["email"], $date, $txt]);
     }
 }

@@ -8,7 +8,7 @@ if (isset($_SESSION["u"])) {
 
 $search_txt = $_POST["s"];
 
-$all_product_rs = Database::search("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id`=`product`.`model_has_brand_id` WHERE `title` LIKE '%{$search_txt}%' LIMIT 6");
+$all_product_rs = Database::searchP("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id`=`product`.`model_has_brand_id` WHERE `title` LIKE ? LIMIT 6", "s", ["%" . $search_txt . "%"]);
 if ($all_product_rs->num_rows > 0) {
     for ($x = 0; $x < $all_product_rs->num_rows; $x++) {
         $all_product_data = $all_product_rs->fetch_assoc();

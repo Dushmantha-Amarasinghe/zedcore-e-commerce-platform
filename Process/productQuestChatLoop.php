@@ -16,12 +16,12 @@ if (isset($_SESSION["u"])) {
         if (!empty($_GET["cid"])) {
             $cid = $_GET["cid"];
 
-            $loadquest_rs = Database::search("SELECT * FROM `question` WHERE `pid` = '" . $cid . "'");
+            $loadquest_rs = Database::searchP("SELECT * FROM `question` WHERE `pid` = ?", "s", [$cid]);
 
-            $product_detail_rs = Database::search("SELECT * FROM `product` WHERE `id` = '" . $cid . "'");
+            $product_detail_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ?", "s", [$cid]);
             $product_detail = $product_detail_rs->fetch_assoc();
 
-            $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $cid . "'");
+            $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$cid]);
             $product_img = $product_img_rs->fetch_assoc();
 
             if ($loadquest_rs->num_rows > 0) {

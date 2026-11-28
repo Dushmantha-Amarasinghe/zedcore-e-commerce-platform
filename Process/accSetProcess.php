@@ -57,7 +57,7 @@ if (empty($fname)) {
                                         $newExtention = ".svg";
                                     }
 
-                                    $deletionImg_rs = Database::search("SELECT `img` FROM `user` WHERE `email` = '" . $email . "'");
+                                    $deletionImg_rs = Database::searchP("SELECT `img` FROM `user` WHERE `email` = ?", "s", [$email]);
                                     $deletionImg = $deletionImg_rs->fetch_assoc();
                                     if (!empty($deletionImg["img"])) {
                                         unlink("../" . $deletionImg["img"]);
@@ -68,8 +68,8 @@ if (empty($fname)) {
                                     $file_name = "../profilepic//changed//" . $fname . "_" . $name;
                                     move_uploaded_file($img["tmp_name"], $file_name);
 
-                                    Database::iud("UPDATE `user` SET `img` = '" . $direct . "' WHERE `email` = '" . $email . "'");
-                                    Database::iud("UPDATE `user` SET `fname` ='" . $fname . "' , `lname` = '" . $lname . "' , `mobile` = '" . $mobile . "', `bday` = '" . $day . "', `bmonth` = '" . $month . "',`byear`= '" . $year . "' WHERE `email` = '" . $email . "'");
+                                    Database::iudP("UPDATE `user` SET `img` = ? WHERE `email` = ?", "ss", [$direct, $email]);
+                                    Database::iudP("UPDATE `user` SET `fname` =? , `lname` = ? , `mobile` = ?, `bday` = ?, `bmonth` = ?,`byear`= ? WHERE `email` = ?", "sssssss", [$fname, $lname, $mobile, $day, $month, $year, $email]);
                                     echo ("success");
                                 }
                             }
@@ -105,7 +105,7 @@ if (empty($fname)) {
                         $newExtention = ".svg";
                     }
 
-                    $deletionImg_rs = Database::search("SELECT `img` FROM `user` WHERE `email` = '" . $email . "'");
+                    $deletionImg_rs = Database::searchP("SELECT `img` FROM `user` WHERE `email` = ?", "s", [$email]);
                     $deletionImg = $deletionImg_rs->fetch_assoc();
                     if (!empty($deletionImg["img"])) {
                         unlink("../" . $deletionImg["img"]);
@@ -116,8 +116,8 @@ if (empty($fname)) {
                     $file_name = "../profilepic//changed//" . $fname . "_" . $name;
                     move_uploaded_file($img["tmp_name"], $file_name);
 
-                    Database::iud("UPDATE `user` SET `img` = '" . $direct . "' WHERE `email` = '" . $email . "'");
-                    Database::iud("UPDATE `user` SET `fname` ='" . $fname . "' , `lname` = '" . $lname . "' , `mobile` = '" . $mobile . "' WHERE `email` = '" . $email . "'");
+                    Database::iudP("UPDATE `user` SET `img` = ? WHERE `email` = ?", "ss", [$direct, $email]);
+                    Database::iudP("UPDATE `user` SET `fname` =? , `lname` = ? , `mobile` = ? WHERE `email` = ?", "ssss", [$fname, $lname, $mobile, $email]);
                     echo ("success");
                 } else {
                     echo ("File format not supported!");
@@ -132,7 +132,7 @@ if (empty($fname)) {
                 if ($year < $present_year - 9 && $year > $present_year - 150) {
                     if (!$month == 0) {
                         if ($day < 32 && $day > 0) {
-                            Database::iud("UPDATE `user` SET `fname` ='" . $fname . "' , `lname` = '" . $lname . "' , `mobile` = '" . $mobile . "', `bday` = '" . $day . "', `bmonth` = '" . $month . "',`byear`= '" . $year . "' WHERE `email` = '" . $email . "'");
+                            Database::iudP("UPDATE `user` SET `fname` =? , `lname` = ? , `mobile` = ?, `bday` = ?, `bmonth` = ?,`byear`= ? WHERE `email` = ?", "sssssss", [$fname, $lname, $mobile, $day, $month, $year, $email]);
                             echo ("success");
                         } else {
                             echo ("Invalid Day!");
@@ -147,7 +147,7 @@ if (empty($fname)) {
                 echo ("Enter year!");
             }
         } else {
-            Database::iud("UPDATE `user` SET `fname` ='" . $fname . "' , `lname` = '" . $lname . "' , `mobile` = '" . $mobile . "' WHERE `email` = '" . $email . "'");
+            Database::iudP("UPDATE `user` SET `fname` =? , `lname` = ? , `mobile` = ? WHERE `email` = ?", "ssss", [$fname, $lname, $mobile, $email]);
             echo ("success");
         }
     }

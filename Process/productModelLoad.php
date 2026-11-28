@@ -5,10 +5,10 @@ include "connection.php";
 if (isset($_GET["pid"])) {
     $pid = $_GET["pid"];
 
-    $product_rs = Database::search("SELECT *,product.id AS prodid FROM `product` INNER JOIN category ON category.cat_id = product.category_cat_id INNER JOIN model_has_brand ON model_has_brand.id = product.model_has_brand_id INNER JOIN brand ON brand.brand_id = model_has_brand.brand_brand_id INNER JOIN model ON model.model_id = model_has_brand.model_model_id INNER JOIN shop ON shop.seller_id = product.user_email WHERE `product`.`id` = '" . $pid . "'");
+    $product_rs = Database::searchP("SELECT *,product.id AS prodid FROM `product` INNER JOIN category ON category.cat_id = product.category_cat_id INNER JOIN model_has_brand ON model_has_brand.id = product.model_has_brand_id INNER JOIN brand ON brand.brand_id = model_has_brand.brand_brand_id INNER JOIN model ON model.model_id = model_has_brand.model_model_id INNER JOIN shop ON shop.seller_id = product.user_email WHERE `product`.`id` = ?", "s", [$pid]);
     $product_data = $product_rs->fetch_assoc();
 
-    $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '".$product_data["prodid"]."'");
+    $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$product_data["prodid"]]);
     $product_img = $product_img_rs->fetch_assoc();
 
     

@@ -56,6 +56,8 @@ $query = "SELECT `product`.id,`product`.price,
     `product`.title,`shop`.shop_name AS shop,`shop`.`shop_id`,`status_status_id` FROM `product` 
     INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `shop` ON `shop`.`seller_id` = `product`.user_email INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` 
     INNER JOIN `model` ON `model`.`model_id` = `model_has_brand`.`model_model_id` INNER JOIN `product_has_color` ON `product_has_color`.`product_id` = `product`.id";
+$queryTypes = "";
+$queryParams = [];
 
 
 
@@ -63,38 +65,60 @@ $query = "SELECT `product`.id,`product`.price,
 
 
 
-$query .= " WHERE `title` LIKE '%" . $sTerm . "%'";
+$query .= " WHERE `title` LIKE ?";
+$queryTypes .= "s";
+$queryParams = array_merge($queryParams, ["%" . $sTerm . "%"]);;
 
 
 if (!empty($minValue) && !empty($maxValue)) {
-    $query .= " AND `price` BETWEEN '" . $minValue . "' AND '" . $maxValue . "'";
+    $query .= " AND `price` BETWEEN ? AND ?";
+    $queryTypes .= "ss";
+    $queryParams = array_merge($queryParams, [$minValue, $maxValue]);;
 } else if (!empty($minValue)) {
-    $query .= " AND `price` >= '" . $minValue . "'";
+    $query .= " AND `price` >= ?";
+    $queryTypes .= "s";
+    $queryParams = array_merge($queryParams, [$minValue]);;
 } else if (!empty($maxValue)) {
-    $query .= " AND `price` <= '" . $maxValue . "'";
+    $query .= " AND `price` <= ?";
+    $queryTypes .= "s";
+    $queryParams = array_merge($queryParams, [$maxValue]);;
 }
 
 if (!empty($category2 && $category2 != 0)) {
-    $query .= " AND `category_cat_id` = '" . $category2 . "'";
+    $query .= " AND `category_cat_id` = ?";
+    $queryTypes .= "s";
+    $queryParams = array_merge($queryParams, [$category2]);;
 } else if (!empty($category && $category != 0)) {
-    $query .= " AND `category_cat_id` = '" . $category . "'";
+    $query .= " AND `category_cat_id` = ?";
+    $queryTypes .= "s";
+    $queryParams = array_merge($queryParams, [$category]);;
 }
 
 if (!empty($brand && $brand != 0)) {
-    $query .= " AND `brand`.brand_id = '" . $brand . "'";
+    $query .= " AND `brand`.brand_id = ?";
+    $queryTypes .= "s";
+    $queryParams = array_merge($queryParams, [$brand]);;
 }
 if (!empty($model && $model != 0)) {
-    $query .= " AND `model`.model_id = '" . $model . "'";
+    $query .= " AND `model`.model_id = ?";
+    $queryTypes .= "s";
+    $queryParams = array_merge($queryParams, [$model]);;
 }
 if (!empty($clr && $clr != 0)) {
-    $query .= " AND `color_clr_id` = '" . $clr . "'";
+    $query .= " AND `color_clr_id` = ?";
+    $queryTypes .= "s";
+    $queryParams = array_merge($queryParams, [$clr]);;
 }
 
 if ($condition != 0) {
     if ($condition == 1) {
-        $query .= " AND `condition_condition_id` = '" . $condition . "'";
+        $query .= " AND `condition_condition_id` = ?";
+        $queryTypes .= "s";
+        $queryParams = array_merge($queryParams, [$condition]);;
     } else if ($condition == 2) {
-        $query .= " AND `condition_condition_id` = '" . $condition . "'";
+        $query .= " AND `condition_condition_id` = ?";
+        $queryTypes .= "s";
+        $queryParams = array_merge($queryParams, [$condition]);;
     }
 }
 
@@ -122,16 +146,18 @@ if (!empty($sort)) {
 
 // $_SESSION["q"] = $query;
 
-$user_result = Database::search($query);
+$user_result = Database::searchP($query, $queryTypes, $queryParams);
 $user_all_result = $user_result->num_rows;
 
 $results_per_page = 15;
 $number_of_pages = ceil($user_all_result / $results_per_page);
 
 $page_results = ($page - 1) * $results_per_page;
-$query .= " LIMIT " . $results_per_page . " OFFSET " . $page_results . "";
+$query .= " LIMIT ? OFFSET ?";
+$queryTypes .= "ii";
+$queryParams = array_merge($queryParams, [(int)$results_per_page, (int)$page_results]);;
 
-$result = Database::search($query);
+$result = Database::searchP($query, $queryTypes, $queryParams);
 $result_num = $result->num_rows;
 
 
@@ -146,13 +172,13 @@ if ($result_num != 0) {
         for ($x = 0; $x < $result->num_rows; $x++) {
             $result_data = $result->fetch_assoc();
 
-            $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $result_data["id"] . "'");
+            $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$result_data["id"]]);
             $product_img_data = $product_img_rs->fetch_assoc();
 
             if ($result_data["status_status_id"] == 1) {
 
-                $total_reviews = Database::search("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = '" . $result_data['id'] . "' ORDER BY `review_id` DESC");
-                $onebyoneStar = Database::search("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = '" . $result_data['id'] . "' GROUP BY `stars` ORDER BY `stars` DESC");
+                $total_reviews = Database::searchP("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = ? ORDER BY `review_id` DESC", "s", [$result_data['id']]);
+                $onebyoneStar = Database::searchP("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = ? GROUP BY `stars` ORDER BY `stars` DESC", "s", [$result_data['id']]);
                 $totalScore = 0;
                 $totalreviewCount = 0;
                 $overallRating = 0;
@@ -189,7 +215,7 @@ if ($result_num != 0) {
                                 <div style="display: flex; justify-content: end;">
                                     <?php
                                     if (isset($_SESSION["u"])) {
-                                        $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $_SESSION["u"]["email"] . "' AND `wish_p_id` = '" . $result_data["id"] . "'");
+                                        $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$_SESSION["u"]["email"], $result_data["id"]]);
 
                                         if ($user_wish_rs->num_rows == 0) {
                                     ?>

@@ -9,9 +9,9 @@ if (isset($_SESSION["admin"])) {
     if ($chat_rs->num_rows > 0) {
         for ($x = 0; $x < $chat_rs->num_rows; $x++) {
             $chat = $chat_rs->fetch_assoc();
-            $chat_details_Rs = Database::search("SELECT * FROM `msgadmin` WHERE `sender` = '" . $chat["sender"] . "' ORDER BY `date` DESC");
+            $chat_details_Rs = Database::searchP("SELECT * FROM `msgadmin` WHERE `sender` = ? ORDER BY `date` DESC", "s", [$chat["sender"]]);
             $chat_details = $chat_details_Rs->fetch_assoc();
-            $user_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $chat["sender"] . "'");
+            $user_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$chat["sender"]]);
             $user = $user_rs->fetch_assoc();
 
             if (empty($user["img"])) {
