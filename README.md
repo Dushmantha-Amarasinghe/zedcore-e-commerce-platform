@@ -1,142 +1,66 @@
-# Zedcore E-Commerce Platform
+# Zedcore
 
-Zedcore is a full-featured e-commerce web application built with PHP, JavaScript, and CSS. It supports user and admin management, product listings, shopping cart, order processing, chat, and more.
+An online shop built with PHP, MySQL and JavaScript. Buyers search products, use a cart and wishlist, pay and see their orders. Users can open a shop and sell. Admins manage users, products, orders and reports from a separate panel.
 
-## Features
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-7952B3?logo=bootstrap&logoColor=white)
+![jQuery](https://img.shields.io/badge/jQuery-0769AD?logo=jquery&logoColor=white)
+![Semantic UI](https://img.shields.io/badge/Semantic_UI-35BDB2?logo=semanticuireact&logoColor=white)
+![PHPMailer](https://img.shields.io/badge/PHPMailer-4F5B93?logo=php&logoColor=white)
 
-- User registration, login, and profile management
-- Product catalog with search and filtering
-- Shopping cart and wishlist functionality
-- Order history and invoice generation
-- Seller account management and product addition
-- Admin panel for managing users, products, orders, and reports
-- Chat and support system
-- Password reset and email notifications (via PHPMailer)
-- Responsive design using Semantic UI, Bootstrap, and custom CSS
-- Animations and interactive UI components
+## What it does
 
-## Project Structure
+- Sign up, sign in and password reset with an emailed code
+- Product search and filters, cart, wishlist, invoices and order history
+- Seller accounts to add and update products
+- Admin panel where each admin gets their own permissions
+- Chat between buyers and admins
+- Payments through PayHere (demo values only)
+- Order and account emails with PHPMailer
+
+## Setup
+
+Runs on PHP 8.3 with MySQL 8.
+
+1. Put the folder in your web server's root and name it `project` (`htdocs` in XAMPP). The links in the emails use that name.
+
+2. Import `database/zedcore.sql`, then `database/starter-data.sql`. They contain the tables and a few fixed lookup rows (gender, status, months, admin permissions), no user data. If you already have a database from an older version, do not import; run `database/security-migration.sql` on it instead.
+
+3. Copy `Process/config.example.php` to `Process/config.php` and enter your database details.
+
+4. Enter your SMTP details in the files that send mail: `Process/addAdminProcess.php`, `Process/adminCodeVeri.php`, `Process/changeOrderStatus.php`, `Process/forgotPassword.php`, `Process/resetPasswordSendProcess.php` and `Process/saveInvoiceProcess.php`. Admin sign-in sends an email, so it needs working SMTP.
+
+5. Create the first admin. Make a password hash:
+
+   ```
+   php -r "echo password_hash('your-password', PASSWORD_DEFAULT);"
+   ```
+
+   Then run this with your email and the hash:
+
+   ```sql
+   INSERT INTO admin (admin_email, fname, lname, role, password, added_date, gender_gender_id, status, req_password)
+   VALUES ('you@example.com', 'First', 'Admin', 'Owner', 'PASTE_HASH_HERE', NOW(), 1, 1, 0);
+
+   INSERT INTO admin_cat (admin_email, cat_id) VALUES
+   ('you@example.com', 1), ('you@example.com', 2), ('you@example.com', 3), ('you@example.com', 5),
+   ('you@example.com', 6), ('you@example.com', 7), ('you@example.com', 8), ('you@example.com', 9);
+   ```
+
+6. Open `http://localhost/project/index.php`. The admin login is `adminlogin.php`.
+
+`ProductPic/` and `profilepic/` must be writable for image uploads.
+
+## Tests
 
 ```
-├── aboutUs.php
-├── accset.php
-├── addproduct.php
-├── admin.php
-├── adminlogin.php
-├── adminPasswordReset.php
-├── cart.php
-├── Chat.php
-├── contact.php
-├── fotter.php
-├── header.php
-├── index.php
-├── invoice.php
-├── loading.php
-├── myproduct.php
-├── order-history.php
-├── pay.php
-├── pending-Purchase.php
-├── productView.php
-├── questionChat.php
-├── report.php
-├── searchresult.php
-├── signin.php
-├── style.css
-├── tophead.css
-├── updateproduct.php
-├── wishlist.php
-├── Animations/
-│   ├── accset.js
-│   ├── bootstrap.bundle.js
-│   ├── bootstrap.js
-│   └── ...
-├── database/
-│   └── ...
-├── homeProcess/
-│   └── ...
-├── Process/
-│   ├── addProduct.js
-│   ├── addProductProcess.php
-│   ├── admin.js
-│   ├── adminAdminSearch.php
-│   ├── adminResetSearch.php
-│   ├── accSetProcess.php
-│   ├── changeOrderStatus.php
-│   ├── connection.php
-│   ├── myproductProcess.js
-│   ├── pay.js
-│   ├── PHPMailer.php
-│   ├── POP3.php
-│   ├── OAuth.php
-│   ├── resetPasswordSendProcess.php
-│   ├── sendShopAlerts.php
-│   ├── SMTP.php
-│   ├── upProductProcess.php
-│   ├── updateAdminProfile.php
-│   ├── updateCategoryContentStatus.php
-│   ├── updateCategorySlideImg.php
-│   └── wishProcess.js
-├── ProductPic/
-│   └── ...
-├── profilepic/
-│   └── ...
-├── resourses/
-│   └── ...
-├── Styles/
-│   ├── addproduct.css
-│   ├── admin.css
-│   ├── cart.css
-│   ├── contact.css
-│   ├── font-awesome.min.css
-│   ├── home.css
-│   ├── invoice.css
-│   ├── loading.css
-│   ├── myproduct.css
-│   ├── pending-purchase.css
-│   ├── productView.css
-│   ├── searchresult.css
-│   ├── semantic.min.css
-│   ├── signin.css
-│   └── wishlist.css
+php tests/passwords_test.php
 ```
-
-## Setup Instructions
-
-1. **Clone the repository**  
-   `git clone <your-repo-url>`
-
-2. **Database Setup**  
-   - Import the database schema from the `database/` folder.
-   - Update `Process/connection.php` with your database credentials.
-
-3. **Configure Email**  
-   - Set up SMTP credentials in `Process/SMTP.php` and `Process/PHPMailer.php` for email notifications.
-
-4. **Run the Application**  
-   - Place the project in your web server's root directory (e.g., `htdocs` for XAMPP).
-   - Access the site via `http://localhost/project/index.php`.
-
-## Dependencies
-
-- PHP 7+
-- MySQL/MariaDB
-- [Semantic UI](https://semantic-ui.com/)
-- [Bootstrap](https://getbootstrap.com/)
-- [PHPMailer](https://github.com/PHPMailer/PHPMailer)
-- jQuery
-
-## Notes
-
-- For development, use XAMPP/LAMP/WAMP stack.
-- Make sure `ProductPic/` and `profilepic/` folders are writable for image uploads.
-- Admin features are accessible via `admin.php` after login.
 
 ## License
 
-## License
-
-This project is licensed for **educational and personal use only**. (./LICENSE)
-Commercial use, redistribution, or selling of this project or its code is **not permitted**.
-
-
-
+Free to use and modify for learning and personal projects. Not for commercial use or resale without written permission, see [LICENSE](LICENSE). Bootstrap, Semantic UI, jQuery and PHPMailer keep their own licenses.
