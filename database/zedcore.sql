@@ -98,7 +98,7 @@ CREATE TABLE `condition` (
 
 CREATE TABLE `delivery_fees` (
   `district_id_del` INT NOT NULL,
-  `free` DOUBLE NOT NULL,
+  `fee` DOUBLE NOT NULL,
   KEY `FK_delivery_fees_district` (`district_id_del`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
