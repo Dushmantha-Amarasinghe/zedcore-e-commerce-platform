@@ -69,10 +69,10 @@
                                     <div class="invoice-top">
                                         <div class="row">
                                             <?php
-                                            $address_rs = Database::search("SELECT * FROM `user_has_address` WHERE `user_email` = '" . $email . "'");
+                                            $address_rs = Database::searchP("SELECT * FROM `user_has_address` WHERE `user_email` = ?", "s", [$email]);
                                             $address_data = $address_rs->fetch_assoc();
 
-                                            $invoice_rs = Database::search("SELECT * FROM `invoice` WHERE `order_id` = '" . $oid . "'");
+                                            $invoice_rs = Database::searchP("SELECT * FROM `invoice` WHERE `order_id` = ?", "s", [$oid]);
                                             $invoice_data = $invoice_rs->fetch_assoc();
 
 
@@ -123,7 +123,7 @@
                                                     <tbody>
                                                         <?php
                                                         $subtotal = 0;
-                                                        $invoice_new_rs = Database::search("SELECT * FROM `invoice` WHERE `order_id` = '" . $oid . "'");
+                                                        $invoice_new_rs = Database::searchP("SELECT * FROM `invoice` WHERE `order_id` = ?", "s", [$oid]);
                                                         for ($x = 0; $invoice_new_rs->num_rows > $x; $x++) {
                                                 
                                                             $invoice_fetch_data = $invoice_new_rs->fetch_assoc();

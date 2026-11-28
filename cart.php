@@ -8,7 +8,7 @@ if (isset($_SESSION["u"])) {
     include "Process/connection.php";
 
 
-    $user_full_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $user_ses["email"] . "'");
+    $user_full_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$user_ses["email"]]);
     if ($user_full_rs->num_rows == 1) {
         $user_full_data = $user_full_rs->fetch_assoc();
 
@@ -291,7 +291,7 @@ if (isset($_SESSION["u"])) {
 
             <?php
 
-            $user_cart_rs = Database::search("SELECT * FROM `cart` WHERE `user_id` = '" . $email . "'");
+            $user_cart_rs = Database::searchP("SELECT * FROM `cart` WHERE `user_id` = ?", "s", [$email]);
 
             ?>
 
@@ -313,10 +313,10 @@ if (isset($_SESSION["u"])) {
                         for ($x = 0; $user_cart_rs->num_rows  > $x; $x++) {
                             $user_cart_data = $user_cart_rs->fetch_assoc();
 
-                            $product_details_rs = Database::search("SELECT * FROM `product` WHERE `id` = '" . $user_cart_data['product_id'] . "' ");
+                            $product_details_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ? ", "s", [$user_cart_data['product_id']]);
                             $product_details = $product_details_rs->fetch_assoc();
 
-                            $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $user_cart_data['product_id'] . "'");
+                            $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$user_cart_data['product_id']]);
                             $product_img_data = $product_img_rs->fetch_assoc();
 
                             if ($product_details["qty"] > 0) {

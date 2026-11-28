@@ -276,9 +276,9 @@ include "header.php";
         if (isset($_SESSION["u"])) {
 
 
-            Database::iud("DELETE FROM `recommend_product` WHERE `user_id` = '" . $user["id"] . "' AND `increment_id` NOT IN (SELECT `increment_id` FROM (SELECT `increment_id` FROM `recommend_product` WHERE user_id = '" . $user["id"] . "' ORDER BY `increment_id` DESC LIMIT 5) AS last_five)");
+            Database::iudP("DELETE FROM `recommend_product` WHERE `user_id` = ? AND `increment_id` NOT IN (SELECT `increment_id` FROM (SELECT `increment_id` FROM `recommend_product` WHERE user_id = ? ORDER BY `increment_id` DESC LIMIT 5) AS last_five)", "ss", [$user["id"], $user["id"]]);
 
-            $mostClickedCat = Database::search("SELECT COUNT(`category_cat_id`) AS `amount`, product.category_cat_id FROM `recommend_product` INNER JOIN `product` ON `product`.id = `recommend_product`.product_id WHERE `user_id` = '" . $user["id"] . "' GROUP BY `category_cat_id` ORDER BY `amount` DESC LIMIT 1;");
+            $mostClickedCat = Database::searchP("SELECT COUNT(`category_cat_id`) AS `amount`, product.category_cat_id FROM `recommend_product` INNER JOIN `product` ON `product`.id = `recommend_product`.product_id WHERE `user_id` = ? GROUP BY `category_cat_id` ORDER BY `amount` DESC LIMIT 1;", "s", [$user["id"]]);
 
             if ($mostClickedCat->num_rows > 0) {
                 $mostClickedCat = $mostClickedCat->fetch_assoc();
@@ -303,19 +303,19 @@ include "header.php";
 
 
                             <?php
-                            $smartPhone_rs = Database::search("SELECT * FROM `product` INNER JOIN category ON product.category_cat_id = category.cat_id WHERE `category_cat_id` = '" . $mostClickedCat["category_cat_id"] . "' ORDER BY RAND() LIMIT 8");
+                            $smartPhone_rs = Database::searchP("SELECT * FROM `product` INNER JOIN category ON product.category_cat_id = category.cat_id WHERE `category_cat_id` = ? ORDER BY RAND() LIMIT 8", "s", [$mostClickedCat["category_cat_id"]]);
                             for ($x = 0; $x < $smartPhone_rs->num_rows; $x++) {
                                 $smartPhone_data = $smartPhone_rs->fetch_assoc();
 
 
-                                $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $smartPhone_data["id"] . "'");
+                                $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$smartPhone_data["id"]]);
                                 $product_img_data = $product_img_rs->fetch_assoc();
 
 
                                 if ($smartPhone_data["status_status_id"] == 1 && $smartPhone_data["admin_status"] == 1) {
 
-                                    $total_reviews = Database::search("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = '" . $smartPhone_data['id'] . "' ORDER BY `review_id` DESC");
-                                    $onebyoneStar = Database::search("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = '" . $smartPhone_data['id'] . "' GROUP BY `stars` ORDER BY `stars` DESC");
+                                    $total_reviews = Database::searchP("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = ? ORDER BY `review_id` DESC", "s", [$smartPhone_data['id']]);
+                                    $onebyoneStar = Database::searchP("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = ? GROUP BY `stars` ORDER BY `stars` DESC", "s", [$smartPhone_data['id']]);
                                     $totalScore = 0;
                                     $totalreviewCount = 0;
                                     $overallRating = 0;
@@ -354,7 +354,7 @@ include "header.php";
                                                         <div style="display: flex;">
                                                             <?php
                                                             if (isset($_SESSION["u"])) {
-                                                                $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $user_full_details["email"] . "' AND `wish_p_id` = '" . $smartPhone_data["id"] . "'");
+                                                                $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$user_full_details["email"], $smartPhone_data["id"]]);
 
                                                                 if ($user_wish_rs->num_rows == 0) {
                                                             ?>
@@ -422,7 +422,7 @@ include "header.php";
                                                         <div style="display: flex;">
                                                             <?php
                                                             if (isset($_SESSION["u"])) {
-                                                                $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $user_full_details["email"] . "' AND `wish_p_id` = '" . $smartPhone_data["id"] . "'");
+                                                                $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$user_full_details["email"], $smartPhone_data["id"]]);
 
                                                                 if ($user_wish_rs->num_rows == 0) {
                                                             ?>
@@ -508,14 +508,14 @@ include "header.php";
                         $smartPhone_data = $smartPhone_rs->fetch_assoc();
 
 
-                        $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $smartPhone_data["id"] . "'");
+                        $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$smartPhone_data["id"]]);
                         $product_img_data = $product_img_rs->fetch_assoc();
 
 
                         if ($smartPhone_data["status_status_id"] == 1 && $smartPhone_data["admin_status"] == 1) {
 
-                            $total_reviews = Database::search("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = '" . $smartPhone_data['id'] . "' ORDER BY `review_id` DESC");
-                            $onebyoneStar = Database::search("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = '" . $smartPhone_data['id'] . "' GROUP BY `stars` ORDER BY `stars` DESC");
+                            $total_reviews = Database::searchP("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = ? ORDER BY `review_id` DESC", "s", [$smartPhone_data['id']]);
+                            $onebyoneStar = Database::searchP("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = ? GROUP BY `stars` ORDER BY `stars` DESC", "s", [$smartPhone_data['id']]);
                             $totalScore = 0;
                             $totalreviewCount = 0;
                             $overallRating = 0;
@@ -554,7 +554,7 @@ include "header.php";
                                                 <div style="display: flex;">
                                                     <?php
                                                     if (isset($_SESSION["u"])) {
-                                                        $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $user_full_details["email"] . "' AND `wish_p_id` = '" . $smartPhone_data["id"] . "'");
+                                                        $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$user_full_details["email"], $smartPhone_data["id"]]);
 
                                                         if ($user_wish_rs->num_rows == 0) {
                                                     ?>
@@ -622,7 +622,7 @@ include "header.php";
                                                 <div style="display: flex;">
                                                     <?php
                                                     if (isset($_SESSION["u"])) {
-                                                        $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $user_full_details["email"] . "' AND `wish_p_id` = '" . $smartPhone_data["id"] . "'");
+                                                        $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$user_full_details["email"], $smartPhone_data["id"]]);
 
                                                         if ($user_wish_rs->num_rows == 0) {
                                                     ?>
@@ -704,14 +704,14 @@ include "header.php";
                     for ($x = 0; $x < $smartPhone_rs->num_rows; $x++) {
                         $smartPhone_data = $smartPhone_rs->fetch_assoc();
 
-                        $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $smartPhone_data["id"] . "'");
+                        $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$smartPhone_data["id"]]);
                         $product_img_data = $product_img_rs->fetch_assoc();
 
 
                         if ($smartPhone_data["status_status_id"] == 1) {
 
-                            $total_reviews = Database::search("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = '" . $smartPhone_data['id'] . "' ORDER BY `review_id` DESC");
-                            $onebyoneStar = Database::search("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = '" . $smartPhone_data['id'] . "' GROUP BY `stars` ORDER BY `stars` DESC");
+                            $total_reviews = Database::searchP("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = ? ORDER BY `review_id` DESC", "s", [$smartPhone_data['id']]);
+                            $onebyoneStar = Database::searchP("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = ? GROUP BY `stars` ORDER BY `stars` DESC", "s", [$smartPhone_data['id']]);
                             $totalScore = 0;
                             $totalreviewCount = 0;
                             $overallRating = 0;
@@ -749,7 +749,7 @@ include "header.php";
                                                 <div style="display: flex;">
                                                     <?php
                                                     if (isset($_SESSION["u"])) {
-                                                        $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $user_full_details["email"] . "' AND `wish_p_id` = '" . $smartPhone_data["id"] . "'");
+                                                        $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$user_full_details["email"], $smartPhone_data["id"]]);
 
                                                         if ($user_wish_rs->num_rows == 0) {
                                                     ?>
@@ -817,7 +817,7 @@ include "header.php";
                                                 <div style="display: flex;">
                                                     <?php
                                                     if (isset($_SESSION["u"])) {
-                                                        $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $user_full_details["email"] . "' AND `wish_p_id` = '" . $smartPhone_data["id"] . "'");
+                                                        $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$user_full_details["email"], $smartPhone_data["id"]]);
 
                                                         if ($user_wish_rs->num_rows == 0) {
                                                     ?>

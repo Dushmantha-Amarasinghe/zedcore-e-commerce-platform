@@ -8,13 +8,13 @@ if (isset($_SESSION["u"])) {
     include "Process/connection.php";
 
 
-    $user_full_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $user_ses["email"] . "'");
+    $user_full_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$user_ses["email"]]);
     if ($user_full_rs->num_rows == 1) {
         $user_full_data = $user_full_rs->fetch_assoc();
 
         if ($user_full_data["sell_approve"] == 1) {
 
-            $shop_rs = Database::search("SELECT * FROM `shop` WHERE `seller_id` = '" . $user_full_data["email"] . "'");
+            $shop_rs = Database::searchP("SELECT * FROM `shop` WHERE `seller_id` = ?", "s", [$user_full_data["email"]]);
             $shop = $shop_rs->fetch_assoc();
 
 

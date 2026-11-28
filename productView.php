@@ -15,7 +15,7 @@ if (isset($_GET["pid"])) {
         $user_ses = $_SESSION["u"];
         $email = $_SESSION["u"]["email"];
 
-        $user_full_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $user_ses["email"] . "'");
+        $user_full_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$user_ses["email"]]);
         if ($user_full_rs->num_rows == 1) {
             $user_full_data = $user_full_rs->fetch_assoc();
 
@@ -31,10 +31,10 @@ if (isset($_GET["pid"])) {
         }
     }
 
-    $product_data_rs = Database::search("SELECT `product`.id,`product`.spec,`product`.price,`product`.qty,`product`.`description`,
+    $product_data_rs = Database::searchP("SELECT `product`.id,`product`.spec,`product`.price,`product`.qty,`product`.`description`,
     `product`.title,`view`,`product`.user_email,`model`.model_name AS mname,brand.brand_name AS bname,brand.brand_id AS bid,`category_cat_id` AS cid,`model_id` AS mid,`shop`.shop_name AS shop,`shop`.`shop_id` FROM `product` 
     INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `shop` ON `shop`.`seller_id` = `product`.user_email INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` 
-    INNER JOIN `model` ON `model`.`model_id` = `model_has_brand`.`model_model_id` WHERE `product`.`id` = '" . $pid . "';");
+    INNER JOIN `model` ON `model`.`model_id` = `model_has_brand`.`model_model_id` WHERE `product`.`id` = ?;", "s", [$pid]);
 
 
     if ($product_data_rs->num_rows == 1) {
@@ -302,7 +302,7 @@ if (isset($_GET["pid"])) {
                         <div class="secondBoxlayer">
                             <div class="imgMini1">
                                 <?php
-                                $img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $pid . "'");
+                                $img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$pid]);
 
                                 $img_num = $img_rs->num_rows;
                                 $img = array();
@@ -324,7 +324,7 @@ if (isset($_GET["pid"])) {
 
                             </div>
                             <?php
-                            $img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $pid . "'");
+                            $img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$pid]);
                             $img_fetch = $img_rs->fetch_assoc();
                             ?>
 
@@ -336,7 +336,7 @@ if (isset($_GET["pid"])) {
                             <div class="imgMini2">
 
                                 <?php
-                                $img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $pid . "'");
+                                $img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$pid]);
 
                                 $img_num = $img_rs->num_rows;
                                 $img = array();
@@ -362,8 +362,8 @@ if (isset($_GET["pid"])) {
 
                     </div>
                     <?php
-                    $total_reviews = Database::search("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = '" . $product_data['id'] . "' ORDER BY `review_id` DESC");
-                    $onebyoneStar = Database::search("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = '" . $product_data['id'] . "' GROUP BY `stars` ORDER BY `stars` DESC");
+                    $total_reviews = Database::searchP("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = ? ORDER BY `review_id` DESC", "s", [$product_data['id']]);
+                    $onebyoneStar = Database::searchP("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = ? GROUP BY `stars` ORDER BY `stars` DESC", "s", [$product_data['id']]);
                     $totalScore = 0;
                     $totalreviewCount = 0;
                     $overallRating = 0;
@@ -411,12 +411,12 @@ if (isset($_GET["pid"])) {
                             <label style="font-size: 15px; font-weight: 500;">Color Family : </label>
                             <div class="inline fields" style="margin-top: 5px;">
                                 <?php
-                                $color_rs = Database::search("SELECT * FROM `product_has_color` INNER JOIN `color` ON `color`.`clr_id` = `product_has_color`.`color_clr_id` WHERE `product_id` IN (SELECT `product`.`id` FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` WHERE `user_email` = '" . $product_data["user_email"] . "' AND `model_model_id` = '" . $product_data["mid"] . "' AND `price` = '" . $product_data["price"] . "' )");
+                                $color_rs = Database::searchP("SELECT * FROM `product_has_color` INNER JOIN `color` ON `color`.`clr_id` = `product_has_color`.`color_clr_id` WHERE `product_id` IN (SELECT `product`.`id` FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` WHERE `user_email` = ? AND `model_model_id` = ? AND `price` = ? )", "sss", [$product_data["user_email"], $product_data["mid"], $product_data["price"]]);
 
                                 for ($x = 0; $color_rs->num_rows > $x; $x++) {
                                     $color_data = $color_rs->fetch_assoc();
 
-                                    $p_qty_rs = Database::search("SELECT `qty` FROM `product` WHERE `id` = '" . $color_data["product_id"] . "'");
+                                    $p_qty_rs = Database::searchP("SELECT `qty` FROM `product` WHERE `id` = ?", "s", [$color_data["product_id"]]);
                                     $p_qty = $p_qty_rs->fetch_assoc();
 
                                     if ($p_qty["qty"] > 0) {
@@ -483,7 +483,7 @@ if (isset($_GET["pid"])) {
                             </div>
                             <?php
                             if (isset($_SESSION["u"])) {
-                                $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $email . "' AND `wish_p_id` = '" . $product_data['id'] . "'");
+                                $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$email, $product_data['id']]);
 
                                 if ($user_wish_rs->num_rows == 0) {
                             ?>
@@ -547,7 +547,7 @@ if (isset($_GET["pid"])) {
                     <div class="reviewSec">
                         <?php
 
-                        $review_rs = Database::search("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = '" . $product_data['id'] . "' ORDER BY `review_id` DESC");
+                        $review_rs = Database::searchP("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = ? ORDER BY `review_id` DESC", "s", [$product_data['id']]);
 
                         if ($review_rs->num_rows > 0) {
                             for ($x = 0; $review_rs->num_rows > $x; $x++) {
@@ -593,7 +593,7 @@ if (isset($_GET["pid"])) {
                             </div>
                             <?php
                             if (isset($_SESSION["u"])) {
-                                $follow_rs = Database::search("SELECT * FROM `followed_shop` WHERE `user_id` = '" . $email . "' AND `shop_id` = '" . $product_data['shop_id'] . "'");
+                                $follow_rs = Database::searchP("SELECT * FROM `followed_shop` WHERE `user_id` = ? AND `shop_id` = ?", "ss", [$email, $product_data['shop_id']]);
 
                                 if ($follow_rs->num_rows == 0) {
                             ?>
@@ -640,7 +640,7 @@ if (isset($_GET["pid"])) {
 
                         <?php
 
-                        $question_rs = Database::search("SELECT * FROM `question` INNER JOIN `user` ON `user`.email = `question`.ques_user_id WHERE `pid` = '" . $product_data['id'] . "' ORDER BY `time` DESC");
+                        $question_rs = Database::searchP("SELECT * FROM `question` INNER JOIN `user` ON `user`.email = `question`.ques_user_id WHERE `pid` = ? ORDER BY `time` DESC", "s", [$product_data['id']]);
 
                         if ($question_rs->num_rows > 0) {
                             for ($z = 0; $question_rs->num_rows > $z; $z++) {
@@ -730,17 +730,17 @@ if (isset($_GET["pid"])) {
                     <div class="scrolldiv" id="phones">
                         <div class="row  g-2" style="width: max-content; flex-wrap: nowrap;">
                             <?php
-                            $smartPhone_rs = Database::search("SELECT * FROM `product` INNER JOIN category_has_brand ON product.category_cat_id = category_has_brand.category_cat_id WHERE `product`.`category_cat_id` = '" . $product_data['cid'] . "' AND `brand_brand_id` = '" . $product_data['bid'] . "' AND `product`.id != '" . $product_data['id'] . "' LIMIT 6");
+                            $smartPhone_rs = Database::searchP("SELECT * FROM `product` INNER JOIN category_has_brand ON product.category_cat_id = category_has_brand.category_cat_id WHERE `product`.`category_cat_id` = ? AND `brand_brand_id` = ? AND `product`.id != ? LIMIT 6", "sss", [$product_data['cid'], $product_data['bid'], $product_data['id']]);
                             for ($x = 0; $x < $smartPhone_rs->num_rows; $x++) {
                                 $smartPhone_data = $smartPhone_rs->fetch_assoc();
 
-                                $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $smartPhone_data["id"] . "'");
+                                $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$smartPhone_data["id"]]);
                                 $product_img_data = $product_img_rs->fetch_assoc();
 
 
                                 if ($smartPhone_data["status_status_id"] == 1) {
-                                    $total_reviews = Database::search("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = '" . $smartPhone_data['id'] . "' ORDER BY `review_id` DESC");
-                                    $onebyoneStar = Database::search("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = '" . $smartPhone_data['id'] . "' GROUP BY `stars` ORDER BY `stars` DESC");
+                                    $total_reviews = Database::searchP("SELECT * FROM `review` INNER JOIN `user` ON `user`.email = `review`.rev_user_id WHERE `product_id` = ? ORDER BY `review_id` DESC", "s", [$smartPhone_data['id']]);
+                                    $onebyoneStar = Database::searchP("SELECT COUNT(*) AS scount,`stars` FROM review WHERE `product_id` = ? GROUP BY `stars` ORDER BY `stars` DESC", "s", [$smartPhone_data['id']]);
                                     $totalScore = 0;
                                     $totalreviewCount = 0;
                                     $overallRating = 0;
@@ -778,7 +778,7 @@ if (isset($_GET["pid"])) {
                                                         <div style="display: flex;">
                                                             <?php
                                                             if (isset($_SESSION["u"])) {
-                                                                $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $user_full_data["email"] . "' AND `wish_p_id` = '" . $smartPhone_data["id"] . "'");
+                                                                $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ? AND `wish_p_id` = ?", "ss", [$user_full_data["email"], $smartPhone_data["id"]]);
 
                                                                 if ($user_wish_rs->num_rows == 0) {
                                                             ?>

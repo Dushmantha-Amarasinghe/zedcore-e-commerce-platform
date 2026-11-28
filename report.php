@@ -4,7 +4,7 @@ session_start();
 include "process/connection.php";
 
 if (isset($_SESSION["admin"])) {
-    $permissionValidation = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "'");
+    $permissionValidation = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ?", "s", [$_SESSION["admin"]["admin_id"]]);
     if ($permissionValidation->num_rows > 0) {
         $array = array();
         for ($i = 0; $i < $permissionValidation->num_rows; $i++) {
@@ -87,13 +87,21 @@ if (isset($_SESSION["admin"])) {
                         $query = "SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id`";
 
                         $condition = [];
+                        $conditionTypes = "";
+                        $conditionParams = [];
 
                         if (isset($_GET["sD"]) && !empty($_GET["sD"]) && isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `datetime_added` BETWEEN '" . $_GET["sD"] . "' AND '" . $_GET["eD"] . "'";
+                            $condition[] = " `datetime_added` BETWEEN ? AND ?";
+                            $conditionTypes .= "ss";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"], $_GET["eD"]]);
                         } else if (isset($_GET["sD"]) && !empty($_GET["sD"])) {
-                            $condition[] = " `datetime_added` >= '" . $_GET["sD"] . "'";
+                            $condition[] = " `datetime_added` >= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"]]);
                         } else if (isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `datetime_added` <= '" . $_GET["eD"] . "'";
+                            $condition[] = " `datetime_added` <= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["eD"]]);
                         }
                         if ($status == 1) {
                             $condition[] = " `status_status_id` = '1'";
@@ -104,7 +112,7 @@ if (isset($_SESSION["admin"])) {
                             $query .= " WHERE" . implode(" AND", $condition) . "";
                         }
 
-                        $result_rs = Database::search($query);
+                        $result_rs = Database::searchP($query, $conditionTypes, $conditionParams);
 
                         if ($result_rs->num_rows > 0) {
                 ?>
@@ -124,7 +132,7 @@ if (isset($_SESSION["admin"])) {
                                     <?php
                                     for ($i = 0; $i < $result_rs->num_rows; $i++) {
                                         $result = $result_rs->fetch_assoc();
-                                        $img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id`='" . $result["id"] . "'");
+                                        $img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id`=?", "s", [$result["id"]]);
                                         $img = $img_rs->fetch_assoc();
 
 
@@ -213,13 +221,21 @@ if (isset($_SESSION["admin"])) {
                         $query = "SELECT * FROM `user`";
 
                         $condition = [];
+                        $conditionTypes = "";
+                        $conditionParams = [];
 
                         if (isset($_GET["sD"]) && !empty($_GET["sD"]) && isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `joined_date` BETWEEN '" . $_GET["sD"] . "' AND '" . $_GET["eD"] . "'";
+                            $condition[] = " `joined_date` BETWEEN ? AND ?";
+                            $conditionTypes .= "ss";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"], $_GET["eD"]]);
                         } else if (isset($_GET["sD"]) && !empty($_GET["sD"])) {
-                            $condition[] = " `joined_date` >= '" . $_GET["sD"] . "'";
+                            $condition[] = " `joined_date` >= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"]]);
                         } else if (isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `joined_date` <= '" . $_GET["eD"] . "'";
+                            $condition[] = " `joined_date` <= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["eD"]]);
                         }
                         if ($status == 1) {
                             $condition[] = " `status_status_id` = '1'";
@@ -230,7 +246,7 @@ if (isset($_SESSION["admin"])) {
                             $query .= " WHERE" . implode(" AND", $condition) . "";
                         }
 
-                        $result_rs = Database::search($query);
+                        $result_rs = Database::searchP($query, $conditionTypes, $conditionParams);
 
                         if ($result_rs->num_rows > 0) {
                         ?>
@@ -358,13 +374,21 @@ if (isset($_SESSION["admin"])) {
                         $query = "SELECT * FROM `admin`";
 
                         $condition = [];
+                        $conditionTypes = "";
+                        $conditionParams = [];
 
                         if (isset($_GET["sD"]) && !empty($_GET["sD"]) && isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `added_date` BETWEEN '" . $_GET["sD"] . "' AND '" . $_GET["eD"] . "'";
+                            $condition[] = " `added_date` BETWEEN ? AND ?";
+                            $conditionTypes .= "ss";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"], $_GET["eD"]]);
                         } else if (isset($_GET["sD"]) && !empty($_GET["sD"])) {
-                            $condition[] = " `added_date` >= '" . $_GET["sD"] . "'";
+                            $condition[] = " `added_date` >= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"]]);
                         } else if (isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `added_date` <= '" . $_GET["eD"] . "'";
+                            $condition[] = " `added_date` <= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["eD"]]);
                         }
                         if ($status == 1) {
                             $condition[] = " `status` = '1'";
@@ -375,7 +399,7 @@ if (isset($_SESSION["admin"])) {
                             $query .= " WHERE" . implode(" AND", $condition) . "";
                         }
 
-                        $result_rs = Database::search($query);
+                        $result_rs = Database::searchP($query, $conditionTypes, $conditionParams);
 
                         if ($result_rs->num_rows > 0) {
                         ?>
@@ -489,13 +513,21 @@ if (isset($_SESSION["admin"])) {
                         $query = "SELECT * FROM `shop`";
 
                         $condition = [];
+                        $conditionTypes = "";
+                        $conditionParams = [];
 
                         if (isset($_GET["sD"]) && !empty($_GET["sD"]) && isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `shop_jonied_date` BETWEEN '" . $_GET["sD"] . "' AND '" . $_GET["eD"] . "'";
+                            $condition[] = " `shop_jonied_date` BETWEEN ? AND ?";
+                            $conditionTypes .= "ss";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"], $_GET["eD"]]);
                         } else if (isset($_GET["sD"]) && !empty($_GET["sD"])) {
-                            $condition[] = " `shop_jonied_date` >= '" . $_GET["sD"] . "'";
+                            $condition[] = " `shop_jonied_date` >= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"]]);
                         } else if (isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `shop_jonied_date` <= '" . $_GET["eD"] . "'";
+                            $condition[] = " `shop_jonied_date` <= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["eD"]]);
                         }
                         if ($status == 1) {
                             $condition[] = " `shop_status` = '1'";
@@ -506,7 +538,7 @@ if (isset($_SESSION["admin"])) {
                             $query .= " WHERE" . implode(" AND", $condition) . "";
                         }
 
-                        $result_rs = Database::search($query);
+                        $result_rs = Database::searchP($query, $conditionTypes, $conditionParams);
 
                         if ($result_rs->num_rows > 0) {
                         ?>
@@ -602,19 +634,27 @@ if (isset($_SESSION["admin"])) {
                         $query = "SELECT * FROM `invoice`";
 
                         $condition = [];
+                        $conditionTypes = "";
+                        $conditionParams = [];
 
                         if (isset($_GET["sD"]) && !empty($_GET["sD"]) && isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `date` BETWEEN '" . $_GET["sD"] . "' AND '" . $_GET["eD"] . "'";
+                            $condition[] = " `date` BETWEEN ? AND ?";
+                            $conditionTypes .= "ss";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"], $_GET["eD"]]);
                         } else if (isset($_GET["sD"]) && !empty($_GET["sD"])) {
-                            $condition[] = " `date` >= '" . $_GET["sD"] . "'";
+                            $condition[] = " `date` >= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["sD"]]);
                         } else if (isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                            $condition[] = " `date` <= '" . $_GET["eD"] . "'";
+                            $condition[] = " `date` <= ?";
+                            $conditionTypes .= "s";
+                            $conditionParams = array_merge($conditionParams, [$_GET["eD"]]);
                         }
                         if (!empty($condition)) {
                             $query .= " WHERE" . implode(" AND", $condition) . "";
                         }
 
-                        $result_rs = Database::search($query);
+                        $result_rs = Database::searchP($query, $conditionTypes, $conditionParams);
 
                         if ($result_rs->num_rows > 0) {
                         ?>
@@ -636,13 +676,13 @@ if (isset($_SESSION["admin"])) {
                                     for ($i = 0; $i < $result_rs->num_rows; $i++) {
                                         $result = $result_rs->fetch_assoc();
 
-                                        $product = Database::search("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` WHERE `product`.`id` = '" . $result["p_invoice_id"] . "'");
+                                        $product = Database::searchP("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` WHERE `product`.`id` = ?", "s", [$result["p_invoice_id"]]);
                                         $product = $product->fetch_assoc();
 
-                                        $img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id`='" . $result["p_invoice_id"] . "'");
+                                        $img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id`=?", "s", [$result["p_invoice_id"]]);
                                         $img = $img_rs->fetch_assoc();
 
-                                        $user = Database::search("SELECT * FROM `user` WHERE `email`='" . $result["in_user_email"] . "'");
+                                        $user = Database::searchP("SELECT * FROM `user` WHERE `email`=?", "s", [$result["in_user_email"]]);
                                         $user = $user->fetch_assoc();
 
                                         $date = explode(" ", $result["date"]);
@@ -729,19 +769,27 @@ if (isset($_SESSION["admin"])) {
                     $query = "SELECT * FROM `invoice`";
 
                     $condition = [];
+                    $conditionTypes = "";
+                    $conditionParams = [];
 
                     if (isset($_GET["sD"]) && !empty($_GET["sD"]) && isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                        $condition[] = " `date` BETWEEN '" . $_GET["sD"] . "' AND '" . $_GET["eD"] . "'";
+                        $condition[] = " `date` BETWEEN ? AND ?";
+                        $conditionTypes .= "ss";
+                        $conditionParams = array_merge($conditionParams, [$_GET["sD"], $_GET["eD"]]);
                     } else if (isset($_GET["sD"]) && !empty($_GET["sD"])) {
-                        $condition[] = " `date` >= '" . $_GET["sD"] . "'";
+                        $condition[] = " `date` >= ?";
+                        $conditionTypes .= "s";
+                        $conditionParams = array_merge($conditionParams, [$_GET["sD"]]);
                     } else if (isset($_GET["eD"]) && !empty($_GET["eD"])) {
-                        $condition[] = " `date` <= '" . $_GET["eD"] . "'";
+                        $condition[] = " `date` <= ?";
+                        $conditionTypes .= "s";
+                        $conditionParams = array_merge($conditionParams, [$_GET["eD"]]);
                     }
                     if (!empty($condition)) {
                         $query .= " WHERE" . implode(" AND", $condition) . "";
                     }
 
-                    $result_rs = Database::search($query);
+                    $result_rs = Database::searchP($query, $conditionTypes, $conditionParams);
 
                     if ($result_rs->num_rows > 0) {
                     ?>
@@ -763,13 +811,13 @@ if (isset($_SESSION["admin"])) {
                                     for ($i = 0; $i < $result_rs->num_rows; $i++) {
                                         $result = $result_rs->fetch_assoc();
 
-                                        $product = Database::search("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` WHERE `product`.`id` = '" . $result["p_invoice_id"] . "'");
+                                        $product = Database::searchP("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` WHERE `product`.`id` = ?", "s", [$result["p_invoice_id"]]);
                                         $product = $product->fetch_assoc();
 
-                                        $img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id`='" . $result["p_invoice_id"] . "'");
+                                        $img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id`=?", "s", [$result["p_invoice_id"]]);
                                         $img = $img_rs->fetch_assoc();
 
-                                        $user = Database::search("SELECT * FROM `user` WHERE `email`='" . $result["in_user_email"] . "'");
+                                        $user = Database::searchP("SELECT * FROM `user` WHERE `email`=?", "s", [$result["in_user_email"]]);
                                         $user = $user->fetch_assoc();
 
                                         $income = ((int)$product["price"] * (int)$result["in_qty"]) * 5 / 100;

@@ -8,7 +8,7 @@ if (isset($_SESSION["u"])) {
     include "Process/connection.php";
 
 
-    $user_full_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $user_ses["email"] . "'");
+    $user_full_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$user_ses["email"]]);
     if ($user_full_rs->num_rows == 1) {
         $user_full_data = $user_full_rs->fetch_assoc();
 
@@ -244,7 +244,7 @@ if (isset($_SESSION["u"])) {
 
             <?php
 
-            $user_wish_rs = Database::search("SELECT * FROM `wishlist` WHERE `userwish_id` = '" . $email . "'");
+            $user_wish_rs = Database::searchP("SELECT * FROM `wishlist` WHERE `userwish_id` = ?", "s", [$email]);
 
             ?>
             <div class="ui container segment" style="min-height: 55vh; padding: 0; padding-bottom: 50px; box-shadow: rgba(0, 0, 0, 0.2) 0px 18px 50px -10px; position: relative;">
@@ -264,10 +264,10 @@ if (isset($_SESSION["u"])) {
                         for ($x = 0; $user_wish_rs->num_rows  > $x; $x++) {
                             $user_wish_data = $user_wish_rs->fetch_assoc();
 
-                            $product_details_rs = Database::search("SELECT * FROM `product` WHERE `id` = '" . $user_wish_data['wish_p_id'] . "' ");
+                            $product_details_rs = Database::searchP("SELECT * FROM `product` WHERE `id` = ? ", "s", [$user_wish_data['wish_p_id']]);
                             $product_details = $product_details_rs->fetch_assoc();
 
-                            $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $user_wish_data['wish_p_id'] . "'");
+                            $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$user_wish_data['wish_p_id']]);
                             $product_img_data = $product_img_rs->fetch_assoc();
 
                             if ($product_details["qty"] > 0) {

@@ -9,12 +9,12 @@ if (isset($_SESSION["u"])) {
     $pageno;
 
 
-    $user_full_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $user_ses["email"] . "'");
+    $user_full_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$user_ses["email"]]);
     if ($user_full_rs->num_rows == 1) {
         $user_full_data = $user_full_rs->fetch_assoc();
 
         if ($user_full_data["sell_approve"] == 1) {
-            $shop_rs = Database::search("SELECT * FROM `shop` WHERE `seller_id` = '" . $user_ses["email"] . "'");
+            $shop_rs = Database::searchP("SELECT * FROM `shop` WHERE `seller_id` = ?", "s", [$user_ses["email"]]);
             $shop = $shop_rs->fetch_assoc();
 
 
@@ -81,7 +81,7 @@ if (isset($_SESSION["u"])) {
                                         <div class="item" onclick="window.location='index.php'"><i class="home icon"></i> Home</div>
                                         <div class="item" onclick="window.location='addproduct.php'"><i class="plus icon"></i> Add Products</div>
                                         <?php
-                                        $quest_rs = Database::search("SELECT title,product.id FROM `question` INNER JOIN `product` ON product.id = question.pid WHERE `user_email` = '" . $email . "' AND `msg_status` = '0' GROUP BY `pid`;");
+                                        $quest_rs = Database::searchP("SELECT title,product.id FROM `question` INNER JOIN `product` ON product.id = question.pid WHERE `user_email` = ? AND `msg_status` = '0' GROUP BY `pid`;", "s", [$email]);
                                         $ques_number = $quest_rs->num_rows;
 
 

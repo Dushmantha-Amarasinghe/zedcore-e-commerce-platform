@@ -5,7 +5,7 @@ if (isset($_SESSION["u"])) {
 
     $user = $_SESSION["u"];
     $email = $_SESSION["u"]["email"];
-    $user_full_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $email . "'");
+    $user_full_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$email]);
 
 
     if ($user_full_rs->num_rows > 0) {
@@ -217,10 +217,10 @@ if (isset($_SESSION["u"])) {
 
 
 
-                    $user_model_rs = Database::search("SELECT * FROM `model_has_brand` WHERE `id` = '" . $product_details["model_has_brand_id"] . "'");
+                    $user_model_rs = Database::searchP("SELECT * FROM `model_has_brand` WHERE `id` = ?", "s", [$product_details["model_has_brand_id"]]);
                     $user_model_data = $user_model_rs->fetch_assoc();
 
-                    $user_color_rs = Database::search("SELECT * FROM `product_has_color` WHERE `product_id` = '" . $product_details["id"] . "'");
+                    $user_color_rs = Database::searchP("SELECT * FROM `product_has_color` WHERE `product_id` = ?", "s", [$product_details["id"]]);
                     $user_color_data = $user_color_rs->fetch_assoc();
 
                     ?>
@@ -421,7 +421,7 @@ if (isset($_SESSION["u"])) {
                                     </div>
                                 </div>
                                 <?php
-                                $user_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $product_details["id"] . "'");
+                                $user_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$product_details["id"]]);
                                 $img = array();
 
                                 $img[0] = "resourses/image (2).png";

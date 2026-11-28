@@ -5,7 +5,7 @@ if (isset($_SESSION["u"])) {
 
     $user = $_SESSION["u"];
     $email = $_SESSION["u"]["email"];
-    $user_full_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $email . "'");
+    $user_full_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$email]);
 
 
     if ($user_full_rs->num_rows > 0) {
@@ -15,7 +15,7 @@ if (isset($_SESSION["u"])) {
 
         if ($user_full_data["sell_approve"] == 1) {
 
-            $shop_rs = Database::search("SELECT * FROM `shop` WHERE `seller_id` = '" . $user_full_data["email"] . "'");
+            $shop_rs = Database::searchP("SELECT * FROM `shop` WHERE `seller_id` = ?", "s", [$user_full_data["email"]]);
             $shop = $shop_rs->fetch_assoc();
 
             if (empty($user_full_data["img"])) {

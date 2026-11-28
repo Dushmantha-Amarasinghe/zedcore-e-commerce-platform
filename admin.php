@@ -3,7 +3,7 @@ session_start();
 include "Process/connection.php";
 if (isset($_SESSION["admin"])) {
 
-	$adminDetails_rs = Database::search("SELECT * FROM `admin` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "'");
+	$adminDetails_rs = Database::searchP("SELECT * FROM `admin` WHERE `admin_id` = ?", "s", [$_SESSION["admin"]["admin_id"]]);
 
 	$adminDetails = $adminDetails_rs->fetch_assoc();
 
@@ -58,7 +58,7 @@ if (isset($_SESSION["admin"])) {
 			</a>
 			<ul class="side-menu top">
 				<?php
-				$adminlogged_rs = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "'");
+				$adminlogged_rs = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ?", "s", [$_SESSION["admin"]["admin_id"]]);
 				for ($i = 0; $i < $adminlogged_rs->num_rows; $i++) {
 					$adminlogged = $adminlogged_rs->fetch_assoc();
 
@@ -243,7 +243,7 @@ if (isset($_SESSION["admin"])) {
 
 			for ($x = 0; $x < $invoice_num; $x++) {
 				$invoice_data = $invoice_rs->fetch_assoc();
-				$product = Database::search("SELECT * FROM `product` WHERE `product`.`id` = '" . $invoice_data["p_invoice_id"] . "'");
+				$product = Database::searchP("SELECT * FROM `product` WHERE `product`.`id` = ?", "s", [$invoice_data["p_invoice_id"]]);
 				$product = $product->fetch_assoc();
 				$income = ((int)$product["price"] * (int)$invoice_data["in_qty"]) * 5 / 100;
 
@@ -1428,7 +1428,7 @@ if (isset($_SESSION["admin"])) {
 		<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
 		<?php
-		$adminlogged_rs = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "'");
+		$adminlogged_rs = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ?", "s", [$_SESSION["admin"]["admin_id"]]);
 
 		$adminlogged = $adminlogged_rs->fetch_assoc();
 

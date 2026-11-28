@@ -53,7 +53,7 @@ include "Process/connection.php";
             if (isset($_SESSION["u"])) {
                 $user = $_SESSION["u"];
 
-                $user_full_details_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $user["email"] . "'");
+                $user_full_details_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$user["email"]]);
                 $user_full_details = $user_full_details_rs->fetch_assoc();
 
                 if ($user_full_details["sell_approve"] == 1) {

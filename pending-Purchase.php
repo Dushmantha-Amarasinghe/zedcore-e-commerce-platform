@@ -8,7 +8,7 @@ if (isset($_SESSION["u"])) {
     include "Process/connection.php";
 
 
-    $user_full_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $user_ses["email"] . "'");
+    $user_full_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$user_ses["email"]]);
     if ($user_full_rs->num_rows == 1) {
         $user_full_data = $user_full_rs->fetch_assoc();
 
@@ -24,7 +24,7 @@ if (isset($_SESSION["u"])) {
         if (isset($_GET["i"])) {
             $order_id = $_GET["i"];
 
-            $order_details_rs = Database::search("SELECT * FROM `purchase_history` WHERE `u_id` = '" . $user_full_data["id"] . "' AND `or_id` = '$order_id'");
+            $order_details_rs = Database::searchP("SELECT * FROM `purchase_history` WHERE `u_id` = ? AND `or_id` = ?", "ss", [$user_full_data["id"], $order_id]);
             if ($order_details_rs->num_rows > 0) {
                 $order = $order_details_rs->fetch_assoc();
 
@@ -226,7 +226,7 @@ if (isset($_SESSION["u"])) {
 
                     <?php
 
-                    $address_rs = Database::search("SELECT * FROM `invoice_address` WHERE `o_id` = '" . $order_id . "'");
+                    $address_rs = Database::searchP("SELECT * FROM `invoice_address` WHERE `o_id` = ?", "s", [$order_id]);
                     $address = $address_rs->fetch_assoc();
                     ?>
 
@@ -268,12 +268,12 @@ if (isset($_SESSION["u"])) {
                                 <tbody>
 
                                     <?php
-                                    $list_rs = Database::search("SELECT * FROM `purchase_history` WHERE `or_id` = '" . $order_id . "'");
+                                    $list_rs = Database::searchP("SELECT * FROM `purchase_history` WHERE `or_id` = ?", "s", [$order_id]);
 
-                                    $city_rs_del = Database::search("SELECT * FROM `city` WHERE `city_id` = '" . $address["city_city_id"] . "'");
+                                    $city_rs_del = Database::searchP("SELECT * FROM `city` WHERE `city_id` = ?", "s", [$address["city_city_id"]]);
                                     $cityfetch_rs_del = $city_rs_del->fetch_assoc();
                                     $delivery_fee_district = 700;
-                                    $delivery_fee_cal = Database::search("SELECT * FROM `delivery_fees` WHERE `district_id_del` = '" . $cityfetch_rs_del["district_district_id"] . "'");
+                                    $delivery_fee_cal = Database::searchP("SELECT * FROM `delivery_fees` WHERE `district_id_del` = ?", "s", [$cityfetch_rs_del["district_district_id"]]);
                                     if ($delivery_fee_cal->num_rows == 1) {
                                         $delivery = $delivery_fee_cal->fetch_assoc();
                                         $delivery_fee_district = $delivery["fee"];
@@ -284,10 +284,10 @@ if (isset($_SESSION["u"])) {
                                     for ($i = 0; $i < $list_rs->num_rows; $i++) {
                                         $list = $list_rs->fetch_assoc();
 
-                                        $product_details_rs = Database::search("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` WHERE `product`.`id` = '" . $list['p_id'] . "'");
+                                        $product_details_rs = Database::searchP("SELECT * FROM `product` INNER JOIN `model_has_brand` ON `model_has_brand`.`id` = `product`.`model_has_brand_id` INNER JOIN `brand` ON `brand`.`brand_id` = `model_has_brand`.`brand_brand_id` WHERE `product`.`id` = ?", "s", [$list['p_id']]);
                                         $product_details = $product_details_rs->fetch_assoc();
 
-                                        $product_img_rs = Database::search("SELECT * FROM `product_img` WHERE `product_id` = '" . $list['p_id'] . "'");
+                                        $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$list['p_id']]);
                                         $product_img_data = $product_img_rs->fetch_assoc();
 
 
@@ -361,7 +361,7 @@ if (isset($_SESSION["u"])) {
                     $city_rs = Database::search("SELECT * FROM `city`");
                     $province_rs = Database::search("SELECT * FROM `province`");
                     $district_rs = Database::search("SELECT * FROM `district`");
-                    $user_address_rs = Database::search("SELECT * FROM `invoice_address` INNER JOIN `city` ON invoice_address.city_city_id = city.city_id INNER JOIN  `district` ON city.district_district_id = district.district_id INNER JOIN `province` ON district.province_province_id = province.province_id WHERE `user_id` = '" . $user_full_data["id"] . "'");
+                    $user_address_rs = Database::searchP("SELECT * FROM `invoice_address` INNER JOIN `city` ON invoice_address.city_city_id = city.city_id INNER JOIN  `district` ON city.district_district_id = district.district_id INNER JOIN `province` ON district.province_province_id = province.province_id WHERE `user_id` = ?", "s", [$user_full_data["id"]]);
 
                     $city_num = $city_rs->num_rows;
                     $province_num = $province_rs->num_rows;

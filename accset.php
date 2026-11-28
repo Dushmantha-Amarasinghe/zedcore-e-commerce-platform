@@ -54,7 +54,7 @@ include "Process/connection.php";
             if (isset($_SESSION["u"])) {
                 $user = $_SESSION["u"];
 
-                $user_full_details_rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $user["email"] . "'");
+                $user_full_details_rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$user["email"]]);
                 $user_full_details = $user_full_details_rs->fetch_assoc();
 
                 if ($user_full_details["sell_approve"] == 1) {
@@ -313,7 +313,7 @@ include "Process/connection.php";
                     <div class="img-box" id="img_box">
                         <div class="img-circle" id="img_circle">
                             <?php
-                            $Uprofile =  Database::search("SELECT `img` FROM `user` WHERE `email` = '" . $email . "'");
+                            $Uprofile =  Database::searchP("SELECT `img` FROM `user` WHERE `email` = ?", "s", [$email]);
                             $Uprofile_data = $Uprofile->fetch_assoc();
                             if (empty($Uprofile_data["img"])) {
                                 if ($user["gender_gender_id"] == 1) {
@@ -377,7 +377,7 @@ include "Process/connection.php";
                             </div>
                         </div>
                         <?php
-                        $user_details =  Database::search("SELECT * FROM `user` INNER JOIN `gender` ON user.gender_gender_id = gender.gender_id WHERE `email` = '" . $email . "'");
+                        $user_details =  Database::searchP("SELECT * FROM `user` INNER JOIN `gender` ON user.gender_gender_id = gender.gender_id WHERE `email` = ?", "s", [$email]);
                         $user_details_data = $user_details->fetch_assoc();
                         ?>
                         <div class="scroll-details1">
@@ -500,7 +500,7 @@ include "Process/connection.php";
                     $city_rs = Database::search("SELECT * FROM `city`");
                     $province_rs = Database::search("SELECT * FROM `province`");
                     $district_rs = Database::search("SELECT * FROM `district`");
-                    $user_address_rs = Database::search("SELECT * FROM `user_has_address` INNER JOIN `city` ON user_has_address.city_city_id = city.city_id INNER JOIN  `district` ON city.district_district_id = district.district_id INNER JOIN `province` ON district.province_province_id = province.province_id WHERE `user_email` = '" . $email . "'");
+                    $user_address_rs = Database::searchP("SELECT * FROM `user_has_address` INNER JOIN `city` ON user_has_address.city_city_id = city.city_id INNER JOIN  `district` ON city.district_district_id = district.district_id INNER JOIN `province` ON district.province_province_id = province.province_id WHERE `user_email` = ?", "s", [$email]);
 
                     $city_num = $city_rs->num_rows;
                     $province_num = $province_rs->num_rows;
