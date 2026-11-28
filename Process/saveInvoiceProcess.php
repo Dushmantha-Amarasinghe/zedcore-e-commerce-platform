@@ -6,6 +6,7 @@ session_start();
 include "connection.php";
 include "SMTP.php";
 include "PHPMailer.php";
+include "mailSetup.php";
 include "Exception.php";
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -63,15 +64,7 @@ if (isset($_SESSION["u"])) {
             $id = $id_rs_set["invoice_id"];
 
             $mail = new PHPMailer;
-            $mail->IsSMTP();
-            $mail->Host = 'smtp.gmail.com';
-            $mail->SMTPAuth = true;
-            $mail->Username = 'dsbamarasinghe1234@gmail.com';
-            $mail->Password = 'REMOVED';
-            $mail->SMTPSecure = 'ssl';
-            $mail->Port = 465;
-            $mail->setFrom('dsbamarasinghe1234@gmail.com', 'Zedcore e-shopping | Order Status');
-            $mail->addReplyTo('dsbamarasinghe1234@gmail.com', 'Zedcore e-shopping | Order Status');
+            $mail = mail_setup($mail, 'Zedcore e-shopping | Order Status');
             $mail->addAddress($email);
             $mail->isHTML(true);
             $mail->Subject = 'Zedcore | Order Updates';

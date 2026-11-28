@@ -1,11 +1,29 @@
 <?php
 
+require_once __DIR__ . "/helpers.php";
+
 class Database{
     public static $connection;
 
+    public static function config(){
+        static $config;
+        if (!isset($config)) {
+            $defaults = array(
+                "mail_host" => "smtp.gmail.com",
+                "mail_port" => 465,
+                "mail_secure" => "ssl",
+                "mail_user" => "",
+                "mail_password" => "",
+                "base_url" => "http://localhost/project",
+                "support_email" => ""
+            );
+            $config = array_merge($defaults, require __DIR__ . "/config.php");
+        }
+        return $config;
+    }
     public static function setUpConnection(){
         if(!isset(Database::$connection)){
-            $c = require __DIR__ . "/config.php";
+            $c = Database::config();
             Database::$connection = new mysqli($c["host"], $c["user"], $c["password"], $c["name"], $c["port"]);
         }
     }

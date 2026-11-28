@@ -4,6 +4,7 @@ include "connection.php";
 include "passwords.php";
 include "SMTP.php";
 include "PHPMailer.php";
+include "mailSetup.php";
 include "Exception.php";
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -29,15 +30,7 @@ if (!isset($_SESSION["admin"])) {
         $mail = new PHPMailer(true);
 
         try {
-            $mail->isSMTP();
-            $mail->Host = 'smtp.gmail.com';
-            $mail->SMTPAuth = true;
-            $mail->Username = 'your@email.com';
-            $mail->Password = 'secret code';
-            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-            $mail->Port = 465;
-
-            $mail->setFrom('your@email.com', 'Forgot password');
+            $mail = mail_setup($mail, 'Forgot password');
             $mail->addAddress($email);
 
             $mail->isHTML(true);
@@ -60,7 +53,7 @@ if (!isset($_SESSION["admin"])) {
                             <h1 style="font-size: 25px; font-weight: bold; line-height: 45px;">Reset Your Password</h1>
                             <p style="margin-bottom: 24p;">You can reset your password by clicking the button below</p>
                             <div style="display:flex; align-items:center; justify-content:center;">
-                                <a href="https://localhost/project/adminPasswordReset.php?v=' . $vcode . '&e=' . urlencode($row["admin_email"]) . '" style="display: inline-block; background-color: #00b5ad; color: white; border-radius: 8px; padding: 15px; text-decoration: none; font-weight: bold;">
+                                <a href="' . Database::config()["base_url"] . '/adminPasswordReset.php?v=' . $vcode . '&e=' . urlencode($row["admin_email"]) . '" style="display: inline-block; background-color: #00b5ad; color: white; border-radius: 8px; padding: 15px; text-decoration: none; font-weight: bold;">
                                     <span>Reset Password</span>
                                 </a>
                             </div>

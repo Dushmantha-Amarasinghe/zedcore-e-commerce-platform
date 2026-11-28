@@ -3,6 +3,7 @@ session_start();
 include "connection.php";
 include "SMTP.php";
 include "PHPMailer.php";
+include "mailSetup.php";
 include "Exception.php";
 
 use PHPMailer\PHPMailer\PHPMailer;
@@ -36,15 +37,7 @@ if (isset($_GET["e"])) {
         Database::iudP("UPDATE `user` SET `verification_code` = ? WHERE `email` = ?", "ss", [$code, $email]);
 
         $mail = new PHPMailer;
-        $mail->IsSMTP();
-        $mail->Host = 'smtp.gmail.com';
-        $mail->SMTPAuth = true;
-        $mail->Username = 'your@email.com';
-        $mail->Password = 'secret code';
-        $mail->SMTPSecure = 'ssl';
-        $mail->Port = 465;
-        $mail->setFrom('your@email.com', 'Zedcore e-shopping | Reset Password');
-        $mail->addReplyTo('your@email.com', 'Zedcore e-shopping | Reset Password');
+        $mail = mail_setup($mail, 'Zedcore e-shopping | Reset Password');
         $mail->addAddress($email);
         $mail->isHTML(true);
         $mail->Subject = 'Zedcore | Verification Code';
