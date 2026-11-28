@@ -5,9 +5,9 @@ if (isset($_POST["admin"]) && !empty($_POST["admin"])) {
     include "connection.php";
 
 
-    $adminDetails_rs = Database::search("SELECT * FROM `admin` WHERE `admin_email` = '" . $_POST["admin"] . "'");
+    $adminDetails_rs = Database::searchP("SELECT * FROM `admin` WHERE `admin_email` = ?", "s", [$_POST["admin"]]);
     if ($adminDetails_rs->num_rows == 1) {
-        Database::iud("UPDATE `admin` SET `req_password` = '1' WHERE `admin_email` = '" . $_POST["admin"] . "'");
+        Database::iudP("UPDATE `admin` SET `req_password` = '1' WHERE `admin_email` = ?", "s", [$_POST["admin"]]);
         echo "success";
     } else {
         echo "Account not found!";

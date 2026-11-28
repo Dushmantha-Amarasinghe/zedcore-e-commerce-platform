@@ -1,6 +1,7 @@
 <?php
 session_start();
 include "connection.php";
+include "passwords.php";
 include "SMTP.php";
 include "PHPMailer.php";
 include "Exception.php";
@@ -8,7 +9,7 @@ include "Exception.php";
 use PHPMailer\PHPMailer\PHPMailer;
 
 if (isset($_SESSION["admin"])) {
-    $permissionValidation = Database::search("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = '" . $_SESSION["admin"]["admin_id"] . "' AND `cat_id` = '7'");
+    $permissionValidation = Database::searchP("SELECT * FROM `admin` INNER JOIN `admin_cat` ON `admin`.`admin_email`=`admin_cat`.`admin_email` WHERE `admin_id` = ? AND `cat_id` = '7'", "s", [$_SESSION["admin"]["admin_id"]]);
     if ($permissionValidation->num_rows  == 1) {
 
 
@@ -59,11 +60,11 @@ if (isset($_SESSION["admin"])) {
             $role = $_POST["role"];
             $gender = $_POST["gender"];
 
-            $admin_rs = Database::search("SELECT * FROM `admin` WHERE `admin_email` = '$email'");
+            $admin_rs = Database::searchP("SELECT * FROM `admin` WHERE `admin_email` = ?", "s", [$email]);
             if ($admin_rs->num_rows > 0) {
                 echo ("Email Already exsits!");
             } else {
-                $password = uniqid();
+                $password = bin2hex(random_bytes(16));
 
                 $d = new DateTime();
                 $tz = new DateTimeZone("Asia/Colombo");
@@ -107,7 +108,7 @@ if (isset($_SESSION["admin"])) {
                             <h1 style="font-size: 25px; font-weight: bold; line-height: 45px;">Create New Password</h1>
                             <p style="margin-bottom: 24p;">You can create your password by clicking the button below</p>
                             <div style="display:flex; align-items:center; justify-content:center;">
-                                <a href="https://localhost/project/adminPasswordReset.php?v=' . $password . '&e=' . $email . '" style="display: inline-block; background-color: #00b5ad; color: white; border-radius: 8px; padding: 15px; text-decoration: none;">
+                                <a href="https://localhost/project/adminPasswordReset.php?v=' . $password . '&e=' . urlencode($email) . '" style="display: inline-block; background-color: #00b5ad; color: white; border-radius: 8px; padding: 15px; text-decoration: none;">
                                     <span>Setup Password</span>
                                 </a>
                             </div>
@@ -128,31 +129,13 @@ if (isset($_SESSION["admin"])) {
 </table>';
 
                     $mail->send();
-                    Database::iud("INSERT INTO `admin` (`admin_email`,`fname`,`lname`,`role`,`password`,`added_date`,`gender_gender_id`,`status`,`req_password`) VALUES ('$email','$fname','$lname','$role','$password','$date','$gender','1','0')");
+                    Database::iudP("INSERT INTO `admin` (`admin_email`,`fname`,`lname`,`role`,`password`,`added_date`,`gender_gender_id`,`status`,`req_password`) VALUES (?,?,?,?,?,?,?,'1','0')", "sssssss", [$email, $fname, $lname, $role, pw_hash($password), $date, $gender]);
 
-                    if ($_POST["dash"] == 'true') {
-                        Database::iud("INSERT INTO `admin_cat` (`admin_email`,`cat_id`) VALUE ('$email','1')");
-                    }
-                    if ($_POST["product"] == 'true') {
-                        Database::iud("INSERT INTO `admin_cat` (`admin_email`,`cat_id`) VALUE ('$email','2')");
-                    }
-                    if ($_POST["order"] == 'true') {
-                        Database::iud("INSERT INTO `admin_cat` (`admin_email`,`cat_id`) VALUE ('$email','8')");
-                    }
-                    if ($_POST["hist"] == 'true') {
-                        Database::iud("INSERT INTO `admin_cat` (`admin_email`,`cat_id`) VALUE ('$email','3')");
-                    }
-                    if ($_POST["user"] == 'true') {
-                        Database::iud("INSERT INTO `admin_cat` (`admin_email`,`cat_id`) VALUE ('$email','5')");
-                    }
-                    if ($_POST["shop"] == 'true') {
-                        Database::iud("INSERT INTO `admin_cat` (`admin_email`,`cat_id`) VALUE ('$email','6')");
-                    }
-                    if ($_POST["admin"] == 'true') {
-                        Database::iud("INSERT INTO `admin_cat` (`admin_email`,`cat_id`) VALUE ('$email','7')");
-                    }
-                    if ($_POST["home"] == 'true') {
-                        Database::iud("INSERT INTO `admin_cat` (`admin_email`,`cat_id`) VALUE ('$email','9')");
+                    $permissions = array("dash" => 1, "product" => 2, "order" => 8, "hist" => 3, "user" => 5, "shop" => 6, "admin" => 7, "home" => 9);
+                    foreach ($permissions as $field => $catId) {
+                        if ($_POST[$field] == 'true') {
+                            Database::iudP("INSERT INTO `admin_cat` (`admin_email`,`cat_id`) VALUES (?,?)", "si", [$email, $catId]);
+                        }
                     }
                     echo "success";
                 } catch (Exception $e) {

@@ -1,6 +1,7 @@
 <?php
 session_start();
 include "connection.php";
+include "passwords.php";
 include "SMTP.php";
 include "PHPMailer.php";
 include "Exception.php";
@@ -15,9 +16,9 @@ if ($_POST["e"] != "") {
 
 
 
-        $user_exsist_rs = Database::search("SELECT * FROM `admin` WHERE `admin_email` = '" . $user_email . "' AND `password` = '$user_code'");
-        if ($user_exsist_rs->num_rows == 1) {
-            $user_data =  $user_exsist_rs->fetch_assoc();
+        $user_exsist_rs = Database::searchP("SELECT * FROM `admin` WHERE `admin_email` = ?", "s", [$user_email]);
+        $user_data = ($user_exsist_rs->num_rows == 1) ? $user_exsist_rs->fetch_assoc() : null;
+        if ($user_data !== null && pw_check($user_code, $user_data["password"], $needsRehash)) {
 
             if ($user_data["status"] == 2) {
                 echo "blocked";
@@ -76,6 +77,11 @@ if ($_POST["e"] != "") {
                 if (!$mail->send()) {
                     echo ("Something went wrong, Try again");
                 } else {
+                    if ($needsRehash) {
+                        Database::iudP("UPDATE `admin` SET `password` = ? WHERE `admin_email` = ?", "ss", [pw_hash($user_code), $user_email]);
+                    }
+                    unset($user_data["password"]);
+                    session_regenerate_id(true);
                     $_SESSION["admin"] = $user_data;
                     echo ('Success');
                 }

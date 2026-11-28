@@ -10,7 +10,7 @@ use PHPMailer\PHPMailer\PHPMailer;
 
 if (isset($_GET["e"])) {
     $email = $_GET['e'];  // get the email 
-    $rs = Database::search("SELECT * FROM `user` WHERE `email` = '" . $email . "'");
+    $rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ?", "s", [$email]);
     $n = $rs->num_rows;
     if ($email == "") {
         echo ("Please Enter Your Email Address to recover your account!");
@@ -30,7 +30,10 @@ if (isset($_GET["e"])) {
 
 
         $_SESSION["code"] = $code;
-        Database::iud("UPDATE `user` SET `verification_code` = '$code' WHERE `email` = '$email'");
+        $_SESSION["code_email"] = $email;
+        $_SESSION["code_tries"] = 0;
+        unset($_SESSION["pw_reset_email"]);
+        Database::iudP("UPDATE `user` SET `verification_code` = ? WHERE `email` = ?", "ss", [$code, $email]);
 
         $mail = new PHPMailer;
         $mail->IsSMTP();

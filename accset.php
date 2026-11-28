@@ -481,7 +481,7 @@ include "Process/connection.php";
                                 </div>
                                 <div class="col-md-6">
                                     <label for="inputPassword4" class="form-label">Password</label>
-                                    <input type="password" class="form-control" readonly value="<?php echo $user["password"] ?>">
+                                    <input type="password" class="form-control" readonly value="********">
 
                                 </div>
 

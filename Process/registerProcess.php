@@ -1,5 +1,6 @@
 <?php
 include "connection.php";
+include "passwords.php";
 
 $fname = $_POST["f"];
 $lname = $_POST["l"];
@@ -34,7 +35,7 @@ if(empty($fname)){
 }else if(!preg_match("/07[0,1,2,4,5,6,7,8][0-9]/",$mobile)){
     echo("Invalid Number!");
 }else{
-    $rs = Database::search("SELECT * FROM `user` WHERE `email` ='".$email."' or `mobile` = '".$mobile."'");
+    $rs = Database::searchP("SELECT * FROM `user` WHERE `email` = ? OR `mobile` = ?", "ss", [$email, $mobile]);
     $n = $rs->num_rows;
 
     if($n > 0){
@@ -48,8 +49,8 @@ if(empty($fname)){
         $d->setTimezone($tz);
         $date = $d->format("Y-m-d H:i:s");
 
-        Database::iud("INSERT INTO `user` (`fname`,`lname`,`email`,`password`,`mobile`,`joined_date`,`status_status_id`,`gender_gender_id`)
-        VALUES ('$fname','$lname','$email','$password','$mobile','$date','1','$gender')");
+        Database::iudP("INSERT INTO `user` (`fname`,`lname`,`email`,`password`,`mobile`,`joined_date`,`status_status_id`,`gender_gender_id`)
+        VALUES (?,?,?,?,?,?,'1',?)", "sssssss", [$fname, $lname, $email, pw_hash($password), $mobile, $date, $gender]);
 
         echo("success");
     }

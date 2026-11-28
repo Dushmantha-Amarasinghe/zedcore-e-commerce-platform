@@ -69,6 +69,7 @@ function reset() {
   form.append("p1", password.value);
   form.append("p2", password2.value);
   form.append("e", email.value);
+  form.append("v", new URLSearchParams(window.location.search).get("v") || "");
 
   var request = new XMLHttpRequest();
 

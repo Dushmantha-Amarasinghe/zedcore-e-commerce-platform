@@ -1,13 +1,15 @@
-<?php 
+<?php
 
 class Database{
     public static $connection;
 
     public static function setUpConnection(){
         if(!isset(Database::$connection)){
-            Database::$connection = new mysqli("localhost","db_user","db_password","databaseName","Port");
+            $c = require __DIR__ . "/config.php";
+            Database::$connection = new mysqli($c["host"], $c["user"], $c["password"], $c["name"], $c["port"]);
         }
     }
+
     public static function iud($q){
         Database::setUpConnection();
         Database::$connection->query($q);
@@ -17,6 +19,28 @@ class Database{
         $resultset = Database::$connection->query($q);
         return $resultset;
 
+    }
+
+    public static function searchP($q, $types = "", $params = array()){
+        Database::setUpConnection();
+        $stmt = Database::$connection->prepare($q);
+        if ($types !== "") {
+            $stmt->bind_param($types, ...$params);
+        }
+        $stmt->execute();
+        $resultset = $stmt->get_result();
+        $stmt->close();
+        return $resultset;
+    }
+    public static function iudP($q, $types = "", $params = array()){
+        Database::setUpConnection();
+        $stmt = Database::$connection->prepare($q);
+        if ($types !== "") {
+            $stmt->bind_param($types, ...$params);
+        }
+        $ok = $stmt->execute();
+        $stmt->close();
+        return $ok;
     }
 }
 

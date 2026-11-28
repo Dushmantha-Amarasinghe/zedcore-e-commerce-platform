@@ -56,9 +56,6 @@ include "Process/connection.php";
                     $email = $_COOKIE["email"];
                 }
 
-                if (isset($_COOKIE["password"])) {
-                    $password = $_COOKIE["password"];
-                }
                 ?>
 
                 <center>

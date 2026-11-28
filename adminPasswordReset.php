@@ -1,5 +1,6 @@
 <?php
 include "Process/connection.php";
+include "Process/passwords.php";
 if (isset($_GET["v"]) && !empty($_GET["v"])) {
     if (isset($_GET["e"]) && !empty($_GET["e"])) {
 
@@ -27,8 +28,9 @@ if (isset($_GET["v"]) && !empty($_GET["v"])) {
             <?php
 
 
-            $valid_user_rs = Database::search("SELECT * FROM `admin` WHERE `admin_email` = '" . $_GET["e"] . "' AND `password` = '" . $_GET["v"] . "'");
-            if ($valid_user_rs->num_rows == 1) {
+            $valid_user_rs = Database::searchP("SELECT * FROM `admin` WHERE `admin_email` = ?", "s", [$_GET["e"]]);
+            $valid_row = ($valid_user_rs->num_rows == 1) ? $valid_user_rs->fetch_assoc() : null;
+            if ($valid_row !== null && pw_check($_GET["v"], $valid_row["password"])) {
             ?>
                 <style>
 
@@ -73,7 +75,7 @@ if (isset($_GET["v"]) && !empty($_GET["v"])) {
                                         <i id="pwicon" class="ri-eye-fill wht pw"></i>
                                     </div>
                                     <br><br>
-                                    <input type="hidden" value="<?php echo $_GET["e"] ?>" id="email">
+                                    <input type="hidden" value="<?php echo htmlspecialchars($_GET["e"], ENT_QUOTES) ?>" id="email">
                                     <button class="login-btn" onclick="reset();">RESET</button>
 
 
