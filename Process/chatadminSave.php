@@ -20,7 +20,7 @@ if (!empty($_POST["t"])) {
     $date = $d->format('Y-m-d H:i:s');
 
     if (!empty($sender)) {
-        $admin_rs = Database::search("SELECT * FROM `admin` WHERE `admin_email` = 'admin.email@gmail.com'");
+        $admin_rs = Database::searchP("SELECT * FROM `admin` WHERE `admin_email` = ?", "s", [Database::config()["support_email"]]);
         $admin = $admin_rs->fetch_assoc();
         Database::iudP("INSERT INTO `msgadmin` (`sender`,`receiver`,`date`,`read_status`,`content`) VALUES (?,?,?,'0',?)", "ssss", [$sender, $admin["admin_email"], $date, $txt]);
     }else if (!empty($admin)) {

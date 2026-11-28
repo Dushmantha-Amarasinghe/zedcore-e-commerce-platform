@@ -49,7 +49,7 @@ if (isset($_SESSION["admin"])) {
 
                             <tr>
                                 <td style="min-width: 80px; pointer-events: none;">
-                                    <center><?php echo $total_product_data['shop_id'] ?></center>
+                                    <center><?php echo h($total_product_data['shop_id']) ?></center>
                                 </td>
                                 <td style="min-width: 250px;">
                                     <?php
@@ -61,8 +61,8 @@ if (isset($_SESSION["admin"])) {
                                     }
                                     ?>
                                     <div style="display: flex; align-items: center; align-content: center; pointer-events: none;">
-                                        <img src="<?php echo $imgshop; ?>">
-                                        <p style="margin-left: 10px;"><?php echo $total_product_data["shop_name"]; ?></p>
+                                        <img src="<?php echo h($imgshop); ?>">
+                                        <p style="margin-left: 10px;"><?php echo h($total_product_data["shop_name"]); ?></p>
                                     </div>
                                 </td>
                                 <td style="min-width: 290px;">
@@ -78,21 +78,21 @@ if (isset($_SESSION["admin"])) {
                                     }
                                     ?>
                                     <div style="display: flex; align-items: center; align-content: center;  pointer-events: none;">
-                                        <img src="<?php echo $img; ?>">
-                                        <p style="margin-left: 10px;"><?php echo $total_product_data['fname'] ?> <?php echo $total_product_data['lname'] ?></p>
+                                        <img src="<?php echo h($img); ?>">
+                                        <p style="margin-left: 10px;"><?php echo h($total_product_data['fname']) ?> <?php echo h($total_product_data['lname']) ?></p>
                                     </div>
                                 </td>
 
-                                <td style="min-width: 100px; pointer-events: none;"><?php echo $product_add_date['0'] ?></td>
+                                <td style="min-width: 100px; pointer-events: none;"><?php echo h($product_add_date['0']) ?></td>
                                 <td>
                                     <?php
                                     if ($total_product_data["shop_status"] == 1) {
                                     ?>
-                                        <button id="shopstatus<?php echo $total_product_data['shop_id'] ?>" class="ui teal button" style="width: 120px;" onclick="changeShoptStatus(<?php echo $total_product_data['shop_id'] ?>);">Activated</button>
+                                        <button id="shopstatus<?php echo h($total_product_data['shop_id']) ?>" class="ui teal button" style="width: 120px;" onclick="changeShoptStatus(<?php echo h($total_product_data['shop_id']) ?>);">Activated</button>
                                     <?php
                                     } else if ($total_product_data["shop_status"] == 2) {
                                     ?>
-                                        <button id="shopstatus<?php echo $total_product_data['shop_id'] ?>" class="ui red button" style="width: 120px;" onclick="changeShoptStatus(<?php echo $total_product_data['shop_id'] ?>);">Blocked</button>
+                                        <button id="shopstatus<?php echo h($total_product_data['shop_id']) ?>" class="ui red button" style="width: 120px;" onclick="changeShoptStatus(<?php echo h($total_product_data['shop_id']) ?>);">Blocked</button>
                                     <?php
                                     }
                                     ?>

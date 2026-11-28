@@ -53,39 +53,39 @@ if (isset($_SESSION["admin"])) {
 
                             <tr>
                                 <td style="min-width: 80px;">
-                                    <center><?php echo $total_product_data['id'] ?></center>
+                                    <center><?php echo h($total_product_data['id']) ?></center>
                                 </td>
 
-                                <td style="min-width: 300px; cursor: pointer;" onclick="openModal(<?php echo $total_product_data['id'] ?>);">
+                                <td style="min-width: 300px; cursor: pointer;" onclick="openModal(<?php echo h($total_product_data['id']) ?>);">
                                     <div style="display: flex; align-items: center; align-content: center;">
-                                        <img src="<?php echo $product_img_data["img_path"] ?>" style="border-radius: 0px; object-fit: contain;">
-                                        <p style="margin-left: 10px;"><?php echo $total_product_data['title'] ?></p>
+                                        <img src="<?php echo h($product_img_data["img_path"]) ?>" style="border-radius: 0px; object-fit: contain;">
+                                        <p style="margin-left: 10px;"><?php echo h($total_product_data['title']) ?></p>
                                     </div>
                                 </td>
 
                                 <td style="min-width: 290px;">
                                     <div style="display: flex; align-items: center; align-content: center;">
                                         <img src="resourses/shop.svg">
-                                        <p style="margin-left: 10px;"><?php echo $total_product_data['shop_name'] ?></p>
+                                        <p style="margin-left: 10px;"><?php echo h($total_product_data['shop_name']) ?></p>
                                     </div>
 
                                 </td>
 
-                                <td style="min-width: 100px;">LKR <?php echo $total_product_data['price'] ?>.00</td>
-                                <td style="min-width: 100px;"><?php echo $product_add_date['0'] ?></td>
+                                <td style="min-width: 100px;">LKR <?php echo h($total_product_data['price']) ?>.00</td>
+                                <td style="min-width: 100px;"><?php echo h($product_add_date['0']) ?></td>
                                 <td>
                                     <?php
                                     if ($total_product_data["admin_status"] == 2) {
                                         ?>
-                                        <button id="productstatus<?php echo $total_product_data['id'] ?>" class="ui red button" style="width: 120px;" onclick="changeProductStatus(<?php echo $total_product_data['id'] ?>);">Blocked</button>
+                                        <button id="productstatus<?php echo h($total_product_data['id']) ?>" class="ui red button" style="width: 120px;" onclick="changeProductStatus(<?php echo h($total_product_data['id']) ?>);">Blocked</button>
                                         <?php
                                     }else if ($total_product_data["status_status_id"] == 1) {
                                     ?>
-                                        <button id="productstatus<?php echo $total_product_data['id'] ?>" class="ui blue button" style="width: 120px;" onclick="changeProductStatus(<?php echo $total_product_data['id'] ?>);">Activated</button>
+                                        <button id="productstatus<?php echo h($total_product_data['id']) ?>" class="ui blue button" style="width: 120px;" onclick="changeProductStatus(<?php echo h($total_product_data['id']) ?>);">Activated</button>
                                     <?php
                                     } else if ($total_product_data["status_status_id"] == 2) {
                                     ?>
-                                        <button id="productstatus<?php echo $total_product_data['id'] ?>" class="ui orange button" style="width: 120px;" onclick="changeProductStatus(<?php echo $total_product_data['id'] ?>);">Deactivated</button>
+                                        <button id="productstatus<?php echo h($total_product_data['id']) ?>" class="ui orange button" style="width: 120px;" onclick="changeProductStatus(<?php echo h($total_product_data['id']) ?>);">Deactivated</button>
                                     <?php
                                     }
                                     ?>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/Process/helpers.php";
 session_start();
 if (isset($_SESSION["u"])) {
 
@@ -199,11 +200,11 @@ if (isset($_SESSION["u"])) {
                 <div class="profilebox" id="profilebox" onclick="showMenu();">
 
                     <div class="profilenm">
-                        <b>Hi,</b>&nbsp;<?php echo $user_full_data["fname"] ?>
+                        <b>Hi,</b>&nbsp;<?php echo h($user_full_data["fname"]) ?>
 
                     </div>
                     <div class="profile">
-                        <img src="<?php echo $img ?>" alt="" id="profileImg">
+                        <img src="<?php echo h($img) ?>" alt="" id="profileImg">
 
                     </div>
 
@@ -232,13 +233,13 @@ if (isset($_SESSION["u"])) {
             <div class="menupop menuclose" id="menupop">
                 <div class="menuprofile">
                     <div class="menuimg">
-                        <img src="<?php echo $img ?>" alt="">
+                        <img src="<?php echo h($img) ?>" alt="">
                     </div>
                     <div class="menuNm">
                         <span class="name">
-                            <?php echo $user_full_data["fname"] ?> <?php echo $user_full_data["lname"] ?>
+                            <?php echo h($user_full_data["fname"]) ?> <?php echo h($user_full_data["lname"]) ?>
                         </span>
-                        <span class="email"><?php echo $user_full_data["email"] ?>
+                        <span class="email"><?php echo h($user_full_data["email"]) ?>
                         </span>
                     </div>
                 </div>
@@ -360,7 +361,7 @@ if (isset($_SESSION["u"])) {
                     <div class="mb-3 row">
                         <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
                         <div class="col-sm-10">
-                            <input type="text" readonly class="form-control-plaintext" value="<?php echo $_SESSION["u"]["email"] ?>">
+                            <input type="text" readonly class="form-control-plaintext" value="<?php echo h($_SESSION["u"]["email"]) ?>">
                         </div>
                     </div>
                     <div class="mb-3 row">

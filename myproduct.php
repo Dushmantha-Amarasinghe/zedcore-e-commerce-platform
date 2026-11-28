@@ -89,7 +89,7 @@ if (isset($_SESSION["u"])) {
 
                                         <div class="item" style="display: flex;" onclick="window.location='questionChat.php'">
                                             <i class="facebook messenger icon"></i>Product Questions <?php if ($ques_number > 0) {
-                                                                                                        ?><div style="margin-left: 10px; background-color: red; color: white; border-radius: 4px; width: fit-content; padding: 5px; height: 15px; display: flex; align-items: center; justify-content: center; font-size: 14px;"><?php echo $ques_number; ?></div><?php
+                                                                                                        ?><div style="margin-left: 10px; background-color: red; color: white; border-radius: 4px; width: fit-content; padding: 5px; height: 15px; display: flex; align-items: center; justify-content: center; font-size: 14px;"><?php echo h($ques_number); ?></div><?php
 
                                                                                                                                                                                                                                                                                                                                                                 } ?>
                                         </div>
@@ -131,7 +131,7 @@ if (isset($_SESSION["u"])) {
 
                                         <div class="item" style="display: flex;" onclick="window.location='questionChat.php'">
                                             <i class="facebook messenger icon"></i>Product Questions <?php if ($ques_number > 0) {
-                                                                                                        ?><div style="margin-left: 10px; background-color: red; color: white; border-radius: 4px; width: fit-content; padding: 5px; height: 15px; display: flex; align-items: center; justify-content: center; font-size: 14px;"><?php echo $ques_number; ?></div><?php
+                                                                                                        ?><div style="margin-left: 10px; background-color: red; color: white; border-radius: 4px; width: fit-content; padding: 5px; height: 15px; display: flex; align-items: center; justify-content: center; font-size: 14px;"><?php echo h($ques_number); ?></div><?php
 
                                                                                                                                                                                                                                                                                                                                                                 } ?>
                                         </div>
@@ -177,10 +177,10 @@ if (isset($_SESSION["u"])) {
                             <div class="profilebox" id="profilebox" onclick="showMenu();">
 
                                 <div class="profilenm">
-                                    <b>Hi,</b>&nbsp;<?php echo $user_full_data["fname"] ?>
+                                    <b>Hi,</b>&nbsp;<?php echo h($user_full_data["fname"]) ?>
                                 </div>
                                 <div class="profile">
-                                    <img src="<?php echo $img; ?>" alt="" id="profileImg">
+                                    <img src="<?php echo h($img); ?>" alt="" id="profileImg">
                                 </div>
 
                             </div>
@@ -201,11 +201,11 @@ if (isset($_SESSION["u"])) {
                         <div class="menupop menuclose" id="menupop">
                             <div class="menuprofile">
                                 <div class="menuimg">
-                                    <img src="<?php echo $img; ?>" alt="">
+                                    <img src="<?php echo h($img); ?>" alt="">
                                 </div>
                                 <div class="menuNm">
-                                    <span class="name"><?php echo $user_full_data["fname"] ?> <?php echo $user_full_data["lname"] ?></span>
-                                    <span class="email"><?php echo $user_full_data["email"] ?></span>
+                                    <span class="name"><?php echo h($user_full_data["fname"]) ?> <?php echo h($user_full_data["lname"]) ?></span>
+                                    <span class="email"><?php echo h($user_full_data["email"]) ?></span>
                                 </div>
                             </div>
                             <div class="menuAccSet" id="accSet" onclick="window.location = 'accset.php'">
@@ -296,7 +296,7 @@ if (isset($_SESSION["u"])) {
                                                 $product_data = $product_rs->fetch_assoc();
 
                                             ?>
-                                                <option value="<?php echo $product_data["cat_id"]; ?>"><?php echo $product_data["cat_name"]; ?></option>
+                                                <option value="<?php echo h($product_data["cat_id"]); ?>"><?php echo h($product_data["cat_name"]); ?></option>
 
                                             <?php
 
@@ -396,7 +396,7 @@ if (isset($_SESSION["u"])) {
                                                     $product_data = $product_rs->fetch_assoc();
 
                                                 ?>
-                                                    <option value="<?php echo $product_data["cat_id"]; ?>"><?php echo $product_data["cat_name"]; ?></option>
+                                                    <option value="<?php echo h($product_data["cat_id"]); ?>"><?php echo h($product_data["cat_name"]); ?></option>
 
                                                 <?php
 
@@ -500,7 +500,7 @@ if (isset($_SESSION["u"])) {
                                         <input type="text" id="desc" placeholder="10% discount for speakers!">
                                     </div>
                                 </div>
-                                <input type="hidden" value="<?php echo $email ?>" id="shopid">
+                                <input type="hidden" value="<?php echo h($email) ?>" id="shopid">
 
                             </form>
 
@@ -570,7 +570,7 @@ if (isset($_SESSION["u"])) {
                     <script>
                         Swal.fire({
                             title: "Your Shop has been blocked!",
-                            text: "Zedcore has blocked your shop from this application. If you think this is a mistake, feel free to contact Zedcore support team. fstwhatsapp@gmail.com",
+                            text: "Zedcore has blocked your shop from this application. If you think this is a mistake, feel free to contact Zedcore support team.",
                             icon: "error",
                             confirmButtonText: "OK"
                         }).then((result) => {

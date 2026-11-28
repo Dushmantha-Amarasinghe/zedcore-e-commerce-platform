@@ -21,19 +21,19 @@ if (isset($_SESSION["u"])) {
                         <!-- Msg box -->
                         <div class="notifyMsgBox">
                             <div class="notifyHeader">
-                                <?php echo $notifications["msg_header"]; ?>
+                                <?php echo h($notifications["msg_header"]); ?>
                             </div>
                             <hr>
                             <div class="notifyMsg">
                                 <div class="notifyImg">
-                                    <img src="<?php echo $notifications["p_img"]; ?>" alt="">
+                                    <img src="<?php echo h($notifications["p_img"]); ?>" alt="">
                                 </div>
                                 <div class="notifyMsg-msg">
-                                    <?php echo $notifications["alert_msg"]; ?>
+                                    <?php echo h($notifications["alert_msg"]); ?>
                                 </div>
                             </div>
                             <div class="notifyReview">
-                                <button onclick="reviewOpen(<?php echo $notifications['id'] ?>);">Review Product</button>
+                                <button onclick="reviewOpen(<?php echo h($notifications['id']) ?>);">Review Product</button>
                             </div>
                         </div>
                         <!-- Msg box -->
@@ -44,15 +44,15 @@ if (isset($_SESSION["u"])) {
                         <!-- Msg box -->
                         <div class="notifyMsgBox" onclick="window.location='order-history.php'">
                             <div class="notifyHeader">
-                                <?php echo $notifications["msg_header"]; ?>
+                                <?php echo h($notifications["msg_header"]); ?>
                             </div>
                             <hr>
                             <div class="notifyMsg">
                                 <div class="notifyImg">
-                                    <img src="<?php echo $notifications["p_img"]; ?>" alt="">
+                                    <img src="<?php echo h($notifications["p_img"]); ?>" alt="">
                                 </div>
                                 <div class="notifyMsg-msg">
-                                    <?php echo $notifications["alert_msg"]; ?>
+                                    <?php echo h($notifications["alert_msg"]); ?>
 
                                 </div>
                             </div>
@@ -68,15 +68,15 @@ if (isset($_SESSION["u"])) {
                     <!-- Msg box -->
                     <div class="notifyMsgBox" style="cursor: pointer;">
                         <div class="notifyHeader" style="cursor: pointer;">
-                            <?php echo $notifications["msg_header"]; ?>
+                            <?php echo h($notifications["msg_header"]); ?>
                         </div>
                         <hr>
                         <div class="notifyMsg">
                             <div class="notifyImg">
-                                <img src="<?php echo $notifications["p_img"]; ?>" alt="">
+                                <img src="<?php echo h($notifications["p_img"]); ?>" alt="">
                             </div>
                             <div class="notifyMsg-msg">
-                                <?php echo $notifications["alert_msg"]; ?>
+                                <?php echo h($notifications["alert_msg"]); ?>
 
                             </div>
                         </div>
@@ -99,15 +99,15 @@ if (isset($_SESSION["u"])) {
                             <!-- Msg box -->
                             <div class="notifyMsgBox">
                                 <div class="notifyHeader">
-                                    <?php echo $notifications["msg_header"]; ?>
+                                    <?php echo h($notifications["msg_header"]); ?>
                                 </div>
                                 <hr>
                                 <div class="notifyMsg">
                                     <div class="notifyImg">
-                                        <img src="<?php echo $notifications["p_img"]; ?>" alt="">
+                                        <img src="<?php echo h($notifications["p_img"]); ?>" alt="">
                                     </div>
                                     <div class="notifyMsg-msg">
-                                        <?php echo $notifications["alert_msg"]; ?>
+                                        <?php echo h($notifications["alert_msg"]); ?>
 
                                     </div>
                                 </div>
@@ -120,12 +120,12 @@ if (isset($_SESSION["u"])) {
                             <!-- Msg box -->
                             <div class="notifyMsgBox">
                                 <div class="notifyHeader">
-                                    <?php echo $notifications["msg_header"]; ?>
+                                    <?php echo h($notifications["msg_header"]); ?>
                                 </div>
                                 <hr>
                                 <div class="notifyMsg">
                                     <div class="notifyMsg-msg">
-                                        <?php echo $notifications["alert_msg"]; ?>
+                                        <?php echo h($notifications["alert_msg"]); ?>
 
                                     </div>
                                 </div>

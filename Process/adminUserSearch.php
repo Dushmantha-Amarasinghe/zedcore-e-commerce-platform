@@ -48,9 +48,9 @@ if (isset($_GET["term"])) {
 
                     <tr>
                         <td style="min-width: 80px; pointer-events: none;">
-                            <center><?php echo $total_product_data['id'] ?></center>
+                            <center><?php echo h($total_product_data['id']) ?></center>
                         </td>
-                        <td style="min-width: 290px; cursor: pointer;" onclick="openUserModel(<?php echo $total_product_data['id'] ?>);">
+                        <td style="min-width: 290px; cursor: pointer;" onclick="openUserModel(<?php echo h($total_product_data['id']) ?>);">
                             <?php
                             if (!empty($total_product_data['img'])) {
                                 $img = $total_product_data['img'];
@@ -63,24 +63,24 @@ if (isset($_GET["term"])) {
                             }
                             ?>
                             <div style="display: flex; align-items: center; align-content: center;">
-                                <img src="<?php echo $img; ?>">
-                                <p style="margin-left: 10px;"><?php echo $total_product_data['fname'] ?> <?php echo $total_product_data['lname'] ?></p>
+                                <img src="<?php echo h($img); ?>">
+                                <p style="margin-left: 10px;"><?php echo h($total_product_data['fname']) ?> <?php echo h($total_product_data['lname']) ?></p>
                             </div>
 
                         </td>
 
-                        <td style="min-width: 180px; pointer-events: none;"><?php echo $total_product_data['email'] ?></td>
-                        <td style="min-width: 100px; pointer-events: none;"><?php echo $product_add_date['0'] ?></td>
+                        <td style="min-width: 180px; pointer-events: none;"><?php echo h($total_product_data['email']) ?></td>
+                        <td style="min-width: 100px; pointer-events: none;"><?php echo h($product_add_date['0']) ?></td>
         
                         <td>
                             <?php
                             if ($total_product_data["status_status_id"] == 1) {
                             ?>
-                                <button id="userstatus<?php echo $total_product_data['id'] ?>" class="ui teal button" style="width: 120px;" onclick="changeUsertStatus(<?php echo $total_product_data['id'] ?>);">Activated</button>
+                                <button id="userstatus<?php echo h($total_product_data['id']) ?>" class="ui teal button" style="width: 120px;" onclick="changeUsertStatus(<?php echo h($total_product_data['id']) ?>);">Activated</button>
                             <?php
                             } else if ($total_product_data["status_status_id"] == 2) {
                             ?>
-                                <button id="userstatus<?php echo $total_product_data['id'] ?>" class="ui red button" style="width: 120px;" onclick="changeUsertStatus(<?php echo $total_product_data['id'] ?>);">Blocked</button>
+                                <button id="userstatus<?php echo h($total_product_data['id']) ?>" class="ui red button" style="width: 120px;" onclick="changeUsertStatus(<?php echo h($total_product_data['id']) ?>);">Blocked</button>
                             <?php
                             }
                             ?>

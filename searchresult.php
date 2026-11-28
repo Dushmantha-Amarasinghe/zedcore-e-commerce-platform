@@ -86,16 +86,16 @@ if (isset($_SESSION["u"])) {
 
 <body onload="onLoadsearch(1);" style="background-color: rgb(245, 245, 245);">
 
-    <input type="hidden" value="<?php echo $sTerm ?>" id="sterm">
-    <input type="hidden" value="<?php echo $maxValue ?>" id="max">
-    <input type="hidden" value="<?php echo $minValue ?>" id="min">
-    <input type="hidden" value="<?php echo $category2 ?>" id="cat2">
-    <input type="hidden" value="<?php echo $category ?>" id="cat">
-    <input type="hidden" value="<?php echo $brand ?>" id="brand">
-    <input type="hidden" value="<?php echo $model ?>" id="model">
-    <input type="hidden" value="<?php echo $clr ?>" id="clr">
-    <input type="hidden" value="<?php echo $condition ?>" id="condi">
-    <input type="hidden" value="<?php echo $sort ?>" id="sort">
+    <input type="hidden" value="<?php echo h($sTerm) ?>" id="sterm">
+    <input type="hidden" value="<?php echo h($maxValue) ?>" id="max">
+    <input type="hidden" value="<?php echo h($minValue) ?>" id="min">
+    <input type="hidden" value="<?php echo h($category2) ?>" id="cat2">
+    <input type="hidden" value="<?php echo h($category) ?>" id="cat">
+    <input type="hidden" value="<?php echo h($brand) ?>" id="brand">
+    <input type="hidden" value="<?php echo h($model) ?>" id="model">
+    <input type="hidden" value="<?php echo h($clr) ?>" id="clr">
+    <input type="hidden" value="<?php echo h($condition) ?>" id="condi">
+    <input type="hidden" value="<?php echo h($sort) ?>" id="sort">
 
     <div class="headertop">
         <div class="leftcon">
@@ -253,11 +253,11 @@ if (isset($_SESSION["u"])) {
                 <div class="profilebox" id="profilebox" onclick="showMenu();">
 
                     <div class="profilenm">
-                        <b>Hi,</b>&nbsp;<?php echo $user_full_data["fname"] ?>
+                        <b>Hi,</b>&nbsp;<?php echo h($user_full_data["fname"]) ?>
 
                     </div>
                     <div class="profile">
-                        <img src="<?php echo $img ?>" alt="" id="profileImg">
+                        <img src="<?php echo h($img) ?>" alt="" id="profileImg">
 
                     </div>
 
@@ -285,13 +285,13 @@ if (isset($_SESSION["u"])) {
             <div class="menupop menuclose" id="menupop">
                 <div class="menuprofile">
                     <div class="menuimg">
-                        <img src="<?php echo $img ?>" alt="">
+                        <img src="<?php echo h($img) ?>" alt="">
                     </div>
                     <div class="menuNm">
                         <span class="name">
-                            <?php echo $user_full_data["fname"] ?> <?php echo $user_full_data["lname"] ?>
+                            <?php echo h($user_full_data["fname"]) ?> <?php echo h($user_full_data["lname"]) ?>
                         </span>
-                        <span class="email"><?php echo $user_full_data["email"] ?>
+                        <span class="email"><?php echo h($user_full_data["email"]) ?>
                         </span>
                     </div>
                 </div>
@@ -339,11 +339,11 @@ if (isset($_SESSION["u"])) {
                     <div class="fields">
                         <div class="eight wide field">
                             <label>Min</label>
-                            <input id="minP" type="number" name="price" value="<?php echo $minValue ?>" placeholder="Min price">
+                            <input id="minP" type="number" name="price" value="<?php echo h($minValue) ?>" placeholder="Min price">
                         </div>
                         <div class="eight wide field">
                             <label>Max</label>
-                            <input id="maxP" type="number" name="price" value="<?php echo $maxValue ?>" placeholder="Max price">
+                            <input id="maxP" type="number" name="price" value="<?php echo h($maxValue) ?>" placeholder="Max price">
                         </div>
                     </div>
                     <br>
@@ -370,8 +370,8 @@ if (isset($_SESSION["u"])) {
                                     $product_cat_data = $product_cat_rs->fetch_assoc();
 
                                 ?>
-                                    <option value="<?php echo $product_cat_data["cat_id"]; ?>"
-                                    ><?php echo $product_cat_data["cat_name"]; ?></option>
+                                    <option value="<?php echo h($product_cat_data["cat_id"]); ?>"
+                                    ><?php echo h($product_cat_data["cat_name"]); ?></option>
 
                                 <?php
 
@@ -397,9 +397,9 @@ if (isset($_SESSION["u"])) {
                                 $product_brand_data = $product_brand_rs->fetch_assoc();
 
                             ?>
-                                <option value="<?php echo $product_brand_data["brand_id"]; ?>" <?php if ($product_brand_data["brand_id"] == $brand) {
+                                <option value="<?php echo h($product_brand_data["brand_id"]); ?>" <?php if ($product_brand_data["brand_id"] == $brand) {
                                                                                                     echo "selected";
-                                                                                                } ?>><?php echo $product_brand_data["brand_name"]; ?></option>
+                                                                                                } ?>><?php echo h($product_brand_data["brand_name"]); ?></option>
 
                             <?php
 
@@ -424,9 +424,9 @@ if (isset($_SESSION["u"])) {
                                 $product_model_data = $product_model_rs->fetch_assoc();
 
                             ?>
-                                <option value="<?php echo $product_model_data["model_id"]; ?>" <?php if ($product_model_data["model_id"] == $model) {
+                                <option value="<?php echo h($product_model_data["model_id"]); ?>" <?php if ($product_model_data["model_id"] == $model) {
                                                                                                     echo "selected";
-                                                                                                } ?>><?php echo $product_model_data["model_name"]; ?></option>
+                                                                                                } ?>><?php echo h($product_model_data["model_name"]); ?></option>
 
                             <?php
 
@@ -452,9 +452,9 @@ if (isset($_SESSION["u"])) {
                                 $product_color_data = $product_color_rs->fetch_assoc();
 
                             ?>
-                                <option value="<?php echo $product_color_data["clr_id"]; ?>" <?php if ($product_color_data["clr_id"] == $clr) {
+                                <option value="<?php echo h($product_color_data["clr_id"]); ?>" <?php if ($product_color_data["clr_id"] == $clr) {
                                                                                                     echo "selected";
-                                                                                                } ?>><?php echo $product_color_data["clr_name"]; ?></option>
+                                                                                                } ?>><?php echo h($product_color_data["clr_name"]); ?></option>
 
                             <?php
 
@@ -561,9 +561,9 @@ if (isset($_SESSION["u"])) {
                         $product_data = $product_rs->fetch_assoc();
 
                     ?>
-                        <option value="<?php echo $product_data["cat_id"]; ?>" <?php if ($product_data["cat_id"] == $category2 || $product_data["cat_id"] == $category) {
+                        <option value="<?php echo h($product_data["cat_id"]); ?>" <?php if ($product_data["cat_id"] == $category2 || $product_data["cat_id"] == $category) {
                                                                                     echo "selected";
-                                                                                } ?>><?php echo $product_data["cat_name"]; ?></option>
+                                                                                } ?>><?php echo h($product_data["cat_name"]); ?></option>
 
                     <?php
 
@@ -572,7 +572,7 @@ if (isset($_SESSION["u"])) {
                 </select>
             </div>
             <div style="width: 100%; height: 40px; position: relative;">
-                <input id="mainsearchbar" class="me-2 searchsyl" type="search" value="<?php echo $sTerm ?>" placeholder="Search" aria-label="Search">
+                <input id="mainsearchbar" class="me-2 searchsyl" type="search" value="<?php echo h($sTerm) ?>" placeholder="Search" aria-label="Search">
                 <div id="homereslt" class="homereslt d-none">
 
                 </div>
@@ -585,9 +585,9 @@ if (isset($_SESSION["u"])) {
                             $product_data = $product_rs->fetch_assoc();
 
                         ?>
-                            <option value="<?php echo $product_data["cat_id"]; ?>" <?php if ($product_data["cat_id"] == $category2 || $product_data["cat_id"] == $category) {
+                            <option value="<?php echo h($product_data["cat_id"]); ?>" <?php if ($product_data["cat_id"] == $category2 || $product_data["cat_id"] == $category) {
                                                                                         echo "selected";
-                                                                                    } ?>><?php echo $product_data["cat_name"]; ?></option>
+                                                                                    } ?>><?php echo h($product_data["cat_name"]); ?></option>
 
                         <?php
 
@@ -699,7 +699,7 @@ if (isset($_SESSION["u"])) {
                     <div class="mb-3 row">
                         <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
                         <div class="col-sm-10">
-                            <input type="text" readonly class="form-control-plaintext" value="<?php echo $_SESSION["u"]["email"] ?>">
+                            <input type="text" readonly class="form-control-plaintext" value="<?php echo h($_SESSION["u"]["email"]) ?>">
                         </div>
                     </div>
                     <div class="mb-3 row">

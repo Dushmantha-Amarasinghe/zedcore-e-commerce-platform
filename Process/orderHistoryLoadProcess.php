@@ -47,19 +47,19 @@ if ($order_details_rs->num_rows > 0) {
 
 
             ?>
-                <tr onclick="window.location='pending-purchase.php?i=<?php echo $list['or_id'] ?>'" style="cursor: pointer;">
+                <tr onclick="window.location='pending-purchase.php?i=<?php echo h($list['or_id']) ?>'" style="cursor: pointer;">
                     <td>
                         <h4 class="ui image header">
-                            <img src="<?php echo $product_img_data["img_path"] ?>" class="ui rounded image">
+                            <img src="<?php echo h($product_img_data["img_path"]) ?>" class="ui rounded image">
                             <div class="content">
-                                <?php echo $product_details["title"] ?>
-                                <div class="sub header"><?php echo $product_details["brand_name"] ?>
+                                <?php echo h($product_details["title"]) ?>
+                                <div class="sub header"><?php echo h($product_details["brand_name"]) ?>
                                 </div>
                             </div>
                         </h4>
                     </td>
                     <td>
-                        <?php echo $list["qty"]; ?>
+                        <?php echo h($list["qty"]); ?>
                     </td>
                     <td>
                         <?php

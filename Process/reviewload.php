@@ -24,14 +24,14 @@ if (isset($_SESSION["u"])) {
             <div class="modal-body">
                 <div style="width: 100%; display: flex; pointer-events: none; flex-direction: column; align-items: center; align-content: center; justify-content: center; margin-top: 20px; margin-bottom: 20px;">
                     <div>
-                        <img src="<?php echo $product_img["img_path"] ?>" style="width: 180px;" alt="">
+                        <img src="<?php echo h($product_img["img_path"]) ?>" style="width: 180px;" alt="">
                     </div>
-                    <div class="ui massive star rating review" data-rating="<?php echo $review["stars"]; ?>" data-max-rating="5" id="starsrate"></div>
+                    <div class="ui massive star rating review" data-rating="<?php echo h($review["stars"]); ?>" data-max-rating="5" id="starsrate"></div>
                 </div>
                 <div class="mb-3">
-                    <input type="hidden" value="<?php echo $id ?>" id="alertId">
+                    <input type="hidden" value="<?php echo h($id) ?>" id="alertId">
                     <label for="exampleFormControlTextarea1" class="form-label">Review</label>
-                    <textarea class="form-control fred" rows="4" readonly><?php echo $review["review"]; ?></textarea>
+                    <textarea class="form-control fred" rows="4" readonly><?php echo h($review["review"]); ?></textarea>
                 </div>
             </div>
             <div class="modal-footer">
@@ -49,12 +49,12 @@ if (isset($_SESSION["u"])) {
             <div class="modal-body">
                 <div style="width: 100%; display: flex; flex-direction: column; align-items: center; align-content: center; justify-content: center; margin-top: 20px; margin-bottom: 20px;">
                     <div>
-                        <img src="<?php echo $product_img["img_path"] ?>" style="width: 180px;" alt="">
+                        <img src="<?php echo h($product_img["img_path"]) ?>" style="width: 180px;" alt="">
                     </div>
                     <div class="ui massive star rating review" data-rating="0" data-max-rating="5" id="starsrate"></div>
                 </div>
                 <div class="mb-3">
-                    <input type="hidden" value="<?php echo $id ?>" id="alertId">
+                    <input type="hidden" value="<?php echo h($id) ?>" id="alertId">
                     <label for="exampleFormControlTextarea1" class="form-label">Review</label>
                     <textarea class="form-control fred" id="reviewText" rows="4" placeholder="How is your product?"></textarea>
                 </div>

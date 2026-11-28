@@ -37,7 +37,7 @@ function ckCode() {
         load.classList.remove("show2");
         Swal.fire({
           title: "Your Admin Account has been blocked!",
-          text: "Zedcore has blocked your Admin Account from this application. If you think this is a mistake, feel free to contact Zedcore support team. fstwhatsapp@gmail.com",
+          text: "Zedcore has blocked your Admin Account from this application. If you think this is a mistake, feel free to contact Zedcore support team.",
           icon: "error",
           confirmButtonText: "OK",
         }).then((result) => {

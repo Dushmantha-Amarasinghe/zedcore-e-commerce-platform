@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/Process/helpers.php";
 session_start();
 if (isset($_SESSION["u"])) {
 
@@ -186,10 +187,10 @@ if (isset($_SESSION["u"])) {
                     <div class="profilebox" id="profilebox" onclick="showMenu();">
 
                         <div class="profilenm">
-                            <b>Hi,</b>&nbsp;<?php echo $user_full_data["fname"] ?>
+                            <b>Hi,</b>&nbsp;<?php echo h($user_full_data["fname"]) ?>
                         </div>
                         <div class="profile">
-                            <img src="<?php echo $img ?>" alt="" id="profileImg">
+                            <img src="<?php echo h($img) ?>" alt="" id="profileImg">
                         </div>
 
                     </div>
@@ -210,11 +211,11 @@ if (isset($_SESSION["u"])) {
                 <div class="menupop menuclose" id="menupop">
                     <div class="menuprofile">
                         <div class="menuimg">
-                            <img src="<?php echo $img ?>" alt="">
+                            <img src="<?php echo h($img) ?>" alt="">
                         </div>
                         <div class="menuNm">
-                            <span class="name"><?php echo $user_full_data["fname"] ?> <?php echo $user_full_data["lname"] ?></span>
-                            <span class="email"><?php echo $user_full_data["email"] ?></span>
+                            <span class="name"><?php echo h($user_full_data["fname"]) ?> <?php echo h($user_full_data["lname"]) ?></span>
+                            <span class="email"><?php echo h($user_full_data["email"]) ?></span>
                         </div>
                     </div>
                     <div class="menuAccSet" id="accSet" onclick="window.location = 'accset.php'">
@@ -251,7 +252,7 @@ if (isset($_SESSION["u"])) {
                 <div class="wishtop">
                     <span class="wishtoptxt1">My Wishlist</span>
                     <div style="display: flex;">
-                        <span id="numrow" class="wishtoptxt2"><?php echo $user_wish_rs->num_rows ?></span>
+                        <span id="numrow" class="wishtoptxt2"><?php echo h($user_wish_rs->num_rows) ?></span>
                         <span class="wishtoptxt2">&nbsp; items</span>
                     </div>
                 </div>
@@ -274,34 +275,34 @@ if (isset($_SESSION["u"])) {
 
 
                     ?>
-                                <div class="wishProduct d-flex" id="pbox<?php echo $product_details['id'] ?>">
+                                <div class="wishProduct d-flex" id="pbox<?php echo h($product_details['id']) ?>">
                                     <div class="wishImgBox">
-                                        <img src="<?php echo $product_img_data["img_path"]; ?>" class="wishImg" alt="">
+                                        <img src="<?php echo h($product_img_data["img_path"]); ?>" class="wishImg" alt="">
                                     </div>
                                     <div class="wishdetails">
                                         <div class="wishProdDetail">
                                             <div class="twoLineBlock">
-                                                <span class="wishProdNm"><?php echo $product_details["title"]; ?></span>
+                                                <span class="wishProdNm"><?php echo h($product_details["title"]); ?></span>
                                             </div>
 
                                             <div class="specBox">
                                                 <span class="f1">Condition: New</span>
                                                 <div style="margin-top: 10px;" class="twoLineBlock2">
                                                     <span class="f1" style="margin-bottom: 2px;">Description : </span>
-                                                    <span class="f1" style="font-size: 14px;"><?php echo $product_details["description"]; ?></span>
+                                                    <span class="f1" style="font-size: 14px;"><?php echo h($product_details["description"]); ?></span>
                                                 </div>
                                             </div>
 
                                         </div>
                                         <div class="WishBtnBox">
                                             <div class="wishProdNm padTop">
-                                                LKR <?php echo $product_details["price"]; ?>.00
+                                                LKR <?php echo h($product_details["price"]); ?>.00
                                             </div>
                                             <div class="btnBox">
-                                                <button class="fred wishBtn wishbtn2" onclick="addToCart(<?php echo $user_wish_data['wish_p_id']; ?>);">
+                                                <button class="fred wishBtn wishbtn2" onclick="addToCart(<?php echo h($user_wish_data['wish_p_id']); ?>);">
                                                     Add to Cart
                                                 </button>
-                                                <button id="cls<?php echo $product_details['id'] ?>" class="fred wishBtn wishbtn1" onclick="removeProd(<?php echo $user_wish_data['wish_p_id']; ?>);">
+                                                <button id="cls<?php echo h($product_details['id']) ?>" class="fred wishBtn wishbtn1" onclick="removeProd(<?php echo h($user_wish_data['wish_p_id']); ?>);">
                                                     Remove
                                                 </button>
                                             </div>
@@ -311,34 +312,34 @@ if (isset($_SESSION["u"])) {
                             <?php
                             } else {
                             ?>
-                                <div class="wishProduct d-flex" id="pbox<?php echo $product_details['id'] ?>">
+                                <div class="wishProduct d-flex" id="pbox<?php echo h($product_details['id']) ?>">
                                     <div class="wishImgBox">
-                                        <img src="<?php echo $product_img_data["img_path"]; ?>" class="wishImg" alt="">
+                                        <img src="<?php echo h($product_img_data["img_path"]); ?>" class="wishImg" alt="">
                                     </div>
                                     <div class="wishdetails">
                                         <div class="wishProdDetail">
                                             <div class="twoLineBlock">
-                                                <span class="wishProdNm"><?php echo $product_details["title"]; ?></span>
+                                                <span class="wishProdNm"><?php echo h($product_details["title"]); ?></span>
                                             </div>
 
                                             <div class="specBox">
                                                 <span class="f1">Condition: New</span>
                                                 <div style="margin-top: 10px;" class="twoLineBlock2">
                                                     <span class="f1" style="margin-bottom: 2px;">Description : </span>
-                                                    <span class="f1" style="font-size: 14px;"><?php echo $product_details["description"]; ?></span>
+                                                    <span class="f1" style="font-size: 14px;"><?php echo h($product_details["description"]); ?></span>
                                                 </div>
                                             </div>
 
                                         </div>
                                         <div class="WishBtnBox">
                                             <div class="wishProdNm padTop">
-                                                LKR <?php echo $product_details["price"]; ?>.00
+                                                LKR <?php echo h($product_details["price"]); ?>.00
                                             </div>
                                             <div class="btnBox">
                                                 <button class="fred wishBtn disble">
                                                     Add to Cart
                                                 </button>
-                                                <button id="cls<?php echo $product_details['id'] ?>" class="fred wishBtn wishbtn1" onclick="removeProd(<?php echo $user_wish_data['wish_p_id']; ?>);">
+                                                <button id="cls<?php echo h($product_details['id']) ?>" class="fred wishBtn wishbtn1" onclick="removeProd(<?php echo h($user_wish_data['wish_p_id']); ?>);">
                                                     Remove
                                                 </button>
                                             </div>
@@ -420,7 +421,7 @@ if (isset($_SESSION["u"])) {
                             <div class="mb-3 row">
                                 <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
                                 <div class="col-sm-10">
-                                    <input type="text" readonly class="form-control-plaintext" value="<?php echo $_SESSION["u"]["email"] ?>">
+                                    <input type="text" readonly class="form-control-plaintext" value="<?php echo h($_SESSION["u"]["email"]) ?>">
                                 </div>
                             </div>
                             <div class="mb-3 row">

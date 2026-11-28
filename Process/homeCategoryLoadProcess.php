@@ -14,21 +14,21 @@ for ($i = 0; $i < $content_rs->num_rows; $i++) {
             if (isset($content["img1"]) && !empty($content["img1"])) {
             ?>
                 <div class="carousel-item active">
-                    <img src="<?php echo $content["img1"] ?>" class="d-block carouselpic" alt="...">
+                    <img src="<?php echo h($content["img1"]) ?>" class="d-block carouselpic" alt="...">
                 </div>
             <?php
             }
             if (isset($content["img2"]) && !empty($content["img2"])) {
             ?>
                 <div class="carousel-item">
-                    <img src="<?php echo $content["img2"] ?>" class="d-block carouselpic" alt="...">
+                    <img src="<?php echo h($content["img2"]) ?>" class="d-block carouselpic" alt="...">
                 </div>
             <?php
             }
             if (isset($content["img3"]) && !empty($content["img3"])) {
             ?>
                 <div class="carousel-item">
-                    <img src="<?php echo $content["img3"] ?>" class="d-block carouselpic" alt="...">
+                    <img src="<?php echo h($content["img3"]) ?>" class="d-block carouselpic" alt="...">
                 </div>
             <?php
             }
@@ -49,8 +49,8 @@ for ($i = 0; $i < $content_rs->num_rows; $i++) {
 
     <div class="hotdeals ">
         <div class="minhead">
-            <h3 class="text fred"><?php echo $content["cat_name"]; ?></h3>
-            <div class="seemore" onclick="window.location='searchresult.php?sterm=&min=&max=&cat2=&cat=<?php echo $content['cat_id'] ?>&brand=&model=&clr=&condi=0&sort=0'">
+            <h3 class="text fred"><?php echo h($content["cat_name"]); ?></h3>
+            <div class="seemore" onclick="window.location='searchresult.php?sterm=&min=&max=&cat2=&cat=<?php echo h($content['cat_id']) ?>&brand=&model=&clr=&condi=0&sort=0'">
                 <a>See all</a>
                 <i class="fa-solid fa-arrow-right"></i>
             </div>
@@ -100,21 +100,21 @@ for ($i = 0; $i < $content_rs->num_rows; $i++) {
                 ?>
                             <!--Available product-->
                             <div class="col">
-                                <div class="card" id="card<?php echo $smartPhone_data['id'] ?>" style="width: 16rem; cursor: pointer;">
-                                    <div class="cardpicbox" onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);">
-                                        <img src="<?php echo $product_img_data["img_path"] ?>" class="card-img-top" alt="...">
+                                <div class="card" id="card<?php echo h($smartPhone_data['id']) ?>" style="width: 16rem; cursor: pointer;">
+                                    <div class="cardpicbox" onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);">
+                                        <img src="<?php echo h($product_img_data["img_path"]) ?>" class="card-img-top" alt="...">
                                     </div>
                                     <div class="card-body">
-                                        <div class="twoLineBlock" onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);">
-                                            <h5 class="card-title fred" style="font-weight: 500;"><?php echo $smartPhone_data["title"] ?></h5>
+                                        <div class="twoLineBlock" onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);">
+                                            <h5 class="card-title fred" style="font-weight: 500;"><?php echo h($smartPhone_data["title"]) ?></h5>
                                         </div>
-                                        <h6 onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);" class="card-title fred" style="font-size: 16px;">LKR <?php echo $smartPhone_data["price"] ?>.00</h6>
+                                        <h6 onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);" class="card-title fred" style="font-size: 16px;">LKR <?php echo h($smartPhone_data["price"]) ?>.00</h6>
 
                                         <div class="buycart">
                                             <!-- <a href="#" class="btn btncolor" style="height: 40px; display: flex; align-items: center;">Buy now</a> -->
-                                            <div onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);">
-                                                <div class="ui star rating" data-rating="<?php echo $overallRating ?>" data-max-rating="5"></div>
-                                                <span>(<?php echo $total_reviews->num_rows ?>)</span>
+                                            <div onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);">
+                                                <div class="ui star rating" data-rating="<?php echo h($overallRating) ?>" data-max-rating="5"></div>
+                                                <span>(<?php echo h($total_reviews->num_rows) ?>)</span>
                                             </div>
                                             <div style="display: flex;">
                                                 <?php
@@ -123,37 +123,37 @@ for ($i = 0; $i < $content_rs->num_rows; $i++) {
 
                                                     if ($user_wish_rs->num_rows == 0) {
                                                 ?>
-                                                        <div id="offheart<?php echo $smartPhone_data['id'] ?>" class="charticon1 offheart<?php echo $smartPhone_data['id'] ?> d-flex" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                        <div id="offheart<?php echo h($smartPhone_data['id']) ?>" class="charticon1 offheart<?php echo h($smartPhone_data['id']) ?> d-flex" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                             <i class="fa-regular fa-heart"></i>
                                                         </div>
-                                                        <div id="onheart<?php echo $smartPhone_data['id'] ?>" class="charticon14 onheart<?php echo $smartPhone_data['id'] ?> d-none" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                        <div id="onheart<?php echo h($smartPhone_data['id']) ?>" class="charticon14 onheart<?php echo h($smartPhone_data['id']) ?> d-none" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                             <i class="fa-solid fa-heart"></i>
                                                         </div>
                                                     <?php
                                                     } else if ($user_wish_rs->num_rows == 1) {
 
                                                     ?>
-                                                        <div id="offheart<?php echo $smartPhone_data['id'] ?>" class="charticon1 offheart<?php echo $smartPhone_data['id'] ?> d-none" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                        <div id="offheart<?php echo h($smartPhone_data['id']) ?>" class="charticon1 offheart<?php echo h($smartPhone_data['id']) ?> d-none" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                             <i class="fa-regular fa-heart"></i>
                                                         </div>
-                                                        <div id="onheart<?php echo $smartPhone_data['id'] ?>" class="charticon14 onheart<?php echo $smartPhone_data['id'] ?> d-flex" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                        <div id="onheart<?php echo h($smartPhone_data['id']) ?>" class="charticon14 onheart<?php echo h($smartPhone_data['id']) ?> d-flex" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                             <i class="fa-solid fa-heart"></i>
                                                         </div>
                                                     <?php
                                                     }
                                                 } else {
                                                     ?>
-                                                    <div id="offheart<?php echo $smartPhone_data['id'] ?>" class="charticon1 offheart<?php echo $smartPhone_data['id'] ?> d-flex" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                    <div id="offheart<?php echo h($smartPhone_data['id']) ?>" class="charticon1 offheart<?php echo h($smartPhone_data['id']) ?> d-flex" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                         <i class="fa-regular fa-heart"></i>
                                                     </div>
-                                                    <div id="onheart<?php echo $smartPhone_data['id'] ?>" class="charticon14 onheart<?php echo $smartPhone_data['id'] ?> d-none" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                    <div id="onheart<?php echo h($smartPhone_data['id']) ?>" class="charticon14 onheart<?php echo h($smartPhone_data['id']) ?> d-none" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                         <i class="fa-solid fa-heart"></i>
                                                     </div>
                                                 <?php
                                                 }
                                                 ?>
 
-                                                <div id="cartbtn<?php echo $smartPhone_data['id'] ?>" class="charticon2" onclick="addToCart(<?php echo $smartPhone_data['id'] ?>);">
+                                                <div id="cartbtn<?php echo h($smartPhone_data['id']) ?>" class="charticon2" onclick="addToCart(<?php echo h($smartPhone_data['id']) ?>);">
                                                     <i class="fa-solid fa-cart-plus"></i>
                                                 </div>
                                             </div>
@@ -169,20 +169,20 @@ for ($i = 0; $i < $content_rs->num_rows; $i++) {
                         ?>
                             <!--Not Available product-->
                             <div class="col">
-                                <div class="card" id="card<?php echo $smartPhone_data['id'] ?>" style="width: 16rem; cursor: pointer;">
-                                    <div class="cardpicbox" onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);">
-                                        <img src="<?php echo $product_img_data["img_path"] ?>" class="card-img-top" alt="...">
+                                <div class="card" id="card<?php echo h($smartPhone_data['id']) ?>" style="width: 16rem; cursor: pointer;">
+                                    <div class="cardpicbox" onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);">
+                                        <img src="<?php echo h($product_img_data["img_path"]) ?>" class="card-img-top" alt="...">
                                     </div>
                                     <div class="card-body">
-                                        <div class="twoLineBlock" onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);">
-                                            <h5 class="card-title fred" style="font-weight: 500;"><?php echo $smartPhone_data["title"] ?></h5>
+                                        <div class="twoLineBlock" onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);">
+                                            <h5 class="card-title fred" style="font-weight: 500;"><?php echo h($smartPhone_data["title"]) ?></h5>
                                         </div>
-                                        <h6 onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);" class="card-title fred" style="font-size: 16px;">LKR <?php echo $smartPhone_data["price"] ?>.00</h6>
+                                        <h6 onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);" class="card-title fred" style="font-size: 16px;">LKR <?php echo h($smartPhone_data["price"]) ?>.00</h6>
 
                                         <div class="buycart">
-                                            <div onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);">
-                                                <div class="ui star rating" data-rating="<?php echo $overallRating ?>" data-max-rating="5"></div>
-                                                <span>(<?php echo $total_reviews->num_rows ?>)</span>
+                                            <div onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);">
+                                                <div class="ui star rating" data-rating="<?php echo h($overallRating) ?>" data-max-rating="5"></div>
+                                                <span>(<?php echo h($total_reviews->num_rows) ?>)</span>
                                             </div>
                                             <div style="display: flex;">
                                                 <?php
@@ -191,30 +191,30 @@ for ($i = 0; $i < $content_rs->num_rows; $i++) {
 
                                                     if ($user_wish_rs->num_rows == 0) {
                                                 ?>
-                                                        <div id="offheart<?php echo $smartPhone_data['id'] ?>" class="charticon1 offheart<?php echo $smartPhone_data['id'] ?> d-flex" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                        <div id="offheart<?php echo h($smartPhone_data['id']) ?>" class="charticon1 offheart<?php echo h($smartPhone_data['id']) ?> d-flex" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                             <i class="fa-regular fa-heart"></i>
                                                         </div>
-                                                        <div id="onheart<?php echo $smartPhone_data['id'] ?>" class="charticon14 onheart<?php echo $smartPhone_data['id'] ?> d-none" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                        <div id="onheart<?php echo h($smartPhone_data['id']) ?>" class="charticon14 onheart<?php echo h($smartPhone_data['id']) ?> d-none" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                             <i class="fa-solid fa-heart"></i>
                                                         </div>
                                                     <?php
                                                     } else if ($user_wish_rs->num_rows == 1) {
 
                                                     ?>
-                                                        <div id="offheart<?php echo $smartPhone_data['id'] ?>" class="charticon1 offheart<?php echo $smartPhone_data['id'] ?> d-none" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                        <div id="offheart<?php echo h($smartPhone_data['id']) ?>" class="charticon1 offheart<?php echo h($smartPhone_data['id']) ?> d-none" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                             <i class="fa-regular fa-heart"></i>
                                                         </div>
-                                                        <div id="onheart<?php echo $smartPhone_data['id'] ?>" class="charticon14 onheart<?php echo $smartPhone_data['id'] ?> d-flex" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                        <div id="onheart<?php echo h($smartPhone_data['id']) ?>" class="charticon14 onheart<?php echo h($smartPhone_data['id']) ?> d-flex" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                             <i class="fa-solid fa-heart"></i>
                                                         </div>
                                                     <?php
                                                     }
                                                 } else {
                                                     ?>
-                                                    <div id="offheart<?php echo $smartPhone_data['id'] ?>" class="charticon1 offheart<?php echo $smartPhone_data['id'] ?> d-flex" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                    <div id="offheart<?php echo h($smartPhone_data['id']) ?>" class="charticon1 offheart<?php echo h($smartPhone_data['id']) ?> d-flex" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                         <i class="fa-regular fa-heart"></i>
                                                     </div>
-                                                    <div id="onheart<?php echo $smartPhone_data['id'] ?>" class="charticon14 onheart<?php echo $smartPhone_data['id'] ?> d-none" onclick="addToWish(<?php echo $smartPhone_data['id'] ?>);">
+                                                    <div id="onheart<?php echo h($smartPhone_data['id']) ?>" class="charticon14 onheart<?php echo h($smartPhone_data['id']) ?> d-none" onclick="addToWish(<?php echo h($smartPhone_data['id']) ?>);">
                                                         <i class="fa-solid fa-heart"></i>
                                                     </div>
                                                 <?php

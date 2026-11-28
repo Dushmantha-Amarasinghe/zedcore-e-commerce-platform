@@ -23,6 +23,7 @@
 <body>
 
     <?php
+require_once __DIR__ . "/Process/helpers.php";
     session_start();
     include "Process/connection.php";
     if (isset($_SESSION["u"])) {
@@ -55,7 +56,7 @@
                                                         <i class="fa fa-map-marker"></i> Orion City, Colombo
                                                     </li>
                                                     <li>
-                                                        <i class="fa fa-envelope"></i> <a href="mailto:dsbamarasinghe1234@gmail.com">zedcore.eshop@gmail.com</a>
+                                                        <i class="fa fa-envelope"></i> <a href="mailto:<?php echo h(Database::config()["support_email"]); ?>"><?php echo h(Database::config()["support_email"]); ?></a>
                                                     </li>
                                                     <li>
                                                         <i class="fa fa-phone"></i> <a href="tel:+55-417-634-7071">+94 78 582 4918</a>
@@ -88,18 +89,18 @@
                                             </div>
                                             <div class="col-sm-6 mb-30">
                                                 <div class="invoice-number-inner">
-                                                    <h2 class="name">Invoice No: #<?php echo $invoice_data["invoice_id"]; ?></h2>
-                                                    <p class="mb-0">Invoice Date: <span><?php echo $date["0"] ?></span></p>
+                                                    <h2 class="name">Invoice No: #<?php echo h($invoice_data["invoice_id"]); ?></h2>
+                                                    <p class="mb-0">Invoice Date: <span><?php echo h($date["0"]) ?></span></p>
                                                 </div>
                                             </div>
                                             <div class="col-sm-6 mb-30">
                                                 <div class="invoice-number">
                                                     <h4 class="inv-title-1">Invoice To</h4>
-                                                    <h2 class="name mb-10"><?php echo $_SESSION["u"]["fname"] ?> <?php echo $_SESSION["u"]["lname"] ?></h2>
+                                                    <h2 class="name mb-10"><?php echo h($_SESSION["u"]["fname"]) ?> <?php echo h($_SESSION["u"]["lname"]) ?></h2>
                                                     <p class="invo-addr-1 mb-0">
                                                         <!-- Theme Vessel <br /> -->
-                                                        <?php echo $email ?> <br />
-                                                        <?php echo $address_data["line1"] ?> <br />
+                                                        <?php echo h($email) ?> <br />
+                                                        <?php echo h($address_data["line1"]) ?> <br />
                                                     </p>
                                                 </div>
                                             </div>
@@ -137,11 +138,11 @@
                                                             $subtotal = $subtotal + $total;
                                                         ?>
                                                             <tr>
-                                                                <td><?php echo $product_data["title"] ?></td>
-                                                                <td><?php echo $invoice_fetch_data["in_qty"] ?></td>
-                                                                <td>LKR <?php echo $product_data["price"] ?>.00 </td>
-                                                                <td>LKR <?php echo $invoice_fetch_data["delivery_price"] ?>.00</td>
-                                                                <td>LKR <?php echo $total ?>.00</td>
+                                                                <td><?php echo h($product_data["title"]) ?></td>
+                                                                <td><?php echo h($invoice_fetch_data["in_qty"]) ?></td>
+                                                                <td>LKR <?php echo h($product_data["price"]) ?>.00 </td>
+                                                                <td>LKR <?php echo h($invoice_fetch_data["delivery_price"]) ?>.00</td>
+                                                                <td>LKR <?php echo h($total) ?>.00</td>
                                                             </tr>
 
                                                         <?php
@@ -152,7 +153,7 @@
                                                             <td></td>
                                                             <td></td>
                                                             <td></td>
-                                                            <td><strong>LKR <?php echo $subtotal ?>.00</strong></td>
+                                                            <td><strong>LKR <?php echo h($subtotal) ?>.00</strong></td>
                                                         </tr>
                                                     </tbody>
                                                 </table>

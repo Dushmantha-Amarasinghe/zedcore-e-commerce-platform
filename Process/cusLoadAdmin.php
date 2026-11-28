@@ -4,7 +4,7 @@ include "connection.php";
 session_start();
 
 if (isset($_SESSION["admin"])) {
-    $chat_rs = Database::search("SELECT sender FROM msgadmin GROUP BY sender HAVING `sender` NOT IN ('fstwhatsapp@gmail.com');");
+    $chat_rs = Database::searchP("SELECT sender FROM msgadmin GROUP BY sender HAVING `sender` <> ?", "s", [Database::config()["support_email"]]);
 
     if ($chat_rs->num_rows > 0) {
         for ($x = 0; $x < $chat_rs->num_rows; $x++) {
@@ -25,13 +25,13 @@ if (isset($_SESSION["admin"])) {
             }
 
 ?>
-            <div class="cusCard" onclick="openChatAdmin(<?php echo $user['id'] ?>);">
+            <div class="cusCard" onclick="openChatAdmin(<?php echo h($user['id']) ?>);">
                 <div class="cusImage">
-                    <img src="<?php echo $img ?>" alt="">
+                    <img src="<?php echo h($img) ?>" alt="">
                 </div>
                 <div class="cusDetails">
-                    <span style="font-size: 16px; font-weight: 500;"><?php echo $user["fname"] ?> <?php echo $user["lname"] ?></span>
-                    <span><?php echo $chat_details["content"] ?></span>
+                    <span style="font-size: 16px; font-weight: 500;"><?php echo h($user["fname"]) ?> <?php echo h($user["lname"]) ?></span>
+                    <span><?php echo h($chat_details["content"]) ?></span>
                 </div>
             </div>
         <?php

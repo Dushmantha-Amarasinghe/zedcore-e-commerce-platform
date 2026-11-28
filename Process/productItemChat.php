@@ -19,19 +19,19 @@ if (isset($_SESSION["u"])) {
                 $product_img_rs = Database::searchP("SELECT * FROM `product_img` WHERE `product_id` = ?", "s", [$product_pid["id"]]);
                 $product_img = $product_img_rs->fetch_assoc();
 ?>
-                <div class="cusCard" onclick="openChatAdmin(<?php echo $product_pid['id'] ?>);">
+                <div class="cusCard" onclick="openChatAdmin(<?php echo h($product_pid['id']) ?>);">
                     <div class="cusImage">
-                        <img src="<?php echo $product_img["img_path"] ?>" alt="">
+                        <img src="<?php echo h($product_img["img_path"]) ?>" alt="">
                     </div>
                     <div class="cusDetails">
-                        <span style="font-size: 16px; font-weight: 500;"><?php echo $product_pid["title"] ?></span>
-                        <span><?php echo $last_qes["question"] ?></span>
+                        <span style="font-size: 16px; font-weight: 500;"><?php echo h($product_pid["title"]) ?></span>
+                        <span><?php echo h($last_qes["question"]) ?></span>
                     </div>
                     <?php
                     if ($unreadQuest_rs->num_rows > 0) {
                     ?>
                         <div class="questNum">
-                            <span><?php echo $unreadQuest_rs->num_rows; ?></span>
+                            <span><?php echo h($unreadQuest_rs->num_rows); ?></span>
                         </div>
                     <?php
                     }

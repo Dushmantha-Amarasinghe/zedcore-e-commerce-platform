@@ -35,12 +35,12 @@ if (isset($_SESSION["u"])) {
                         <div class="duoBox">
                             <div class="recMsgBox">
                                 <div class="recMsg">
-                                    <?php echo $loadQuest["question"] ?>
+                                    <?php echo h($loadQuest["question"]) ?>
                                 </div>
                             </div>
                             <div class="sendMsgBox">
                                 <div class="sendMsg">
-                                    <?php echo $loadQuest["answer"] ?>
+                                    <?php echo h($loadQuest["answer"]) ?>
                                 </div>
                             </div>
                         </div>
@@ -51,14 +51,14 @@ if (isset($_SESSION["u"])) {
                         <div class="duoBox">
                             <div class="recMsgBox">
                                 <div class="recMsg">
-                                    <?php echo $loadQuest["question"] ?>
+                                    <?php echo h($loadQuest["question"]) ?>
                                 </div>
                             </div>
                             <div class="sendMsgBox" id="sendMsgBox">
                                 <div class="inputMsg">
 
-                                    <input type="text" placeholder="Answer" id="typedTxt<?php echo $loadQuest['id'] ?>" onclick="stopLoop();">
-                                    <button class="portsend" type="submit" onclick="UpAnswer(<?php echo $loadQuest['id'] ?>);">
+                                    <input type="text" placeholder="Answer" id="typedTxt<?php echo h($loadQuest['id']) ?>" onclick="stopLoop();">
+                                    <button class="portsend" type="submit" onclick="UpAnswer(<?php echo h($loadQuest['id']) ?>);">
                                         <i class='bx bxs-send'></i>
                                     </button>
 

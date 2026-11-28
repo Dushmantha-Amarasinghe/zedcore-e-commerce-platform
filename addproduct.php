@@ -136,10 +136,10 @@ if (isset($_SESSION["u"])) {
 
                                 <div class="profilenm">
                                     <b>Hi,</b>&nbsp;
-                                    <?php echo $user_full_data["fname"] ?>
+                                    <?php echo h($user_full_data["fname"]) ?>
                                 </div>
                                 <div class="profile">
-                                    <img src="<?php echo $img ?>" alt="" id="profileImg">
+                                    <img src="<?php echo h($img) ?>" alt="" id="profileImg">
                                 </div>
 
                             </div>
@@ -160,14 +160,14 @@ if (isset($_SESSION["u"])) {
                         <div class="menupop menuclose" id="menupop">
                             <div class="menuprofile">
                                 <div class="menuimg">
-                                    <img src="<?php echo $user_full_data["img"] ?>" alt="">
+                                    <img src="<?php echo h($user_full_data["img"]) ?>" alt="">
                                 </div>
                                 <div class="menuNm">
                                     <span class="name">
-                                        <?php echo $user_full_data["fname"] ?> <?php echo $user_full_data["lname"] ?>
+                                        <?php echo h($user_full_data["fname"]) ?> <?php echo h($user_full_data["lname"]) ?>
                                     </span>
                                     <span class="email">
-                                        <?php echo $user_full_data["email"] ?>
+                                        <?php echo h($user_full_data["email"]) ?>
                                     </span>
                                 </div>
                             </div>
@@ -252,7 +252,7 @@ if (isset($_SESSION["u"])) {
                                                 $model_data = $model_rs->fetch_assoc();
 
                                             ?>
-                                                <option value="<?php echo $model_data["model_id"] ?>"><?php echo $model_data["model_name"] ?></option>
+                                                <option value="<?php echo h($model_data["model_id"]) ?>"><?php echo h($model_data["model_name"]) ?></option>
                                             <?php
                                             }
                                             ?>
@@ -266,7 +266,7 @@ if (isset($_SESSION["u"])) {
                                         <div class="field">
                                             <input id="modeladd" type="text" placeholder="Add New Model (Optional)">
                                         </div>
-                                        <button onclick="modeladd(<?php echo $model_max['maxmod']; ?>);" id="a1" class="ui secondary button">
+                                        <button onclick="modeladd(<?php echo h($model_max['maxmod']); ?>);" id="a1" class="ui secondary button">
                                             Add
                                         </button>
                                     <?php
@@ -296,7 +296,7 @@ if (isset($_SESSION["u"])) {
                                                 $brand_data = $brand_rs->fetch_assoc();
 
                                             ?>
-                                                <option value="<?php echo $brand_data["brand_id"] ?>"><?php echo $brand_data["brand_name"] ?></option>
+                                                <option value="<?php echo h($brand_data["brand_id"]) ?>"><?php echo h($brand_data["brand_name"]) ?></option>
                                             <?php
                                             }
                                             ?>
@@ -310,7 +310,7 @@ if (isset($_SESSION["u"])) {
                                         <div class="field">
                                             <input id="brandadd" type="text" placeholder="Add New Brand (Optional)">
                                         </div>
-                                        <button onclick="brandadd(<?php echo $brand_max['maxbd']; ?>);" class="ui secondary button">
+                                        <button onclick="brandadd(<?php echo h($brand_max['maxbd']); ?>);" class="ui secondary button">
                                             Add
                                         </button>
                                     <?php
@@ -340,7 +340,7 @@ if (isset($_SESSION["u"])) {
                                                 $category_data = $category_rs->fetch_assoc();
 
                                             ?>
-                                                <option value="<?php echo $category_data["cat_id"] ?>"><?php echo $category_data["cat_name"] ?></option>
+                                                <option value="<?php echo h($category_data["cat_id"]) ?>"><?php echo h($category_data["cat_name"]) ?></option>
                                             <?php
                                             }
                                             ?>
@@ -353,7 +353,7 @@ if (isset($_SESSION["u"])) {
                                         <div class="field">
                                             <input id="category" type="text" placeholder="Add New Category (Optional)">
                                         </div>
-                                        <button onclick="catadd(<?php echo $cat_max['maxcat']; ?>);" class="ui secondary button">
+                                        <button onclick="catadd(<?php echo h($cat_max['maxcat']); ?>);" class="ui secondary button">
                                             Add
                                         </button>
                                     <?php
@@ -383,7 +383,7 @@ if (isset($_SESSION["u"])) {
                                                 $color_data = $color_rs->fetch_assoc();
 
                                             ?>
-                                                <option value="<?php echo $color_data["clr_id"] ?>"><?php echo $color_data["clr_name"] ?></option>
+                                                <option value="<?php echo h($color_data["clr_id"]) ?>"><?php echo h($color_data["clr_name"]) ?></option>
                                             <?php
                                             }
                                             ?>
@@ -396,7 +396,7 @@ if (isset($_SESSION["u"])) {
                                         <div class="field">
                                             <input id="coloradd" type="text" placeholder="Add New Color (Optional)">
                                         </div>
-                                        <button onclick="clradd(<?php echo $clr_max['maxclr']; ?>);" class="ui secondary button">
+                                        <button onclick="clradd(<?php echo h($clr_max['maxclr']); ?>);" class="ui secondary button">
                                             Add
                                         </button>
                                     <?php
@@ -553,7 +553,7 @@ if (isset($_SESSION["u"])) {
                     <script>
                         Swal.fire({
                             title: "Your Shop has been blocked!",
-                            text: "Zedcore has blocked your shop from this application. If you think this is a mistake, feel free to contact Zedcore support team. fstwhatsapp@gmail.com",
+                            text: "Zedcore has blocked your shop from this application. If you think this is a mistake, feel free to contact Zedcore support team.",
                             icon: "error",
                             confirmButtonText: "OK"
                         }).then((result) => {

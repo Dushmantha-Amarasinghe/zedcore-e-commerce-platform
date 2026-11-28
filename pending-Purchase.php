@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/Process/helpers.php";
 session_start();
 if (isset($_SESSION["u"])) {
 
@@ -179,10 +180,10 @@ if (isset($_SESSION["u"])) {
                             <div class="profilebox" id="profilebox" onclick="showMenu();">
 
                                 <div class="profilenm">
-                                    <b>Hi,</b>&nbsp;<?php echo $user_full_data["fname"] ?>
+                                    <b>Hi,</b>&nbsp;<?php echo h($user_full_data["fname"]) ?>
                                 </div>
                                 <div class="profile">
-                                    <img src="<?php echo $img ?>" alt="" id="profileImg">
+                                    <img src="<?php echo h($img) ?>" alt="" id="profileImg">
                                 </div>
 
                             </div>
@@ -196,11 +197,11 @@ if (isset($_SESSION["u"])) {
                         <div class="menupop menuclose" id="menupop">
                             <div class="menuprofile">
                                 <div class="menuimg">
-                                    <img src="<?php echo $img ?>" alt="">
+                                    <img src="<?php echo h($img) ?>" alt="">
                                 </div>
                                 <div class="menuNm">
-                                    <span class="name"><?php echo $user_full_data["fname"] ?> <?php echo $user_full_data["lname"] ?></span>
-                                    <span class="email"><?php echo $user_full_data["email"] ?></span>
+                                    <span class="name"><?php echo h($user_full_data["fname"]) ?> <?php echo h($user_full_data["lname"]) ?></span>
+                                    <span class="email"><?php echo h($user_full_data["email"]) ?></span>
                                 </div>
                             </div>
                             <div class="menuAccSet" id="accSet" onclick="window.location = 'accset.php'">
@@ -243,14 +244,14 @@ if (isset($_SESSION["u"])) {
                                 if ($order["status"] == 0) {
                                 ?>
                                     <span class="title">Delivery Address</span>
-                                    <span id="line" class="address"><?php echo $address["line1"]; ?></span>
+                                    <span id="line" class="address"><?php echo h($address["line1"]); ?></span>
                                     <button class="address-btn" style="cursor: pointer;" onclick="changeAddressModal();">Change Address</button>
 
                                 <?php
                                 } else {
                                 ?>
                                     <span class="title">Delivery Address</span>
-                                    <span id="line" class="address"><?php echo $address["line1"]; ?></span>
+                                    <span id="line" class="address"><?php echo h($address["line1"]); ?></span>
                                 <?php
                                 }
                                 ?>
@@ -298,19 +299,19 @@ if (isset($_SESSION["u"])) {
                                         <tr>
                                             <td>
                                                 <h4 class="ui image header">
-                                                    <img src="<?php echo $product_img_data["img_path"] ?>" class="ui rounded image">
+                                                    <img src="<?php echo h($product_img_data["img_path"]) ?>" class="ui rounded image">
                                                     <div class="content">
-                                                        <?php echo $product_details["title"] ?>
-                                                        <div class="sub header"><?php echo $product_details["brand_name"] ?>
+                                                        <?php echo h($product_details["title"]) ?>
+                                                        <div class="sub header"><?php echo h($product_details["brand_name"]) ?>
                                                         </div>
                                                     </div>
                                                 </h4>
                                             </td>
                                             <td>
-                                                <?php echo $list["qty"]; ?>
+                                                <?php echo h($list["qty"]); ?>
                                             </td>
                                             <td>
-                                                <?php echo $product_details["price"] ?>.00
+                                                <?php echo h($product_details["price"]) ?>.00
                                             </td>
                                         </tr>
 
@@ -326,22 +327,22 @@ if (isset($_SESSION["u"])) {
                             <div class="payBox">
                                 <div class="box">
                                     <span>Delivery Free : </span>
-                                    <span> Rs <?php echo $delivery_fee ?>.00</span>
+                                    <span> Rs <?php echo h($delivery_fee) ?>.00</span>
                                 </div>
                                 <div class="box">
                                     <span>Total Payment : </span>
-                                    <span> Rs <?php echo $total ?>.00</span>
+                                    <span> Rs <?php echo h($total) ?>.00</span>
                                 </div>
                                 <?php
                                 if ($order["status"] == 0) {
                                 ?>
-                                    <input type="hidden" id="oid" value="<?php echo $order_id; ?>">
+                                    <input type="hidden" id="oid" value="<?php echo h($order_id); ?>">
                                     <button class="placeOrder" style="cursor: pointer;" onclick="placeOrder();">Place Order</button>
                                 <?php
                                 } else {
                                 ?>
                                     <button class="placeOrder">Paid</button>
-                                    <button class="ui black basic button" style="width:100%; cursor:pointer;" onclick="window.location='invoice.php?id=<?php echo $order_id; ?>'">Invoice</button>
+                                    <button class="ui black basic button" style="width:100%; cursor:pointer;" onclick="window.location='invoice.php?id=<?php echo h($order_id); ?>'">Invoice</button>
 
                                 <?php
                                 }
@@ -382,10 +383,10 @@ if (isset($_SESSION["u"])) {
                                     <label>Name</label>
                                     <div class="two fields">
                                         <div class="field">
-                                            <input type="text" disabled name="shipping[first-name]" placeholder="First Name" value="<?php echo $user_full_data["fname"] ?>">
+                                            <input type="text" disabled name="shipping[first-name]" placeholder="First Name" value="<?php echo h($user_full_data["fname"]) ?>">
                                         </div>
                                         <div class="field">
-                                            <input type="text" disabled name="shipping[last-name]" placeholder="Last Name" value="<?php echo $user_full_data["lname"] ?>">
+                                            <input type="text" disabled name="shipping[last-name]" placeholder="Last Name" value="<?php echo h($user_full_data["lname"]) ?>">
                                         </div>
                                     </div>
                                 </div>
@@ -395,7 +396,7 @@ if (isset($_SESSION["u"])) {
                                         <?php
                                         if (!empty($user_address_data["line1"])) {
                                         ?>
-                                            <input type="text" id="inputAddress" placeholder="1234 Main St" value="<?php echo $user_address_data["line1"] ?>">
+                                            <input type="text" id="inputAddress" placeholder="1234 Main St" value="<?php echo h($user_address_data["line1"]) ?>">
 
                                         <?php
                                         } else {
@@ -425,7 +426,7 @@ if (isset($_SESSION["u"])) {
                                                 $city_data = $city_rs->fetch_assoc();
                                             ?>
 
-                                                <option value="<?php echo $city_data["city_id"] ?>" <?php
+                                                <option value="<?php echo h($city_data["city_id"]) ?>" <?php
 
                                                                                                     if ($user_address_num == 1) {
 
@@ -437,7 +438,7 @@ if (isset($_SESSION["u"])) {
                                                                                                                 ?>>
 
 
-                                                    <?php echo $city_data["city_name"] ?></option>
+                                                    <?php echo h($city_data["city_name"]) ?></option>
 
                                             <?php
 
@@ -457,7 +458,7 @@ if (isset($_SESSION["u"])) {
                                             for ($x = 0; $x < $district_num; $x++) {
                                                 $district_data = $district_rs->fetch_assoc();
                                             ?>
-                                                <option value="<?php echo $district_data["district_id"] ?>" <?php
+                                                <option value="<?php echo h($district_data["district_id"]) ?>" <?php
 
                                                                                                             if ($user_address_num == 1) {
 
@@ -469,7 +470,7 @@ if (isset($_SESSION["u"])) {
                                                                                                                         ?>>
 
 
-                                                    <?php echo $district_data["district_name"] ?></option>
+                                                    <?php echo h($district_data["district_name"]) ?></option>
 
                                             <?php
                                             }
@@ -488,7 +489,7 @@ if (isset($_SESSION["u"])) {
                                             for ($x = 0; $x < $province_num; $x++) {
                                                 $province_data = $province_rs->fetch_assoc();
                                             ?>
-                                                <option value="<?php echo $province_data["province_id"] ?>" <?php
+                                                <option value="<?php echo h($province_data["province_id"]) ?>" <?php
 
                                                                                                             if ($user_address_num == 1) {
 
@@ -500,7 +501,7 @@ if (isset($_SESSION["u"])) {
                                                                                                                         ?>>
 
 
-                                                    <?php echo $province_data["province_name"] ?></option>
+                                                    <?php echo h($province_data["province_name"]) ?></option>
 
                                             <?php
                                             }
@@ -510,7 +511,7 @@ if (isset($_SESSION["u"])) {
                                 </div>
                         </div>
                         <div class="actions">
-                            <input type="hidden" value="<?php echo $order_id; ?>" id="orderId">
+                            <input type="hidden" value="<?php echo h($order_id); ?>" id="orderId">
                             <div class="ui button deny">Cancel</div>
                             <div class="ui black button" onclick="changeAddress();">OK</div>
                         </div>
@@ -556,7 +557,7 @@ if (isset($_SESSION["u"])) {
                                     <div class="mb-3 row">
                                         <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
                                         <div class="col-sm-10">
-                                            <input type="text" readonly class="fred form-control-plaintext" value="<?php echo $_SESSION["u"]["email"] ?>">
+                                            <input type="text" readonly class="fred form-control-plaintext" value="<?php echo h($_SESSION["u"]["email"]) ?>">
                                         </div>
                                     </div>
                                     <div class="mb-3 row">

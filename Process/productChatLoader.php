@@ -33,10 +33,10 @@ if (isset($_SESSION["u"])) {
                     </div>
                     <div style="position: absolute; display: flex; align-items: center; right: 0;">
                         <div class="ChatName">
-                            <?php echo $product_detail["title"] ?>
+                            <?php echo h($product_detail["title"]) ?>
                         </div>
                         <div class="chatImg">
-                            <img src="<?php echo $product_img["img_path"] ?>" alt="">
+                            <img src="<?php echo h($product_img["img_path"]) ?>" alt="">
                         </div>
                     </div>
                 </div>
@@ -52,12 +52,12 @@ if (isset($_SESSION["u"])) {
                             <div class="duoBox">
                                 <div class="recMsgBox">
                                     <div class="recMsg">
-                                        <?php echo $loadQuest["question"] ?>
+                                        <?php echo h($loadQuest["question"]) ?>
                                     </div>
                                 </div>
                                 <div class="sendMsgBox">
                                     <div class="sendMsg">
-                                        <?php echo $loadQuest["answer"] ?>
+                                        <?php echo h($loadQuest["answer"]) ?>
                                     </div>
                                 </div>
                             </div>
@@ -68,14 +68,14 @@ if (isset($_SESSION["u"])) {
                             <div class="duoBox">
                                 <div class="recMsgBox">
                                     <div class="recMsg">
-                                        <?php echo $loadQuest["question"] ?>
+                                        <?php echo h($loadQuest["question"]) ?>
                                     </div>
                                 </div>
                                 <div class="sendMsgBox" id="sendMsgBox">
                                     <div class="inputMsg">
                                         <form action="#" class="inputMsg" style="padding: 0;">
-                                            <input type="text" placeholder="Answer" id="typedTxt<?php echo $loadQuest['id'] ?>" onclick="stopLoop();">
-                                            <button class="portsend" type="submit" onclick="UpAnswer(<?php echo $loadQuest['id'] ?>);">
+                                            <input type="text" placeholder="Answer" id="typedTxt<?php echo h($loadQuest['id']) ?>" onclick="stopLoop();">
+                                            <button class="portsend" type="submit" onclick="UpAnswer(<?php echo h($loadQuest['id']) ?>);">
                                                 <i class='bx bxs-send'></i>
                                             </button>
                                         </form>

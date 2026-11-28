@@ -140,22 +140,22 @@ if (isset($_SESSION["admin"])) {
                                         <tr>
                                             <td>
                                                 <h4 class="ui image header">
-                                                    <img src="<?php echo $img["img_path"] ?>" class="ui rounded image">
+                                                    <img src="<?php echo h($img["img_path"]) ?>" class="ui rounded image">
                                                     <div class="content">
-                                                        <?php echo $result["title"] ?>
-                                                        <div class="sub header"><?php echo $result["brand_name"] ?>
+                                                        <?php echo h($result["title"]) ?>
+                                                        <div class="sub header"><?php echo h($result["brand_name"]) ?>
                                                         </div>
                                                     </div>
                                                 </h4>
                                             </td>
                                             <td>
-                                                <?php echo $result["qty"] ?>
+                                                <?php echo h($result["qty"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $result["price"] ?>.00
+                                                <?php echo h($result["price"]) ?>.00
                                             </td>
                                             <td>
-                                                <?php echo $result["user_email"] ?>
+                                                <?php echo h($result["user_email"]) ?>
                                             </td>
                                             <td>
                                                 <?php
@@ -282,20 +282,20 @@ if (isset($_SESSION["admin"])) {
                                         <tr>
                                             <td>
                                                 <h4 class="ui image header">
-                                                    <img src="<?php echo $img ?>" class="ui rounded image">
+                                                    <img src="<?php echo h($img) ?>" class="ui rounded image">
                                                     <div class="content">
-                                                        <?php echo $result["fname"] ?> <?php echo $result["lname"] ?>
+                                                        <?php echo h($result["fname"]) ?> <?php echo h($result["lname"]) ?>
                                                     </div>
                                                 </h4>
                                             </td>
                                             <td>
-                                                <?php echo $result["email"] ?>
+                                                <?php echo h($result["email"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $result["mobile"] ?>
+                                                <?php echo h($result["mobile"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $date[0] ?>
+                                                <?php echo h($date[0]) ?>
                                             </td>
                                             <td>
                                                 <?php
@@ -434,20 +434,20 @@ if (isset($_SESSION["admin"])) {
                                         <tr>
                                             <td>
                                                 <h4 class="ui image header">
-                                                    <img src="<?php echo $img ?>" class="ui rounded image">
+                                                    <img src="<?php echo h($img) ?>" class="ui rounded image">
                                                     <div class="content">
-                                                        <?php echo $result["fname"] ?> <?php echo $result["lname"] ?>
+                                                        <?php echo h($result["fname"]) ?> <?php echo h($result["lname"]) ?>
                                                     </div>
                                                 </h4>
                                             </td>
                                             <td>
-                                                <?php echo $result["admin_email"] ?>
+                                                <?php echo h($result["admin_email"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $result["role"] ?>
+                                                <?php echo h($result["role"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $date[0] ?>
+                                                <?php echo h($date[0]) ?>
                                             </td>
                                             <td>
                                                 <?php
@@ -562,13 +562,13 @@ if (isset($_SESSION["admin"])) {
                                     ?>
                                         <tr>
                                             <td>
-                                                <?php echo $result["shop_name"] ?>
+                                                <?php echo h($result["shop_name"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $result["seller_id"] ?>
+                                                <?php echo h($result["seller_id"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $date[0] ?>
+                                                <?php echo h($date[0]) ?>
                                             </td>
                                             <td>
                                                 <?php
@@ -690,10 +690,10 @@ if (isset($_SESSION["admin"])) {
                                         <tr>
                                             <td>
                                                 <h4 class="ui image header">
-                                                    <img src="<?php echo $img["img_path"] ?>" class="ui rounded image">
+                                                    <img src="<?php echo h($img["img_path"]) ?>" class="ui rounded image">
                                                     <div class="content">
-                                                        <?php echo $product["title"] ?>
-                                                        <div class="sub header"><?php echo $product["brand_name"] ?>
+                                                        <?php echo h($product["title"]) ?>
+                                                        <div class="sub header"><?php echo h($product["brand_name"]) ?>
                                                         </div>
                                                     </div>
                                                 </h4>
@@ -701,23 +701,23 @@ if (isset($_SESSION["admin"])) {
                                             <td>
                                                 <h4 class="ui image header">
                                                     <div class="content">
-                                                        <?php echo $user["fname"] ?>
-                                                        <div class="sub header"><?php echo $result["in_user_email"] ?>
+                                                        <?php echo h($user["fname"]) ?>
+                                                        <div class="sub header"><?php echo h($result["in_user_email"]) ?>
                                                         </div>
                                                     </div>
                                                 </h4>
                                             </td>
                                             <td>
-                                                <?php echo $result["in_qty"] ?>
+                                                <?php echo h($result["in_qty"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $result["total"] ?>
+                                                <?php echo h($result["total"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $date[0] ?>
+                                                <?php echo h($date[0]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $result["order_id"] ?>
+                                                <?php echo h($result["order_id"]) ?>
 
                                             </td>
                                         </tr>
@@ -827,10 +827,10 @@ if (isset($_SESSION["admin"])) {
                                         <tr>
                                             <td>
                                                 <h4 class="ui image header">
-                                                    <img src="<?php echo $img["img_path"] ?>" class="ui rounded image">
+                                                    <img src="<?php echo h($img["img_path"]) ?>" class="ui rounded image">
                                                     <div class="content">
-                                                        <?php echo $product["title"] ?>
-                                                        <div class="sub header"><?php echo $product["brand_name"] ?>
+                                                        <?php echo h($product["title"]) ?>
+                                                        <div class="sub header"><?php echo h($product["brand_name"]) ?>
                                                         </div>
                                                     </div>
                                                 </h4>
@@ -838,20 +838,20 @@ if (isset($_SESSION["admin"])) {
                                             <td>
                                                 <h4 class="ui image header">
                                                     <div class="content">
-                                                        <?php echo $user["fname"] ?>
-                                                        <div class="sub header"><?php echo $result["in_user_email"] ?>
+                                                        <?php echo h($user["fname"]) ?>
+                                                        <div class="sub header"><?php echo h($result["in_user_email"]) ?>
                                                         </div>
                                                     </div>
                                                 </h4>
                                             </td>
                                             <td>
-                                                <?php echo $result["in_qty"] ?>
+                                                <?php echo h($result["in_qty"]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $date[0] ?>
+                                                <?php echo h($date[0]) ?>
                                             </td>
                                             <td>
-                                                <?php echo $income ?>.00
+                                                <?php echo h($income) ?>.00
                                             </td>
                                         </tr>
                                     <?php
@@ -859,7 +859,7 @@ if (isset($_SESSION["admin"])) {
                                     ?>
                                 </tbody>
                             </table>
-                            <h2>Total : <?php echo $subtotal; ?>.00</h2>
+                            <h2>Total : <?php echo h($subtotal); ?>.00</h2>
                         </div>
                     <?php
                     } else {

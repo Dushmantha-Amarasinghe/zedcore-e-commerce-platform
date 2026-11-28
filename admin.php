@@ -197,9 +197,9 @@ if (isset($_SESSION["admin"])) {
 
 				<div style="position: absolute; display: flex; align-items: center; right: 10px;">
 					<div style="display: flex; margin-left: 25px; align-items: center; cursor: pointer;" onclick="profileModal();">
-						<span id="profFname"><?php echo $adminDetails["fname"]; ?></span>
+						<span id="profFname"><?php echo h($adminDetails["fname"]); ?></span>
 						<a class="profile" style="margin-left: 15px;">
-							<img src="<?php echo $img; ?>" id="profilepic">
+							<img src="<?php echo h($img); ?>" id="profilepic">
 						</a>
 					</div>
 
@@ -293,28 +293,28 @@ if (isset($_SESSION["admin"])) {
 					<li>
 						<i class='bx bxs-calendar-check'></i>
 						<span class="text">
-							<h3 class="fred"><?php echo $new_order_num ?></h3>
+							<h3 class="fred"><?php echo h($new_order_num) ?></h3>
 							<p class="fred">New Orders</p>
 						</span>
 					</li>
 					<li>
 						<i class='bx bxs-group'></i>
 						<span class="text">
-							<h3 class="fred" id="activeUsers"><?php echo $active_user ?></h3>
+							<h3 class="fred" id="activeUsers"><?php echo h($active_user) ?></h3>
 							<p class="fred">Active Users</p>
 						</span>
 					</li>
 					<li>
 						<i class='bx bxs-calendar'></i>
 						<span class="text">
-							<h3 class="fred"><?php echo $e ?></h3>
+							<h3 class="fred"><?php echo h($e) ?></h3>
 							<p class="fred">Monthly Sales</p>
 						</span>
 					</li>
 					<li>
 						<i class='bx bxs-calendar-event'></i>
 						<span class="text">
-							<h3 class="fred"><?php echo $c ?></h3>
+							<h3 class="fred"><?php echo h($c) ?></h3>
 							<p class="fred">Daily Sales</p>
 						</span>
 					</li>
@@ -323,14 +323,14 @@ if (isset($_SESSION["admin"])) {
 					<li>
 						<i class='bx bx-dollar-circle'></i>
 						<span class="text">
-							<h3 class="fred">LKR <?php echo $b ?>.00</h3>
+							<h3 class="fred">LKR <?php echo h($b) ?>.00</h3>
 							<p class="fred">Monthly Earnings</p>
 						</span>
 					</li>
 					<li>
 						<i class='bx bx-dollar-circle'></i>
 						<span class="text">
-							<h3 class="fred">LKR <?php echo $a ?>.00</h3>
+							<h3 class="fred">LKR <?php echo h($a) ?>.00</h3>
 							<p class="fred">Daily Earnings</p>
 						</span>
 					</li>
@@ -339,14 +339,14 @@ if (isset($_SESSION["admin"])) {
 					<li style="margin-bottom: 20px;">
 						<i class='bx bx-line-chart'></i>
 						<span class="text">
-							<h3 class="fred"><?php echo $f ?></h3>
+							<h3 class="fred"><?php echo h($f) ?></h3>
 							<p class="fred">Total Sales</p>
 						</span>
 					</li>
 					<li>
 						<i class='bx bxs-dollar-circle'></i>
 						<span class="text">
-							<h3 class="fred">LKR <?php echo $t ?>.00</h3>
+							<h3 class="fred">LKR <?php echo h($t) ?>.00</h3>
 							<p class="fred">Total Earnings</p>
 						</span>
 					</li>
@@ -379,7 +379,7 @@ if (isset($_SESSION["admin"])) {
 							<li style="margin-bottom: 20px; cursor: pointer;" onclick="bestShop();">
 								<i class='bx bxs-trophy'></i>
 								<span class="text">
-									<h3 class="fred" id="bestShopId" data-value="<?php echo $bestshop['seller_id'] ?>"><?php echo $bestshop["shop_name"] ?></h3>
+									<h3 class="fred" id="bestShopId" data-value="<?php echo h($bestshop['seller_id']) ?>"><?php echo h($bestshop["shop_name"]) ?></h3>
 									<p class="fred">Best Shop</p>
 								</span>
 							</li>
@@ -401,7 +401,7 @@ if (isset($_SESSION["admin"])) {
 							<li style="cursor:pointer ;" onclick="bestCustomer();">
 								<i class='bx bxs-certification'></i>
 								<span class="text">
-									<h3 class="fred" id="bestcustomerId" data-value="<?php echo $best_user['email'] ?>"><?php echo $best_user["fname"] ?> <?php echo $best_user["lname"] ?></h3>
+									<h3 class="fred" id="bestcustomerId" data-value="<?php echo h($best_user['email']) ?>"><?php echo h($best_user["fname"]) ?> <?php echo h($best_user["lname"]) ?></h3>
 									<p class="fred">Best Customer</p>
 								</span>
 							</li>
@@ -454,7 +454,7 @@ if (isset($_SESSION["admin"])) {
 					<li>
 						<i class='bx bxs-shopping-bags'></i>
 						<span class="text">
-							<h3 class="fred"><?php echo $total_product_num ?></h3>
+							<h3 class="fred"><?php echo h($total_product_num) ?></h3>
 							<p class="fred">Total Products</p>
 						</span>
 					</li>
@@ -532,7 +532,7 @@ if (isset($_SESSION["admin"])) {
 													$model_data = $model_rs->fetch_assoc();
 
 												?>
-													<option value="<?php echo $model_data["model_id"] ?>"><?php echo $model_data["model_name"] ?></option>
+													<option value="<?php echo h($model_data["model_id"]) ?>"><?php echo h($model_data["model_name"]) ?></option>
 												<?php
 												}
 												?>
@@ -546,7 +546,7 @@ if (isset($_SESSION["admin"])) {
 										<div class="field">
 											<input id="modeladd" type="text" name="shipping[last-name]" placeholder="Add New Model">
 										</div>
-										<button onclick="modeladd(<?php echo $model_max['maxmod']; ?>);" id="a1" class="ui secondary button">
+										<button onclick="modeladd(<?php echo h($model_max['maxmod']); ?>);" id="a1" class="ui secondary button">
 											Add
 										</button>
 									</div>
@@ -569,7 +569,7 @@ if (isset($_SESSION["admin"])) {
 													$brand_data = $brand_rs->fetch_assoc();
 
 												?>
-													<option value="<?php echo $brand_data["brand_id"] ?>"><?php echo $brand_data["brand_name"] ?></option>
+													<option value="<?php echo h($brand_data["brand_id"]) ?>"><?php echo h($brand_data["brand_name"]) ?></option>
 												<?php
 												}
 												?>
@@ -583,7 +583,7 @@ if (isset($_SESSION["admin"])) {
 										<div class="field">
 											<input id="brandadd" type="text" name="shipping[last-name]" placeholder="Add New Brand">
 										</div>
-										<button onclick="brandadd(<?php echo $brand_max['maxbd']; ?>);" class="ui secondary button">
+										<button onclick="brandadd(<?php echo h($brand_max['maxbd']); ?>);" class="ui secondary button">
 											Add
 										</button>
 									</div>
@@ -607,20 +607,20 @@ if (isset($_SESSION["admin"])) {
 													$category_data = $category_rs->fetch_assoc();
 
 												?>
-													<option value="<?php echo $category_data["cat_id"] ?>"><?php echo $category_data["cat_name"] ?></option>
+													<option value="<?php echo h($category_data["cat_id"]) ?>"><?php echo h($category_data["cat_name"]) ?></option>
 												<?php
 												}
 												?>
 
 											</select>
 										</div>
-										<button onclick="catDel(<?php echo $model_max['maxmod']; ?>);" id="a1" class="ui red button">
+										<button onclick="catDel(<?php echo h($model_max['maxmod']); ?>);" id="a1" class="ui red button">
 											Remove
 										</button>
 										<div class="field">
 											<input id="category" type="text" placeholder="Add New Category">
 										</div>
-										<button onclick="catadd(<?php echo $cat_max['maxcat']; ?>);" class="ui secondary button">
+										<button onclick="catadd(<?php echo h($cat_max['maxcat']); ?>);" class="ui secondary button">
 											Add
 										</button>
 									</div>
@@ -644,20 +644,20 @@ if (isset($_SESSION["admin"])) {
 													$color_data = $color_rs->fetch_assoc();
 
 												?>
-													<option value="<?php echo $color_data["clr_id"] ?>"><?php echo $color_data["clr_name"] ?></option>
+													<option value="<?php echo h($color_data["clr_id"]) ?>"><?php echo h($color_data["clr_name"]) ?></option>
 												<?php
 												}
 												?>
 
 											</select>
 										</div>
-										<button onclick="clrDel(<?php echo $model_max['maxmod']; ?>);" id="a1" class="ui red button">
+										<button onclick="clrDel(<?php echo h($model_max['maxmod']); ?>);" id="a1" class="ui red button">
 											Remove
 										</button>
 										<div class="field">
 											<input id="coloradd" type="text" placeholder="Add New Color">
 										</div>
-										<button onclick="clradd(<?php echo $clr_max['maxclr']; ?>);" class="ui secondary button">
+										<button onclick="clradd(<?php echo h($clr_max['maxclr']); ?>);" class="ui secondary button">
 											Add
 										</button>
 									</div>
@@ -696,7 +696,7 @@ if (isset($_SESSION["admin"])) {
 					<li>
 						<i class='bx bxs-basket'></i>
 						<span class="text">
-							<h3 class="fred"><?php echo $total_orders_num ?></h3>
+							<h3 class="fred"><?php echo h($total_orders_num) ?></h3>
 							<p class="fred">Total Orders</p>
 						</span>
 					</li>
@@ -746,7 +746,7 @@ if (isset($_SESSION["admin"])) {
 					<li>
 						<i class='bx bxs-receipt'></i>
 						<span class="text">
-							<h3 class="fred"><?php echo $total_orders_num ?></h3>
+							<h3 class="fred"><?php echo h($total_orders_num) ?></h3>
 							<p class="fred">Total Invoices</p>
 						</span>
 					</li>
@@ -796,7 +796,7 @@ if (isset($_SESSION["admin"])) {
 					<li>
 						<i class='bx bxs-group'></i>
 						<span class="text">
-							<h3 class="fred" id="activeUsers"><?php echo $active_user ?></h3>
+							<h3 class="fred" id="activeUsers"><?php echo h($active_user) ?></h3>
 							<p class="fred">Active Users</p>
 						</span>
 					</li>
@@ -846,7 +846,7 @@ if (isset($_SESSION["admin"])) {
 					<li>
 						<i class='bx bxs-store-alt'></i>
 						<span class="text">
-							<h3 class="fred" id="activeShops"><?php echo $total_shop; ?></h3>
+							<h3 class="fred" id="activeShops"><?php echo h($total_shop); ?></h3>
 							<p class="fred">Active Shops</p>
 						</span>
 					</li>
@@ -944,7 +944,7 @@ if (isset($_SESSION["admin"])) {
 					<li>
 						<i class='bx bxs-group'></i>
 						<span class="text">
-							<h3 class="fred" id="activeAdmins"><?php echo $active_admin; ?></h3>
+							<h3 class="fred" id="activeAdmins"><?php echo h($active_admin); ?></h3>
 							<p class="fred">Active Admins</p>
 						</span>
 					</li>
@@ -1169,7 +1169,7 @@ if (isset($_SESSION["admin"])) {
 							<h3 class="fred">Home Preview</h3>
 						</div>
 						<div class="homePreviewBox">
-							<iframe src="<?php echo $homeURL; ?>" class="homePreview" frameborder="0" id="homePreview"> </iframe>
+							<iframe src="<?php echo h($homeURL); ?>" class="homePreview" frameborder="0" id="homePreview"> </iframe>
 						</div>
 						<br>
 						<div class="head">
@@ -1188,22 +1188,22 @@ if (isset($_SESSION["admin"])) {
 							<div>
 								<br>
 								<div class="head">
-									<div class="checkbox-wrapper-33" onclick="categoryStatus(<?php echo $homeContent['cat_id'] ?>);">
+									<div class="checkbox-wrapper-33" onclick="categoryStatus(<?php echo h($homeContent['cat_id']) ?>);">
 										<label class="checkbox">
-											<input class="checkbox__trigger visuallyhidden" <?php if ($homeContent["status"] == 1) { ?> checked <?php } ?> id="cat<?php echo $homeContent['cat_id'] ?>" type="checkbox" />
+											<input class="checkbox__trigger visuallyhidden" <?php if ($homeContent["status"] == 1) { ?> checked <?php } ?> id="cat<?php echo h($homeContent['cat_id']) ?>" type="checkbox" />
 											<span class="checkbox__symbol">
 												<svg aria-hidden="true" class="icon-checkbox" width="28px" height="28px" viewBox="0 0 28 28" version="1" xmlns="http://www.w3.org/2000/svg">
 													<path d="M4 14l8 7L24 7"></path>
 												</svg>
 											</span>
-											<p class="checkbox__textwrapper" style="font-size: 20px;"><?php echo $homeContent["cat_name"] ?></p>
+											<p class="checkbox__textwrapper" style="font-size: 20px;"><?php echo h($homeContent["cat_name"]) ?></p>
 										</label>
 									</div>
 									<!-- <h3 class="fred">Laptops</h3> -->
 								</div>
 								<div class="field">
-									<div style="overflow: hidden; display: flex; align-items: center; align-content: center; position: relative;" onclick="changeslides(<?php echo $homeContent['cat_id'] ?>);">
-										<input id="imageUp<?php echo $homeContent['cat_id'] ?>" type="file" accept=".jpg,.jpeg,.png,.xml" multiple style="position: absolute;transform: translateX(0px);transform: scale(1); opacity: 0; cursor: pointer; width: 230px; z-index: 3;">
+									<div style="overflow: hidden; display: flex; align-items: center; align-content: center; position: relative;" onclick="changeslides(<?php echo h($homeContent['cat_id']) ?>);">
+										<input id="imageUp<?php echo h($homeContent['cat_id']) ?>" type="file" accept=".jpg,.jpeg,.png,.xml" multiple style="position: absolute;transform: translateX(0px);transform: scale(1); opacity: 0; cursor: pointer; width: 230px; z-index: 3;">
 										<img src="resourses/addfile.svg" width="50px" alt="">
 										<div class="ui labeled icon teal button" style=" cursor: pointer;">
 											<i class="upload icon"></i>
@@ -1226,9 +1226,9 @@ if (isset($_SESSION["admin"])) {
 												$img3 = $homeContent["img3"];
 											}
 											?>
-											<img src="<?php echo $img1; ?>" id="img<?php echo $homeContent['cat_id'] ?>0">
-											<img src="<?php echo $img2; ?>" id="img<?php echo $homeContent['cat_id'] ?>1">
-											<img src="<?php echo $img3; ?>" id="img<?php echo $homeContent['cat_id'] ?>2">
+											<img src="<?php echo h($img1); ?>" id="img<?php echo h($homeContent['cat_id']) ?>0">
+											<img src="<?php echo h($img2); ?>" id="img<?php echo h($homeContent['cat_id']) ?>1">
+											<img src="<?php echo h($img3); ?>" id="img<?php echo h($homeContent['cat_id']) ?>2">
 										</div>
 										<h4>Dimensions (1200 x 600)</h4>
 										<br>
@@ -1334,7 +1334,7 @@ if (isset($_SESSION["admin"])) {
 					<div class="fields">
 						<div style="display: flex; flex-direction: column; justify-content: center; align-items: center;" class="four wide field">
 							<div class="profileImg">
-								<img src="<?php echo $img; ?>" id="ImagePlace" alt="">
+								<img src="<?php echo h($img); ?>" id="ImagePlace" alt="">
 							</div>
 							<div style="overflow: hidden; display: flex; align-items: center; align-content: center;" onclick="changeProf();">
 								<input id="image" type="file" accept=".jpg,.jpeg,.png,.xml" style="position: absolute;transform: translateX(0px);transform: scale(1); opacity: 0; cursor: pointer; width: 230px; z-index: 3;">
@@ -1349,26 +1349,26 @@ if (isset($_SESSION["admin"])) {
 
 								<div class="eight wide field" style="margin-bottom: 15px;">
 									<label>First Name</label>
-									<input type="text" value="<?php echo $adminDetails["fname"]; ?>" id="fname">
+									<input type="text" value="<?php echo h($adminDetails["fname"]); ?>" id="fname">
 								</div>
 
 
 								<div class="eight wide field" style="margin-bottom: 15px;">
 									<label>Last Name</label>
-									<input type="text" value="Amarasinghe" id="lname" value="<?php echo $adminDetails["lname"]; ?>">
+									<input type="text" value="Amarasinghe" id="lname" value="<?php echo h($adminDetails["lname"]); ?>">
 								</div>
 
 							</div>
 							<div class="field">
 								<div class="sixteen wide field" style="margin-bottom: 15px;">
 									<label>Email</label>
-									<input type="email" value="<?php echo $adminDetails["admin_email"]; ?>" disabled>
+									<input type="email" value="<?php echo h($adminDetails["admin_email"]); ?>" disabled>
 								</div>
 							</div>
 							<div class="field">
 								<div class="sixteen wide field" style="margin-bottom: 15px;">
 									<label>Role</label>
-									<input type="text" value="<?php echo $adminDetails["role"]; ?>" disabled>
+									<input type="text" value="<?php echo h($adminDetails["role"]); ?>" disabled>
 								</div>
 							</div>
 							<div class="fields">

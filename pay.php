@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/Process/helpers.php";
 session_start();
 if (isset($_SESSION["u"])) {
 
@@ -32,7 +33,7 @@ if (isset($_SESSION["u"])) {
                 </head>
 
                 <body onload="payhereload();">
-                    <input type="hidden" id="oid" value="<?php echo $order_id; ?>">
+                    <input type="hidden" id="oid" value="<?php echo h($order_id); ?>">
                     <!-- PayHere loads -->
 
                     <script src="process/pay.js"></script>

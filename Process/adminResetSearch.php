@@ -37,7 +37,7 @@ if (isset($_SESSION["admin"])) {
                     ?>
 
 
-                        <tr id="admin<?php echo $total_product_data["admin_id"] ?>">
+                        <tr id="admin<?php echo h($total_product_data["admin_id"]) ?>">
 
                             <td style="min-width: 290px;">
                                 <?php
@@ -52,17 +52,17 @@ if (isset($_SESSION["admin"])) {
                                 }
                                 ?>
                                 <div style="display: flex; align-items: center; align-content: center;  pointer-events: none;">
-                                    <img src="<?php echo $img; ?>">
-                                    <p style="margin-left: 10px;"><?php echo $total_product_data['fname'] ?> <?php echo $total_product_data['lname'] ?></p>
+                                    <img src="<?php echo h($img); ?>">
+                                    <p style="margin-left: 10px;"><?php echo h($total_product_data['fname']) ?> <?php echo h($total_product_data['lname']) ?></p>
                                 </div>
                             </td>
-                            <td style="min-width: 180px; pointer-events: none;"><?php echo $total_product_data['admin_email'] ?></td>
-                            <td style="min-width: 180px; pointer-events: none;"><?php echo $total_product_data['role'] ?></td>
+                            <td style="min-width: 180px; pointer-events: none;"><?php echo h($total_product_data['admin_email']) ?></td>
+                            <td style="min-width: 180px; pointer-events: none;"><?php echo h($total_product_data['role']) ?></td>
 
 
                             <td>
 
-                                <button id="adminreset<?php echo $total_product_data['admin_id'] ?>" class="ui teal button" style="width: 120px;" onclick="reqPasswordReset(<?php echo $total_product_data['admin_id'] ?>);">Confirm</button>
+                                <button id="adminreset<?php echo h($total_product_data['admin_id']) ?>" class="ui teal button" style="width: 120px;" onclick="reqPasswordReset(<?php echo h($total_product_data['admin_id']) ?>);">Confirm</button>
 
                             </td>
                         </tr>

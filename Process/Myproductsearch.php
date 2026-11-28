@@ -14,7 +14,7 @@ if (isset($_SESSION["u"])) {
 
 
 ?>
-        <div class="result" onclick="choseProd(<?php echo $user_product_data['id'] ?>);"><?php echo $user_product_data["title"] ?></div>
+        <div class="result" onclick="choseProd(<?php echo h($user_product_data['id']) ?>);"><?php echo h($user_product_data["title"]) ?></div>
 <?php
         }
     }else{

@@ -218,10 +218,10 @@ include "Process/connection.php";
                 <div class="profilebox" id="profilebox" onclick="showMenu();">
 
                     <div class="profilenm">
-                        <b>Hi,</b>&nbsp;<?php echo $user_full_details["fname"];  ?>
+                        <b>Hi,</b>&nbsp;<?php echo h($user_full_details["fname"]);  ?>
                     </div>
                     <div class="profile">
-                        <img src="<?php echo $img; ?>" alt="" id="profileImg">
+                        <img src="<?php echo h($img); ?>" alt="" id="profileImg">
                     </div>
 
                 </div>
@@ -257,11 +257,11 @@ include "Process/connection.php";
             <div class="menupop menuclose" id="menupop">
                 <div class="menuprofile">
                     <div class="menuimg">
-                        <img src="<?php echo $img ?>" alt="">
+                        <img src="<?php echo h($img) ?>" alt="">
                     </div>
                     <div class="menuNm">
-                        <span class="name"><?php echo $user_full_details["fname"] ?> <?php echo $user_full_details["lname"] ?></span>
-                        <span class="email"><?php echo $user_full_details["email"] ?> </span>
+                        <span class="name"><?php echo h($user_full_details["fname"]) ?> <?php echo h($user_full_details["lname"]) ?></span>
+                        <span class="email"><?php echo h($user_full_details["email"]) ?> </span>
                     </div>
                 </div>
                 <div class="menuAccSet" id="accSet" onclick="window.location = 'accset.php'">
@@ -325,14 +325,14 @@ include "Process/connection.php";
                                 $img = $Uprofile_data["img"];
                             }
                             ?>
-                            <img class="img" id="img" src="<?php echo $img ?>" alt="">
+                            <img class="img" id="img" src="<?php echo h($img) ?>" alt="">
 
                         </div>
                     </div>
                     <div class="name-box" id="name_box">
                         <div class="name-holder" id="name_holder">
-                            <span style="font-size:21px; font-weight: 500;"><?php echo $user_full_details["fname"] ?> <?php echo $user_full_details["lname"] ?></span>
-                            <span style="font-size: 14px;"><?php echo $user_full_details["joined_date"] ?> Joined</span>
+                            <span style="font-size:21px; font-weight: 500;"><?php echo h($user_full_details["fname"]) ?> <?php echo h($user_full_details["lname"]) ?></span>
+                            <span style="font-size: 14px;"><?php echo h($user_full_details["joined_date"]) ?> Joined</span>
                         </div>
                     </div>
                     <hr>
@@ -370,7 +370,7 @@ include "Process/connection.php";
                         <div class="profileUp" id="profileUp">
                             <div class="imgBox2">
 
-                                <img class="img2" src="<?php echo $img ?>" alt="" id="inImg">
+                                <img class="img2" src="<?php echo h($img) ?>" alt="" id="inImg">
                             </div>
                             <div class="changeProf">Change Profile
                                 <input type="file" id="newProfile" onclick="changeProf();">
@@ -384,11 +384,11 @@ include "Process/connection.php";
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label for="fname" class="form-label">First name</label>
-                                    <input type="text" class="form-control" id="fname" value="<?php echo $user_full_details["fname"] ?>">
+                                    <input type="text" class="form-control" id="fname" value="<?php echo h($user_full_details["fname"]) ?>">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="lname" class="form-label">Last name</label>
-                                    <input type="text" class="form-control" id="lname" value="<?php echo $user_full_details["lname"] ?>">
+                                    <input type="text" class="form-control" id="lname" value="<?php echo h($user_full_details["lname"]) ?>">
                                 </div>
 
                                 <div class="col-md-12">
@@ -397,7 +397,7 @@ include "Process/connection.php";
                                         <?php
                                         if (!empty($user_details_data["bday"])) {
                                         ?>
-                                            <input type="number" min="1" max="31" value="<?php echo $user_details_data["bday"] ?>" class="form-control" placeholder="Day" id="day">
+                                            <input type="number" min="1" max="31" value="<?php echo h($user_details_data["bday"]) ?>" class="form-control" placeholder="Day" id="day">
                                         <?php
                                         } else {
                                         ?>
@@ -414,14 +414,14 @@ include "Process/connection.php";
                                             for ($x = 0; $x < $month_rs->num_rows; $x++) {
                                                 $month_data = $month_rs->fetch_assoc();
                                             ?>
-                                                <option value="<?php echo $month_data["month_id"] ?>" <?php
+                                                <option value="<?php echo h($month_data["month_id"]) ?>" <?php
                                                                                                         if (!empty($user_details_data["bmonth"])) {
                                                                                                             if ($month_data["month_id"] == $user_details_data["bmonth"]) {
                                                                                                         ?> selected <?php
                                                                                                                 }
                                                                                                             }
 
-                                                                                                                    ?>><?php echo $month_data["month_name"] ?></option>
+                                                                                                                    ?>><?php echo h($month_data["month_name"]) ?></option>
                                             <?php
                                             }
                                             ?>
@@ -429,7 +429,7 @@ include "Process/connection.php";
                                         <?php
                                         if (!empty($user_details_data["bday"])) {
                                         ?>
-                                            <input id="year" type="number" min="1" value="<?php echo $user_details_data["byear"] ?>" class="form-control" placeholder="Year">
+                                            <input id="year" type="number" min="1" value="<?php echo h($user_details_data["byear"]) ?>" class="form-control" placeholder="Year">
 
                                         <?php
                                         } else {
@@ -447,7 +447,7 @@ include "Process/connection.php";
 
                                 <div class="col-md-6">
                                     <label for="mobile" class="form-label">Mobile</label>
-                                    <input type="text" class="form-control" id="mobile" value="<?php echo $user_full_details["mobile"] ?>">
+                                    <input type="text" class="form-control" id="mobile" value="<?php echo h($user_full_details["mobile"]) ?>">
                                 </div>
 
                                 <?php
@@ -455,7 +455,7 @@ include "Process/connection.php";
                                 ?>
                                 <div class="col-md-6">
                                     <label for="inputState" class="form-label">Gender</label>
-                                    <input type="text" class="form-control" id="mobile" readonly value="<?php echo $user_details_data["gender_name"]; ?>">
+                                    <input type="text" class="form-control" id="mobile" readonly value="<?php echo h($user_details_data["gender_name"]); ?>">
                                 </div>
 
                                 <div class="col-12">
@@ -477,7 +477,7 @@ include "Process/connection.php";
                             <div class="row g-3">
                                 <div class="col-md-6">
                                     <label for="inputEmail4" class="form-label">Email</label>
-                                    <input type="email" class="form-control" id="email2" value="<?php echo $user["email"] ?>" readonly>
+                                    <input type="email" class="form-control" id="email2" value="<?php echo h($user["email"]) ?>" readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label for="inputPassword4" class="form-label">Password</label>
@@ -527,7 +527,7 @@ include "Process/connection.php";
                                     <?php
                                     if (!empty($user_address_data["line1"])) {
                                     ?>
-                                        <input type="text" class="form-control" id="inputAddress" placeholder="1234 Main St" value="<?php echo $user_address_data["line1"] ?>">
+                                        <input type="text" class="form-control" id="inputAddress" placeholder="1234 Main St" value="<?php echo h($user_address_data["line1"]) ?>">
 
                                     <?php
                                     } else {
@@ -549,7 +549,7 @@ include "Process/connection.php";
                                             $city_data = $city_rs->fetch_assoc();
                                         ?>
 
-                                            <option value="<?php echo $city_data["city_id"] ?>" <?php
+                                            <option value="<?php echo h($city_data["city_id"]) ?>" <?php
 
                                                                                                 if ($user_address_num == 1) {
 
@@ -561,7 +561,7 @@ include "Process/connection.php";
                                                                                                             ?>>
 
 
-                                                <?php echo $city_data["city_name"] ?></option>
+                                                <?php echo h($city_data["city_name"]) ?></option>
 
                                         <?php
 
@@ -578,7 +578,7 @@ include "Process/connection.php";
                                         for ($x = 0; $x < $district_num; $x++) {
                                             $district_data = $district_rs->fetch_assoc();
                                         ?>
-                                            <option value="<?php echo $district_data["district_id"] ?>" <?php
+                                            <option value="<?php echo h($district_data["district_id"]) ?>" <?php
 
                                                                                                         if ($user_address_num == 1) {
 
@@ -590,7 +590,7 @@ include "Process/connection.php";
                                                                                                                     ?>>
 
 
-                                                <?php echo $district_data["district_name"] ?></option>
+                                                <?php echo h($district_data["district_name"]) ?></option>
 
                                         <?php
                                         }
@@ -606,7 +606,7 @@ include "Process/connection.php";
                                         for ($x = 0; $x < $province_num; $x++) {
                                             $province_data = $province_rs->fetch_assoc();
                                         ?>
-                                            <option value="<?php echo $province_data["province_id"] ?>" <?php
+                                            <option value="<?php echo h($province_data["province_id"]) ?>" <?php
 
                                                                                                         if ($user_address_num == 1) {
 
@@ -618,7 +618,7 @@ include "Process/connection.php";
                                                                                                                     ?>>
 
 
-                                                <?php echo $province_data["province_name"] ?></option>
+                                                <?php echo h($province_data["province_name"]) ?></option>
 
                                         <?php
                                         }
@@ -630,7 +630,7 @@ include "Process/connection.php";
                                     <?php
                                     if (!empty($user_address_data["postal_code"])) {
                                     ?>
-                                        <input type="text" class="form-control" id="inputZip" value="<?php echo $user_address_data["postal_code"] ?>">
+                                        <input type="text" class="form-control" id="inputZip" value="<?php echo h($user_address_data["postal_code"]) ?>">
 
                                     <?php
                                     } else {
@@ -822,7 +822,7 @@ include "Process/connection.php";
                         <div class="mb-3 row">
                             <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
                             <div class="col-sm-10">
-                                <input type="text" readonly class="form-control-plaintext" value="<?php echo $_SESSION["u"]["email"] ?>">
+                                <input type="text" readonly class="form-control-plaintext" value="<?php echo h($_SESSION["u"]["email"]) ?>">
                             </div>
                         </div>
                         <div class="mb-3 row">

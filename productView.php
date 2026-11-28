@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . "/Process/helpers.php";
 session_start();
 if (isset($_GET["pid"])) {
 
@@ -51,7 +52,7 @@ if (isset($_GET["pid"])) {
         <head>
             <meta charset="UTF-8">
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
-            <title>Zedcore | <?php echo $product_data["title"] ?></title>
+            <title>Zedcore | <?php echo h($product_data["title"]) ?></title>
             <link rel="stylesheet" href="Styles/bootstrap.css">
             <link href="Styles/semantic.min.css" rel="stylesheet">
             <link rel="stylesheet" href="Styles/productView.css">
@@ -222,11 +223,11 @@ if (isset($_GET["pid"])) {
                         <div class="profilebox" id="profilebox" onclick="showMenu();">
 
                             <div class="profilenm">
-                                <b>Hi,</b>&nbsp;<?php echo $user_full_data["fname"] ?>
+                                <b>Hi,</b>&nbsp;<?php echo h($user_full_data["fname"]) ?>
 
                             </div>
                             <div class="profile">
-                                <img src="<?php echo $img ?>" alt="" id="profileImg">
+                                <img src="<?php echo h($img) ?>" alt="" id="profileImg">
 
                             </div>
 
@@ -254,13 +255,13 @@ if (isset($_GET["pid"])) {
                     <div class="menupop menuclose" id="menupop">
                         <div class="menuprofile">
                             <div class="menuimg">
-                                <img src="<?php echo $img ?>" alt="">
+                                <img src="<?php echo h($img) ?>" alt="">
                             </div>
                             <div class="menuNm">
                                 <span class="name">
-                                    <?php echo $user_full_data["fname"] ?> <?php echo $user_full_data["lname"] ?>
+                                    <?php echo h($user_full_data["fname"]) ?> <?php echo h($user_full_data["lname"]) ?>
                                 </span>
-                                <span class="email"><?php echo $user_full_data["email"] ?>
+                                <span class="email"><?php echo h($user_full_data["email"]) ?>
                                 </span>
                             </div>
                         </div>
@@ -290,7 +291,7 @@ if (isset($_GET["pid"])) {
                 <div class="ui breadcrumb">
                     <a class="section" onclick="window.location='index.php';">Home</a>
                     <span class="divider">/</span>
-                    <div class="active section"><?php echo $product_data["title"] ?></div>
+                    <div class="active section"><?php echo h($product_data["title"]) ?></div>
                 </div>
             </div>
 
@@ -314,7 +315,7 @@ if (isset($_GET["pid"])) {
 
                                 ?>
                                         <div class="minipic">
-                                            <img id="productImg<?php echo $x; ?>" onclick="LoadImg(<?php echo $x; ?>);" src="<?php echo $img[$x] ?>" class="SimgSize" alt="">
+                                            <img id="productImg<?php echo $x; ?>" onclick="LoadImg(<?php echo $x; ?>);" src="<?php echo h($img[$x]) ?>" class="SimgSize" alt="">
                                         </div>
                                 <?php
                                     }
@@ -329,7 +330,7 @@ if (isset($_GET["pid"])) {
                             ?>
 
                             <div class="bigpicBox">
-                                <img src="<?php echo $img_fetch["img_path"] ?>" id="mainImg" class="bigpic" alt="">
+                                <img src="<?php echo h($img_fetch["img_path"]) ?>" id="mainImg" class="bigpic" alt="">
                             </div>
 
 
@@ -348,7 +349,7 @@ if (isset($_GET["pid"])) {
 
                                 ?>
                                         <div class="minipic">
-                                            <img id="productImg<?php echo $x; ?>" onclick="LoadImg(<?php echo $x; ?>);" src="<?php echo $img[$x] ?>" class="SimgSize" alt="">
+                                            <img id="productImg<?php echo $x; ?>" onclick="LoadImg(<?php echo $x; ?>);" src="<?php echo h($img[$x]) ?>" class="SimgSize" alt="">
                                         </div>
                                 <?php
                                     }
@@ -381,7 +382,7 @@ if (isset($_GET["pid"])) {
 
                     <div class="MaindetailBox">
                         <div class="pTitle">
-                            <?php echo $product_data["title"] ?>
+                            <?php echo h($product_data["title"]) ?>
                         </div>
                         <?php
                         $price = $product_data["price"];
@@ -389,21 +390,21 @@ if (isset($_GET["pid"])) {
                         $new_price = (int)$price + (int)$adding_price;
                         ?>
                         <div class="pPrice" style="margin-top: 20px;">
-                            <span>LKR <?php echo $product_data["price"] ?>.00</span>
+                            <span>LKR <?php echo h($product_data["price"]) ?>.00</span>
                             <span class="secPrice">LKR
                                 <?php echo (int)$new_price ?>.00</span>
                         </div>
                         <div style="margin-top: 10px;">
-                            <div class="ui star rating" data-rating="<?php echo $overallRating ?>" data-max-rating="5"></div>
-                            <span style="margin-left: 5px;">(<?php echo $total_reviews->num_rows ?> Reviews)</span>
+                            <div class="ui star rating" data-rating="<?php echo h($overallRating) ?>" data-max-rating="5"></div>
+                            <span style="margin-left: 5px;">(<?php echo h($total_reviews->num_rows) ?> Reviews)</span>
                         </div>
                         <div style="margin-top: 20px; font-size: larger;">
                             <span>Brand : &nbsp;</span>
-                            <span><?php echo $product_data["bname"] ?></span>
+                            <span><?php echo h($product_data["bname"]) ?></span>
                         </div>
                         <div style="font-size: larger; margin-top: 5px;">
                             <span>Model : &nbsp;</span>
-                            <span><?php echo $product_data["mname"] ?></span>
+                            <span><?php echo h($product_data["mname"]) ?></span>
                         </div>
 
 
@@ -425,8 +426,8 @@ if (isset($_GET["pid"])) {
                                             <div class="ui radio checkbox">
                                                 <input type="radio" <?php if ($product_data["id"] == $color_data["product_id"]) {
                                                                         echo ("checked");
-                                                                    } ?> id="clr<?php echo $color_data["product_id"] ?>" onclick="btnAnable();" value="<?php echo $color_data["product_id"] ?>" name="color">
-                                                <label for="clr<?php echo $color_data["product_id"] ?>" style="cursor: pointer;"><?php echo $color_data["clr_name"] ?></label>
+                                                                    } ?> id="clr<?php echo h($color_data["product_id"]) ?>" onclick="btnAnable();" value="<?php echo h($color_data["product_id"]) ?>" name="color">
+                                                <label for="clr<?php echo h($color_data["product_id"]) ?>" style="cursor: pointer;"><?php echo h($color_data["clr_name"]) ?></label>
                                             </div>
                                         </div>
                                     <?php
@@ -436,8 +437,8 @@ if (isset($_GET["pid"])) {
                                             <div class="ui radio checkbox">
                                                 <input type="radio" <?php if ($product_data["id"] == $color_data["product_id"]) {
                                                                         echo ("checked");
-                                                                    } ?> id="clr<?php echo $color_data["product_id"] ?>" onclick="btnDisable();" value="<?php echo $color_data["product_id"] ?>" name="color">
-                                                <label for="clr<?php echo $color_data["product_id"] ?>" style="cursor: pointer;"><?php echo $color_data["clr_name"] ?></label>
+                                                                    } ?> id="clr<?php echo h($color_data["product_id"]) ?>" onclick="btnDisable();" value="<?php echo h($color_data["product_id"]) ?>" name="color">
+                                                <label for="clr<?php echo h($color_data["product_id"]) ?>" style="cursor: pointer;"><?php echo h($color_data["clr_name"]) ?></label>
                                             </div>
                                         </div>
                                 <?php
@@ -451,9 +452,9 @@ if (isset($_GET["pid"])) {
                         <span style="margin-top: 10px; font-size: 15px; font-weight: 500;">Product Quantity : </span>
                         <div style="margin-top: 5px;">
                             <div class="ui right labeled input" style="margin-bottom: 10px;">
-                                <label id="sub<?php echo $product_data["id"]; ?>" onclick="qtydown(<?php echo $product_data['id']; ?>);" type="button" class="ui label button"><i class="ri-subtract-fill"></i></label>
-                                <input type="text" min="0" value="1" id="amount<?php echo $product_data['id'] ?>" style="width: 60px; padding: 0; text-align: center; pointer-events: none;">
-                                <div id="add<?php echo $product_data['id']; ?>" onclick="qtyup(<?php echo $product_data['id'] ?>,<?php echo $product_data['qty'] ?>);" type="button" class="ui label button"><i class="ri-add-fill"></i>
+                                <label id="sub<?php echo h($product_data["id"]); ?>" onclick="qtydown(<?php echo h($product_data['id']); ?>);" type="button" class="ui label button"><i class="ri-subtract-fill"></i></label>
+                                <input type="text" min="0" value="1" id="amount<?php echo h($product_data['id']) ?>" style="width: 60px; padding: 0; text-align: center; pointer-events: none;">
+                                <div id="add<?php echo h($product_data['id']); ?>" onclick="qtyup(<?php echo h($product_data['id']) ?>,<?php echo h($product_data['qty']) ?>);" type="button" class="ui label button"><i class="ri-add-fill"></i>
                                 </div>
                             </div>
                         </div>
@@ -463,18 +464,18 @@ if (isset($_GET["pid"])) {
                                 <?php
                                 if ($product_data["qty"] > 0) {
                                 ?>
-                                    <button onclick="preBuy(<?php echo $product_data['id']; ?>)" id="buyBtn" class="fred btns orange">Buy
+                                    <button onclick="preBuy(<?php echo h($product_data['id']); ?>)" id="buyBtn" class="fred btns orange">Buy
                                         Now</button>
 
-                                    <button class="fred btns green" onclick="addToCart(<?php echo $product_data['id'] ?>);" id="addToCart" style="margin-left: 10px; ">Add
+                                    <button class="fred btns green" onclick="addToCart(<?php echo h($product_data['id']) ?>);" id="addToCart" style="margin-left: 10px; ">Add
                                         to Cart</button>
                                 <?php
                                 } else {
                                 ?>
-                                    <button onclick="preBuy(<?php echo $product_data['id']; ?>)" id="buyBtn" class="fred btns disableBtn">Buy
+                                    <button onclick="preBuy(<?php echo h($product_data['id']); ?>)" id="buyBtn" class="fred btns disableBtn">Buy
                                         Now</button>
 
-                                    <button class="fred btns disableBtn" onclick="addToCart(<?php echo $product_data['id'] ?>);" id="addToCart" style="margin-left: 10px; ">Add
+                                    <button class="fred btns disableBtn" onclick="addToCart(<?php echo h($product_data['id']) ?>);" id="addToCart" style="margin-left: 10px; ">Add
                                         to Cart</button>
                                 <?php
                                 }
@@ -487,30 +488,30 @@ if (isset($_GET["pid"])) {
 
                                 if ($user_wish_rs->num_rows == 0) {
                             ?>
-                                    <div id="offheart<?php echo $product_data['id'] ?>" class="charticon4 d-flex" onclick="addToWish(<?php echo $product_data['id'] ?>);">
+                                    <div id="offheart<?php echo h($product_data['id']) ?>" class="charticon4 d-flex" onclick="addToWish(<?php echo h($product_data['id']) ?>);">
                                         <i class="fa-regular fa-heart"></i>
                                     </div>
-                                    <div id="onheart<?php echo $product_data['id'] ?>" class="charticon14 d-none" onclick="addToWish(<?php echo $product_data['id'] ?>);">
+                                    <div id="onheart<?php echo h($product_data['id']) ?>" class="charticon14 d-none" onclick="addToWish(<?php echo h($product_data['id']) ?>);">
                                         <i class="fa-solid fa-heart"></i>
                                     </div>
                                 <?php
                                 } else if ($user_wish_rs->num_rows == 1) {
 
                                 ?>
-                                    <div id="offheart<?php echo $product_data['id'] ?>" class="charticon4 d-none" onclick="addToWish(<?php echo $product_data['id'] ?>);">
+                                    <div id="offheart<?php echo h($product_data['id']) ?>" class="charticon4 d-none" onclick="addToWish(<?php echo h($product_data['id']) ?>);">
                                         <i class="fa-regular fa-heart"></i>
                                     </div>
-                                    <div id="onheart<?php echo $product_data['id'] ?>" class="charticon14 d-flex" onclick="addToWish(<?php echo $product_data['id'] ?>);">
+                                    <div id="onheart<?php echo h($product_data['id']) ?>" class="charticon14 d-flex" onclick="addToWish(<?php echo h($product_data['id']) ?>);">
                                         <i class="fa-solid fa-heart"></i>
                                     </div>
                                 <?php
                                 }
                             } else {
                                 ?>
-                                <div id="offheart<?php echo $product_data['id'] ?>" class="charticon4 d-flex" onclick="addToWish(<?php echo $product_data['id'] ?>);">
+                                <div id="offheart<?php echo h($product_data['id']) ?>" class="charticon4 d-flex" onclick="addToWish(<?php echo h($product_data['id']) ?>);">
                                     <i class="fa-regular fa-heart"></i>
                                 </div>
-                                <div id="onheart<?php echo $product_data['id'] ?>" class="charticon14 d-none" onclick="addToWish(<?php echo $product_data['id'] ?>);">
+                                <div id="onheart<?php echo h($product_data['id']) ?>" class="charticon14 d-none" onclick="addToWish(<?php echo h($product_data['id']) ?>);">
                                     <i class="fa-solid fa-heart"></i>
                                 </div>
                             <?php
@@ -534,11 +535,11 @@ if (isset($_GET["pid"])) {
                 </ul>
 
                 <div id="desc" class="desc d-flex">
-                    <?php echo nl2br($product_data['description']); ?>
+                    <?php echo nl2br(h($product_data['description'])); ?>
                 </div>
 
                 <div id="spec" class="spec d-none">
-                    <?php echo nl2br($product_data['spec']); ?>
+                    <?php echo nl2br(h($product_data['spec'])); ?>
 
                 </div>
 
@@ -556,11 +557,11 @@ if (isset($_GET["pid"])) {
                                 <div class="reviewMainBox">
                                     <div class="reviewSubBox">
                                         <div>
-                                            <div class="ui mini star rating" data-rating="<?php echo $review_data["stars"] ?>" data-max-rating="5"></div>
-                                            <span style="margin-left: 5px; font-size: 14px;"><?php echo $review_data["fname"] ?> <?php echo $review_data["lname"] ?></span>
+                                            <div class="ui mini star rating" data-rating="<?php echo h($review_data["stars"]) ?>" data-max-rating="5"></div>
+                                            <span style="margin-left: 5px; font-size: 14px;"><?php echo h($review_data["fname"]) ?> <?php echo h($review_data["lname"]) ?></span>
                                         </div>
                                         <div style="margin-top: 10px;">
-                                            <?php echo $review_data["review"] ?>
+                                            <?php echo h($review_data["review"]) ?>
                                         </div>
                                     </div>
                                 </div>
@@ -589,7 +590,7 @@ if (isset($_GET["pid"])) {
                     <div class="storeSecLayer">
                         <div>
                             <div style="font-size: 24px;">
-                                <?php echo $product_data['shop'] ?>
+                                <?php echo h($product_data['shop']) ?>
                             </div>
                             <?php
                             if (isset($_SESSION["u"])) {
@@ -598,21 +599,21 @@ if (isset($_GET["pid"])) {
                                 if ($follow_rs->num_rows == 0) {
                             ?>
                                     <div style="margin-top: 10px;">
-                                        <button id="follow" onclick="follow(<?php echo $product_data['shop_id'] ?>);" class="fred followbtn">Follow</button>
+                                        <button id="follow" onclick="follow(<?php echo h($product_data['shop_id']) ?>);" class="fred followbtn">Follow</button>
                                     </div>
 
                                 <?php
                                 } else if ($follow_rs->num_rows == 1) {
                                 ?>
                                     <div style="margin-top: 10px;">
-                                        <button id="follow" onclick="follow(<?php echo $product_data['shop_id'] ?>);" class="fred followbtn">Following</button>
+                                        <button id="follow" onclick="follow(<?php echo h($product_data['shop_id']) ?>);" class="fred followbtn">Following</button>
                                     </div>
                                 <?php
                                 }
                             } else {
                                 ?>
                                 <div style="margin-top: 10px;">
-                                    <button id="follow" onclick="follow(<?php echo $product_data['shop_id'] ?>);" class="fred followbtn">Follow</button>
+                                    <button id="follow" onclick="follow(<?php echo h($product_data['shop_id']) ?>);" class="fred followbtn">Follow</button>
                                 </div>
 
                             <?php
@@ -652,18 +653,18 @@ if (isset($_GET["pid"])) {
                                     <div style="margin-top: 10px;">
                                         <div class="customQues">
                                             <div class="quesName" style="color: rgb(6, 98, 236);">
-                                                <?php echo $question_data["fname"] ?> <?php echo $question_data["lname"] ?>
+                                                <?php echo h($question_data["fname"]) ?> <?php echo h($question_data["lname"]) ?>
                                             </div>
                                             <div class="Ques">
-                                                <?php echo $question_data["question"] ?>
+                                                <?php echo h($question_data["question"]) ?>
                                             </div>
                                         </div>
                                         <div class="sellerAns">
                                             <div class="quesName" style="color: orange;">
-                                                <?php echo $product_data['shop'] ?>
+                                                <?php echo h($product_data['shop']) ?>
                                             </div>
                                             <div class="Ques">
-                                                <?php echo $question_data["answer"] ?>
+                                                <?php echo h($question_data["answer"]) ?>
                                             </div>
                                         </div>
                                     </div>
@@ -673,10 +674,10 @@ if (isset($_GET["pid"])) {
                                     <div style="margin-top: 10px;">
                                         <div class="customQues" style="border-radius: 8px;">
                                             <div class="quesName" style="color: rgb(6, 98, 236);">
-                                                <?php echo $question_data["fname"] ?> <?php echo $question_data["lname"] ?>
+                                                <?php echo h($question_data["fname"]) ?> <?php echo h($question_data["lname"]) ?>
                                             </div>
                                             <div class="Ques">
-                                                <?php echo $question_data["question"] ?>
+                                                <?php echo h($question_data["question"]) ?>
                                             </div>
                                         </div>
                                     </div>
@@ -704,7 +705,7 @@ if (isset($_GET["pid"])) {
 
                     <div class="quesInput">
                         <input id="quesdata" type="text" class="quesfeild fred " placeholder="Type your question here...">
-                        <div id="sendbtn" class="sendBtn" onclick="send(<?php echo $product_data['id'] ?>,);">
+                        <div id="sendbtn" class="sendBtn" onclick="send(<?php echo h($product_data['id']) ?>,);">
                             <i class="telegram plane icon" style="transform: translateY(5px);"></i>
                         </div>
                     </div>
@@ -760,20 +761,20 @@ if (isset($_GET["pid"])) {
                             ?>
                                         <!--Available product-->
                                         <div class="col">
-                                            <div class="card" id="card<?php echo $smartPhone_data['id'] ?>" style="width: 16rem; cursor: pointer;">
-                                                <div class="cardpicbox" onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);">
-                                                    <img src="<?php echo $product_img_data["img_path"] ?>" class="card-img-top" alt="...">
+                                            <div class="card" id="card<?php echo h($smartPhone_data['id']) ?>" style="width: 16rem; cursor: pointer;">
+                                                <div class="cardpicbox" onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);">
+                                                    <img src="<?php echo h($product_img_data["img_path"]) ?>" class="card-img-top" alt="...">
                                                 </div>
                                                 <div class="card-body">
-                                                    <div class="twoLineBlock" onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);">
-                                                        <h5 class="card-title fred" style="font-weight: 500;"><?php echo $smartPhone_data["title"] ?></h5>
+                                                    <div class="twoLineBlock" onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);">
+                                                        <h5 class="card-title fred" style="font-weight: 500;"><?php echo h($smartPhone_data["title"]) ?></h5>
                                                     </div>
-                                                    <h6 onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);" class="card-title fred" style="font-size: 16px;">LKR <?php echo $smartPhone_data["price"] ?>.00</h6>
+                                                    <h6 onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);" class="card-title fred" style="font-size: 16px;">LKR <?php echo h($smartPhone_data["price"]) ?>.00</h6>
 
                                                     <div class="buycart">
-                                                        <div onclick="singleProductView(<?php echo $smartPhone_data['id'] ?>);">
-                                                            <div class="ui star rating" data-rating="<?php echo $overallRating ?>" data-max-rating="5"></div>
-                                                            <span>(<?php echo $total_reviews->num_rows ?>)</span>
+                                                        <div onclick="singleProductView(<?php echo h($smartPhone_data['id']) ?>);">
+                                                            <div class="ui star rating" data-rating="<?php echo h($overallRating) ?>" data-max-rating="5"></div>
+                                                            <span>(<?php echo h($total_reviews->num_rows) ?>)</span>
                                                         </div>
                                                         <div style="display: flex;">
                                                             <?php
@@ -782,37 +783,37 @@ if (isset($_GET["pid"])) {
 
                                                                 if ($user_wish_rs->num_rows == 0) {
                                                             ?>
-                                                                    <div id="offheart<?php echo $smartPhone_data['id'] ?>" class="charticon1 offheart<?php echo $smartPhone_data['id'] ?> d-flex" onclick="addToWish2(<?php echo $smartPhone_data['id'] ?>);">
+                                                                    <div id="offheart<?php echo h($smartPhone_data['id']) ?>" class="charticon1 offheart<?php echo h($smartPhone_data['id']) ?> d-flex" onclick="addToWish2(<?php echo h($smartPhone_data['id']) ?>);">
                                                                         <i class="fa-regular fa-heart"></i>
                                                                     </div>
-                                                                    <div id="onheart<?php echo $smartPhone_data['id'] ?>" class="charticon14 onheart<?php echo $smartPhone_data['id'] ?> d-none" onclick="addToWish2(<?php echo $smartPhone_data['id'] ?>);">
+                                                                    <div id="onheart<?php echo h($smartPhone_data['id']) ?>" class="charticon14 onheart<?php echo h($smartPhone_data['id']) ?> d-none" onclick="addToWish2(<?php echo h($smartPhone_data['id']) ?>);">
                                                                         <i class="fa-solid fa-heart"></i>
                                                                     </div>
                                                                 <?php
                                                                 } else if ($user_wish_rs->num_rows == 1) {
 
                                                                 ?>
-                                                                    <div id="offheart<?php echo $smartPhone_data['id'] ?>" class="charticon1 offheart<?php echo $smartPhone_data['id'] ?> d-none" onclick="addToWish2(<?php echo $smartPhone_data['id'] ?>);">
+                                                                    <div id="offheart<?php echo h($smartPhone_data['id']) ?>" class="charticon1 offheart<?php echo h($smartPhone_data['id']) ?> d-none" onclick="addToWish2(<?php echo h($smartPhone_data['id']) ?>);">
                                                                         <i class="fa-regular fa-heart"></i>
                                                                     </div>
-                                                                    <div id="onheart<?php echo $smartPhone_data['id'] ?>" class="charticon14 onheart<?php echo $smartPhone_data['id'] ?> d-flex" onclick="addToWish2(<?php echo $smartPhone_data['id'] ?>);">
+                                                                    <div id="onheart<?php echo h($smartPhone_data['id']) ?>" class="charticon14 onheart<?php echo h($smartPhone_data['id']) ?> d-flex" onclick="addToWish2(<?php echo h($smartPhone_data['id']) ?>);">
                                                                         <i class="fa-solid fa-heart"></i>
                                                                     </div>
                                                                 <?php
                                                                 }
                                                             } else {
                                                                 ?>
-                                                                <div id="offheart<?php echo $smartPhone_data['id'] ?>" class="charticon1 offheart<?php echo $smartPhone_data['id'] ?> d-flex" onclick="addToWish2(<?php echo $smartPhone_data['id'] ?>);">
+                                                                <div id="offheart<?php echo h($smartPhone_data['id']) ?>" class="charticon1 offheart<?php echo h($smartPhone_data['id']) ?> d-flex" onclick="addToWish2(<?php echo h($smartPhone_data['id']) ?>);">
                                                                     <i class="fa-regular fa-heart"></i>
                                                                 </div>
-                                                                <div id="onheart<?php echo $smartPhone_data['id'] ?>" class="charticon14 onheart<?php echo $smartPhone_data['id'] ?> d-none" onclick="addToWish2(<?php echo $smartPhone_data['id'] ?>);">
+                                                                <div id="onheart<?php echo h($smartPhone_data['id']) ?>" class="charticon14 onheart<?php echo h($smartPhone_data['id']) ?> d-none" onclick="addToWish2(<?php echo h($smartPhone_data['id']) ?>);">
                                                                     <i class="fa-solid fa-heart"></i>
                                                                 </div>
                                                             <?php
                                                             }
                                                             ?>
 
-                                                            <div id="cartbtn<?php echo $smartPhone_data['id'] ?>" class="charticon2" onclick="addToCart2(<?php echo $smartPhone_data['id'] ?>);">
+                                                            <div id="cartbtn<?php echo h($smartPhone_data['id']) ?>" class="charticon2" onclick="addToCart2(<?php echo h($smartPhone_data['id']) ?>);">
                                                                 <i class="fa-solid fa-cart-plus"></i>
                                                             </div>
                                                         </div>
@@ -881,7 +882,7 @@ if (isset($_GET["pid"])) {
                             <div class="mb-3 row">
                                 <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
                                 <div class="col-sm-10">
-                                    <input type="text" readonly class="form-control-plaintext" value="<?php echo $_SESSION["u"]["email"] ?>">
+                                    <input type="text" readonly class="form-control-plaintext" value="<?php echo h($_SESSION["u"]["email"]) ?>">
                                 </div>
                             </div>
                             <div class="mb-3 row">

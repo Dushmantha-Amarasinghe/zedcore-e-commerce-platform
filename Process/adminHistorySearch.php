@@ -59,7 +59,7 @@ if (isset($_SESSION["admin"])) {
 
                             <tr>
                                 <td style="min-width: 80px; pointer-events: none;">
-                                    <center><?php echo $total_product_data['invoice_id'] ?></center>
+                                    <center><?php echo h($total_product_data['invoice_id']) ?></center>
                                 </td>
                                 <td style="min-width: 290px;">
                                     <?php
@@ -74,15 +74,15 @@ if (isset($_SESSION["admin"])) {
                                     }
                                     ?>
                                     <div style="display: flex; align-items: center; align-content: center;  pointer-events: none;">
-                                        <img src="<?php echo $img; ?>">
-                                        <p style="margin-left: 10px;"><?php echo $user_img['fname'] ?> <?php echo $user_img['lname'] ?></p>
+                                        <img src="<?php echo h($img); ?>">
+                                        <p style="margin-left: 10px;"><?php echo h($user_img['fname']) ?> <?php echo h($user_img['lname']) ?></p>
                                     </div>
 
                                 </td>
                                 <td style="min-width: 300px;">
                                     <div style="display: flex; align-items: center; align-content: center;  pointer-events: none;">
-                                        <img src="<?php echo $product_img_data["img_path"] ?>" style="border-radius: 0px; object-fit: contain;">
-                                        <p style="margin-left: 10px;"><?php echo $total_product_data['title'] ?></p>
+                                        <img src="<?php echo h($product_img_data["img_path"]) ?>" style="border-radius: 0px; object-fit: contain;">
+                                        <p style="margin-left: 10px;"><?php echo h($total_product_data['title']) ?></p>
                                     </div>
                                 </td>
                                 <td style="min-width: 250px;">
@@ -95,18 +95,18 @@ if (isset($_SESSION["admin"])) {
                                     }
                                     ?>
                                     <div style="display: flex; align-items: center; align-content: center; pointer-events: none;">
-                                        <img src="<?php echo $imgshop; ?>">
-                                        <p style="margin-left: 10px;"><?php echo $shop["shop_name"]; ?></p>
+                                        <img src="<?php echo h($imgshop); ?>">
+                                        <p style="margin-left: 10px;"><?php echo h($shop["shop_name"]); ?></p>
                                     </div>
                                 </td>
 
-                                <td style="min-width: 100px; pointer-events: none;"><?php echo $product_add_date['0'] ?></td>
+                                <td style="min-width: 100px; pointer-events: none;"><?php echo h($product_add_date['0']) ?></td>
                                 <td style="min-width: 80px; pointer-events: none;">
-                                    <center><?php echo $total_product_data['in_qty'] ?></center>
+                                    <center><?php echo h($total_product_data['in_qty']) ?></center>
                                 </td>
-                                <td style="min-width: 100px; pointer-events: none;">LKR <?php echo $total_product_data['total'] ?>.00</td>
+                                <td style="min-width: 100px; pointer-events: none;">LKR <?php echo h($total_product_data['total']) ?>.00</td>
                                 <td style="min-width: 120px; pointer-events: none;">
-                                    <?php echo $total_product_data['order_id'] ?>
+                                    <?php echo h($total_product_data['order_id']) ?>
                                 </td>
                             </tr>
 

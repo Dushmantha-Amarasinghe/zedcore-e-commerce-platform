@@ -62,11 +62,11 @@ include "Process/connection.php";
                     <div class="signin" id="signin">
                         <div class="si-text-input">
                             <i class="ri-user-fill"></i>
-                            <input type="email" placeholder="Email" id="email2" value="<?php echo $email; ?>">
+                            <input type="email" placeholder="Email" id="email2" value="<?php echo h($email); ?>">
                         </div>
                         <div class="si-text-inputpw">
                             <i class="ri-lock-fill"></i>
-                            <input type="password" placeholder="Password" id="password2" value="<?php echo $password; ?>">
+                            <input type="password" placeholder="Password" id="password2" value="<?php echo h($password); ?>">
                             <i id="pwicon" class="ri-eye-fill wht pw"></i>
                         </div>
                         <label class="remem-txt">
@@ -114,8 +114,8 @@ include "Process/connection.php";
                                 ?>
 
 
-                                    <option class="option" value="<?php echo $data["gender_id"]; ?>">
-                                        <?php echo $data["gender_name"]; ?></option>
+                                    <option class="option" value="<?php echo h($data["gender_id"]); ?>">
+                                        <?php echo h($data["gender_name"]); ?></option>
                                 <?php
                                 }
                                 ?>

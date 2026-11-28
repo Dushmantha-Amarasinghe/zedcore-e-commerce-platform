@@ -17,7 +17,7 @@ if (isset($_GET["pid"])) {
 ?>
         <i class="close icon"></i>
         <div class="header">
-            <?php echo $user_data["fname"]; ?> <?php echo $user_data["lname"]; ?>
+            <?php echo h($user_data["fname"]); ?> <?php echo h($user_data["lname"]); ?>
         </div>
         <?php
         if (!empty($user_data['img'])) {
@@ -46,29 +46,29 @@ if (isset($_GET["pid"])) {
         ?>
         <div class="image content">
             <div class="ui medium image">
-                <img src="<?php echo $img; ?>">
+                <img src="<?php echo h($img); ?>">
             </div>
             <div class="description">
                 <div class="modeldescrip">
-                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Name : </span><span style="font-size: 18px;"><?php echo $user_data["fname"]; ?> <?php echo $user_data["lname"]; ?></span>
+                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Name : </span><span style="font-size: 18px;"><?php echo h($user_data["fname"]); ?> <?php echo h($user_data["lname"]); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Gender : </span><span style="font-size: 18px;"><?php echo $gender; ?></span>
+                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Gender : </span><span style="font-size: 18px;"><?php echo h($gender); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Email : </span><span style="font-size: 18px;"><?php echo $user_data["email"]; ?></span>
+                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Email : </span><span style="font-size: 18px;"><?php echo h($user_data["email"]); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span style="font-size: 20px; font-weight: 500;">Mobile : </span><span style="font-size: 18px;"><?php echo $user_data["mobile"]; ?></span>
+                    <span style="font-size: 20px; font-weight: 500;">Mobile : </span><span style="font-size: 18px;"><?php echo h($user_data["mobile"]); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span style="font-size: 20px; font-weight: 500;">Joined Date : </span><span style="font-size: 18px;"><?php echo $joined_date["0"]; ?></span>
+                    <span style="font-size: 20px; font-weight: 500;">Joined Date : </span><span style="font-size: 18px;"><?php echo h($joined_date["0"]); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span style="font-size: 20px; font-weight: 500;">Number of purchased items : </span><span style="font-size: 18px;"><?php echo $sold; ?></span>
+                    <span style="font-size: 20px; font-weight: 500;">Number of purchased items : </span><span style="font-size: 18px;"><?php echo h($sold); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span style="font-size: 20px; font-weight: 500;">Sell Approval : </span><span style="font-size: 18px;"><?php echo $sell; ?></span>
+                    <span style="font-size: 20px; font-weight: 500;">Sell Approval : </span><span style="font-size: 18px;"><?php echo h($sell); ?></span>
                 </div>
             </div>
         </div>

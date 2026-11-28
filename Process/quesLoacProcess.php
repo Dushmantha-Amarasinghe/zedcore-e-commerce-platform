@@ -13,18 +13,18 @@ if ($question_rs->num_rows > 0) {
             <div style="margin-top: 10px;">
                 <div class="customQues">
                     <div class="quesName" style="color: rgb(6, 98, 236);">
-                        <?php echo $question_data["fname"] ?> <?php echo $question_data["lname"] ?>
+                        <?php echo h($question_data["fname"]) ?> <?php echo h($question_data["lname"]) ?>
                     </div>
                     <div class="Ques">
-                        <?php echo $question_data["question"] ?>
+                        <?php echo h($question_data["question"]) ?>
                     </div>
                 </div>
                 <div class="sellerAns">
                     <div class="quesName" style="color: orange;">
-                        <?php echo $question_data['shop_name'] ?>
+                        <?php echo h($question_data['shop_name']) ?>
                     </div>
                     <div class="Ques">
-                        <?php echo $question_data["answer"] ?>
+                        <?php echo h($question_data["answer"]) ?>
                     </div>
                 </div>
             </div>
@@ -34,10 +34,10 @@ if ($question_rs->num_rows > 0) {
             <div style="margin-top: 10px;">
                 <div class="customQues" style="border-radius: 8px;">
                     <div class="quesName" style="color: rgb(6, 98, 236);">
-                        <?php echo $question_data["fname"] ?> <?php echo $question_data["lname"] ?>
+                        <?php echo h($question_data["fname"]) ?> <?php echo h($question_data["lname"]) ?>
                     </div>
                     <div class="Ques">
-                        <?php echo $question_data["question"] ?>
+                        <?php echo h($question_data["question"]) ?>
                     </div>
                 </div>
             </div>

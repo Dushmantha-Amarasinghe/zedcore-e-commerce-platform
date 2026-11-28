@@ -9,7 +9,7 @@ if (isset($_SESSION["u"])) {
     $sender = $_SESSION["u"]["email"];
 
     if (!empty($sender)) {
-        $admin_rs = Database::search("SELECT * FROM `admin` WHERE `admin_email` = 'admin.email@gmail.com'");
+        $admin_rs = Database::searchP("SELECT * FROM `admin` WHERE `admin_email` = ?", "s", [Database::config()["support_email"]]);
         $admin = $admin_rs->fetch_assoc();
         $msg_rs = Database::searchP("SELECT * FROM `msgadmin` WHERE `sender` = ? AND `receiver` = ? OR `sender` = ? AND `receiver` = ? ORDER BY `date` ASC", "ssss", [$sender, $admin["admin_email"], $admin["admin_email"], $sender]);
 
@@ -20,7 +20,7 @@ if (isset($_SESSION["u"])) {
 ?>
                     <div class="sendMsgBox">
                         <div class="sendMsg">
-                            <?php echo $msg["content"] ?>
+                            <?php echo h($msg["content"]) ?>
                         </div>
                     </div>
                 <?php
@@ -28,7 +28,7 @@ if (isset($_SESSION["u"])) {
                 ?>
                     <div class="recMsgBox">
                         <div class="recMsg">
-                            <?php echo $msg["content"] ?>
+                            <?php echo h($msg["content"]) ?>
                         </div>
                     </div>
             <?php
@@ -66,11 +66,11 @@ if (isset($_SESSION["u"])) {
                 </div>
                 <div style="position: absolute; display: flex; align-items: center; right: 0;">
                     <div class="ChatName">
-                        <?php echo $user["fname"] ?>
-                       <h5><?php echo $user["email"] ?></h5>
+                        <?php echo h($user["fname"]) ?>
+                       <h5><?php echo h($user["email"]) ?></h5>
                     </div>
                     <div class="chatImg">
-                        <img src="<?php echo $img ?>" alt="">
+                        <img src="<?php echo h($img) ?>" alt="">
                     </div>
                 </div>
             </div>
@@ -85,7 +85,7 @@ if (isset($_SESSION["u"])) {
                 ?>
                         <div class="sendMsgBox">
                             <div class="sendMsg">
-                                <?php echo $msg["content"] ?>
+                                <?php echo h($msg["content"]) ?>
                             </div>
                         </div>
 
@@ -94,7 +94,7 @@ if (isset($_SESSION["u"])) {
                     ?>
                         <div class="recMsgBox">
                             <div class="recMsg">
-                                <?php echo $msg["content"] ?>
+                                <?php echo h($msg["content"]) ?>
 
                             </div>
                         </div>
@@ -107,7 +107,7 @@ if (isset($_SESSION["u"])) {
 
             <div class="inputArea">
                 <input type="text fred" placeholder="Type Here" name="" id="typedTxt">
-                <button class="sendBtn" onclick="SendMsg(<?php echo $user['id'] ?>);">
+                <button class="sendBtn" onclick="SendMsg(<?php echo h($user['id']) ?>);">
                     <i class='bx bxs-send'></i>
                 </button>
             </div>

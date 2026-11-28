@@ -19,35 +19,35 @@ if (isset($_GET["pid"])) {
 ?>
         <i class="close icon"></i>
         <div class="header">
-            <?php echo $product_data["title"]; ?>
+            <?php echo h($product_data["title"]); ?>
         </div>
         <?php
         ?>
         <div class="image content">
             <div class="ui medium image">
-                <img src="<?php echo $product_img["img_path"] ?>">
+                <img src="<?php echo h($product_img["img_path"]) ?>">
             </div>
             <div class="description">
                 <div class="modeldescrip">
-                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Name : </span><span style="font-size: 18px;"><?php echo $product_data["title"] ?></span>
+                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Name : </span><span style="font-size: 18px;"><?php echo h($product_data["title"]) ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Category : </span><span style="font-size: 18px;"><?php echo $product_data["cat_name"]; ?></span>
+                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Category : </span><span style="font-size: 18px;"><?php echo h($product_data["cat_name"]); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Brand : </span><span style="font-size: 18px;"><?php echo $product_data["brand_name"]; ?></span>
+                    <span class="outfit" style="font-size: 20px; font-weight: 500;">Brand : </span><span style="font-size: 18px;"><?php echo h($product_data["brand_name"]); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span style="font-size: 20px; font-weight: 500;">model : </span><span style="font-size: 18px;"><?php echo $product_data["model_name"]; ?></span>
+                    <span style="font-size: 20px; font-weight: 500;">model : </span><span style="font-size: 18px;"><?php echo h($product_data["model_name"]); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span style="font-size: 20px; font-weight: 500;">Product added Date : </span><span style="font-size: 18px;"><?php echo $added_date["0"]; ?></span>
+                    <span style="font-size: 20px; font-weight: 500;">Product added Date : </span><span style="font-size: 18px;"><?php echo h($added_date["0"]); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span style="font-size: 20px; font-weight: 500;">Shop : </span><span style="font-size: 18px;"><?php echo $product_data["shop_name"]; ?></span>
+                    <span style="font-size: 20px; font-weight: 500;">Shop : </span><span style="font-size: 18px;"><?php echo h($product_data["shop_name"]); ?></span>
                 </div>
                 <div class="modeldescrip">
-                    <span style="font-size: 20px; font-weight: 500;">Price : </span><span style="font-size: 18px; color: red;">LKR <?php echo $product_data["price"]; ?>.00</span>
+                    <span style="font-size: 20px; font-weight: 500;">Price : </span><span style="font-size: 18px; color: red;">LKR <?php echo h($product_data["price"]); ?>.00</span>
                 </div>
             </div>
         </div>

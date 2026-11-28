@@ -55,7 +55,7 @@ if (isset($_SESSION["admin"])) {
 
                             <tr>
                                 <td style="min-width: 80px;">
-                                    <center><?php echo $total_product_data['invoice_id'] ?></center>
+                                    <center><?php echo h($total_product_data['invoice_id']) ?></center>
                                 </td>
                                 <td style="min-width: 290px;">
                                     <?php
@@ -70,40 +70,40 @@ if (isset($_SESSION["admin"])) {
                                     }
                                     ?>
                                     <div style="display: flex; align-items: center; align-content: center;">
-                                        <img src="<?php echo $img; ?>">
-                                        <p style="margin-left: 10px;"><?php echo $user_img['fname'] ?> <?php echo $user_img['lname'] ?></p>
+                                        <img src="<?php echo h($img); ?>">
+                                        <p style="margin-left: 10px;"><?php echo h($user_img['fname']) ?> <?php echo h($user_img['lname']) ?></p>
                                     </div>
 
                                 </td>
                                 <td style="min-width: 300px;">
                                     <div style="display: flex; align-items: center; align-content: center;">
-                                        <img src="<?php echo $product_img_data["img_path"] ?>" style="border-radius: 0px; object-fit: contain;">
-                                        <p style="margin-left: 10px;"><?php echo $total_product_data['title'] ?></p>
+                                        <img src="<?php echo h($product_img_data["img_path"]) ?>" style="border-radius: 0px; object-fit: contain;">
+                                        <p style="margin-left: 10px;"><?php echo h($total_product_data['title']) ?></p>
                                     </div>
                                 </td>
-                                <td style="min-width: 100px;">LKR <?php echo $total_product_data['total'] ?>.00</td>
-                                <td style="min-width: 100px;"><?php echo $product_add_date['0'] ?></td>
+                                <td style="min-width: 100px;">LKR <?php echo h($total_product_data['total']) ?>.00</td>
+                                <td style="min-width: 100px;"><?php echo h($product_add_date['0']) ?></td>
                                 <td style="min-width: 120px; pointer-events: none;">
-                                    <?php echo $total_product_data['order_id'] ?>
+                                    <?php echo h($total_product_data['order_id']) ?>
                                 </td>
                                 <td>
                                     <?php
                                     if ($total_product_data["status"] == 0) {
                                     ?>
-                                        <button id="orderstatus<?php echo $total_product_data['invoice_id'] ?>" class="ui yellow button" style="width: 120px;" onclick="changeOrderStatus(<?php echo $total_product_data['invoice_id'] ?>);">Placed</button>
+                                        <button id="orderstatus<?php echo h($total_product_data['invoice_id']) ?>" class="ui yellow button" style="width: 120px;" onclick="changeOrderStatus(<?php echo h($total_product_data['invoice_id']) ?>);">Placed</button>
                                     <?php
                                     } else if ($total_product_data["status"] == 1) {
                                     ?>
-                                        <button id="orderstatus<?php echo $total_product_data['invoice_id'] ?>" class="ui orange button" style="width: 120px;" onclick="changeOrderStatus(<?php echo $total_product_data['invoice_id'] ?>);">Packed</button>
+                                        <button id="orderstatus<?php echo h($total_product_data['invoice_id']) ?>" class="ui orange button" style="width: 120px;" onclick="changeOrderStatus(<?php echo h($total_product_data['invoice_id']) ?>);">Packed</button>
                                     <?php
 
                                     } else if ($total_product_data["status"] == 2) {
                                     ?>
-                                        <button id="orderstatus<?php echo $total_product_data['invoice_id'] ?>" class="ui olive button" style="width: 120px;" onclick="changeOrderStatus(<?php echo $total_product_data['invoice_id'] ?>);">Dispatched</button>
+                                        <button id="orderstatus<?php echo h($total_product_data['invoice_id']) ?>" class="ui olive button" style="width: 120px;" onclick="changeOrderStatus(<?php echo h($total_product_data['invoice_id']) ?>);">Dispatched</button>
                                     <?php
                                     } else if ($total_product_data["status"] == 3) {
                                     ?>
-                                        <button id="orderstatus<?php echo $total_product_data['invoice_id'] ?>" class="ui green button" style="width: 120px;" onclick="changeOrderStatus(<?php echo $total_product_data['invoice_id'] ?>);">delivered</button>
+                                        <button id="orderstatus<?php echo h($total_product_data['invoice_id']) ?>" class="ui green button" style="width: 120px;" onclick="changeOrderStatus(<?php echo h($total_product_data['invoice_id']) ?>);">delivered</button>
                                     <?php
                                     }
                                     ?>

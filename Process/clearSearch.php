@@ -2,6 +2,7 @@
 
 
     <?php
+require_once __DIR__ . "/helpers.php";
 
 
 
@@ -44,25 +45,25 @@
                         <div class="column" style="padding-bottom: 20px; padding-left:20px;">
                             <div class="ui card">
                                 <div class="image" style="background-color: white;">
-                                    <img class="img-box" src="<?php echo $product_img_data["img_path"] ?>" style="height: 200px; object-fit: contain;">
+                                    <img class="img-box" src="<?php echo h($product_img_data["img_path"]) ?>" style="height: 200px; object-fit: contain;">
                                 </div>
                                 <div class="content">
-                                    <span class=" fontSize1"><?php echo $user_product_data["title"]; ?></span>
+                                    <span class=" fontSize1"><?php echo h($user_product_data["title"]); ?></span>
                                     <div class="meta">
                                         <?php
                                         $date_rs = Database::searchP("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = ?;", "s", [$user_product_data["id"]]);
                                         $date = $date_rs->fetch_assoc();
                                         ?>
-                                        <span class="date fontSize2">Added on <?php echo $date["dateonly"] ?></span>
+                                        <span class="date fontSize2">Added on <?php echo h($date["dateonly"]) ?></span>
                                     </div>
                                     <div class="fontSize3">
-                                        Rs <?php echo $user_product_data["price"]; ?>.00
+                                        Rs <?php echo h($user_product_data["price"]); ?>.00
                                     </div>
 
                                 </div>
                                 <div class="extra content" style="padding: 0px; height:80px;">
-                                    <button onclick="changeStatus(<?php echo $user_product_data['id']; ?>);" class="ui green button updateBtn" style="border-radius: 0px;">Activated</button>
-                                    <button onclick="updatebtn(<?php echo $user_product_data['id']; ?>);" class="updateBtn">Update</button>
+                                    <button onclick="changeStatus(<?php echo h($user_product_data['id']); ?>);" class="ui green button updateBtn" style="border-radius: 0px;">Activated</button>
+                                    <button onclick="updatebtn(<?php echo h($user_product_data['id']); ?>);" class="updateBtn">Update</button>
 
                                 </div>
                             </div>
@@ -76,25 +77,25 @@
                         <div class="column" style="padding-bottom: 20px; padding-left:20px;">
                             <div class="ui card">
                                 <div class="image" style="background-color: white;">
-                                    <img src="<?php echo $product_img_data["img_path"] ?>" style="opacity: 0.6; height: 200px; object-fit: contain;">
+                                    <img src="<?php echo h($product_img_data["img_path"]) ?>" style="opacity: 0.6; height: 200px; object-fit: contain;">
                                 </div>
                                 <div class="content">
-                                    <span class=" fontSize1" style="color: rgb(151, 151, 151);"><?php echo $user_product_data["title"]; ?></span>
+                                    <span class=" fontSize1" style="color: rgb(151, 151, 151);"><?php echo h($user_product_data["title"]); ?></span>
                                     <div class="meta">
                                         <?php
                                         $date_rs = Database::searchP("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = ?;", "s", [$user_product_data["id"]]);
                                         $date = $date_rs->fetch_assoc();
                                         ?>
-                                        <span class="date fontSize2">Added on <?php echo $date["dateonly"] ?></span>
+                                        <span class="date fontSize2">Added on <?php echo h($date["dateonly"]) ?></span>
                                     </div>
                                     <div class="fontSize3" style="color: rgb(124, 124, 124);">
-                                        Rs <?php echo $user_product_data["price"]; ?>.00
+                                        Rs <?php echo h($user_product_data["price"]); ?>.00
                                     </div>
 
                                 </div>
                                 <div class="extra content" style="padding: 0px; height:80px;">
-                                    <button onclick="changeStatus(<?php echo $user_product_data['id']; ?>);" class="ui red button updateBtn" style="border-radius: 0px;">Deactivated</button>
-                                    <button onclick="updatebtn(<?php echo $user_product_data['id']; ?>);" class="updateBtn">Update</button>
+                                    <button onclick="changeStatus(<?php echo h($user_product_data['id']); ?>);" class="ui red button updateBtn" style="border-radius: 0px;">Deactivated</button>
+                                    <button onclick="updatebtn(<?php echo h($user_product_data['id']); ?>);" class="updateBtn">Update</button>
 
                                 </div>
                             </div>
@@ -110,19 +111,19 @@
                     <div class="column" style="padding-bottom: 20px; padding-left:20px;">
                         <div class="ui card">
                             <div class="image" style="background-color: white;">
-                                <img src="<?php echo $product_img_data["img_path"] ?>" style="opacity: 0.6; height: 200px; object-fit: contain;">
+                                <img src="<?php echo h($product_img_data["img_path"]) ?>" style="opacity: 0.6; height: 200px; object-fit: contain;">
                             </div>
                             <div class="content">
-                                <span class=" fontSize1" style="color: rgb(151, 151, 151);"><?php echo $user_product_data["title"]; ?></span>
+                                <span class=" fontSize1" style="color: rgb(151, 151, 151);"><?php echo h($user_product_data["title"]); ?></span>
                                 <div class="meta">
                                     <?php
                                     $date_rs = Database::searchP("SELECT DATE(datetime_added) AS dateonly FROM `product` WHERE `id` = ?;", "s", [$user_product_data["id"]]);
                                     $date = $date_rs->fetch_assoc();
                                     ?>
-                                    <span class="date fontSize2">Added on <?php echo $date["dateonly"] ?></span>
+                                    <span class="date fontSize2">Added on <?php echo h($date["dateonly"]) ?></span>
                                 </div>
                                 <div class="fontSize3" style="color: rgb(124, 124, 124);">
-                                    Rs <?php echo $user_product_data["price"]; ?>.00
+                                    Rs <?php echo h($user_product_data["price"]); ?>.00
                                 </div>
 
                             </div>

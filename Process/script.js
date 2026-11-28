@@ -115,7 +115,7 @@ function signin() {
         setTimeout(function () {
           showAlert(
             "You have been Blocked!",
-            "Zedcore has blocked you from using this application. If you think this is a mistake, feel free to contact Zedcore support team. fstwhatsapp@gmail.com",
+            "Zedcore has blocked you from using this application. If you think this is a mistake, feel free to contact Zedcore support team.",
             "error"
           );
         }, 300);

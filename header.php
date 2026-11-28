@@ -273,10 +273,10 @@ include "Process/connection.php";
                 <div class="profilebox" id="profilebox" onclick="showMenu();">
 
                     <div class="profilenm">
-                        <b>Hi,</b>&nbsp;<?php echo $user_full_details["fname"];  ?>
+                        <b>Hi,</b>&nbsp;<?php echo h($user_full_details["fname"]);  ?>
                     </div>
                     <div class="profile">
-                        <img src="<?php echo $img; ?>" alt="" id="profileImg">
+                        <img src="<?php echo h($img); ?>" alt="" id="profileImg">
                     </div>
 
                 </div>
@@ -312,11 +312,11 @@ include "Process/connection.php";
             <div class="menupop menuclose" id="menupop">
                 <div class="menuprofile">
                     <div class="menuimg">
-                        <img src="<?php echo $img ?>" alt="">
+                        <img src="<?php echo h($img) ?>" alt="">
                     </div>
                     <div class="menuNm">
-                        <span class="name"><?php echo $user_full_details["fname"] ?> <?php echo $user_full_details["lname"] ?></span>
-                        <span class="email"><?php echo $user_full_details["email"] ?> </span>
+                        <span class="name"><?php echo h($user_full_details["fname"]) ?> <?php echo h($user_full_details["lname"]) ?></span>
+                        <span class="email"><?php echo h($user_full_details["email"]) ?> </span>
                     </div>
                 </div>
                 <div class="menuAccSet" id="accSet" onclick="window.location = 'accset.php'">

@@ -15,7 +15,7 @@ if ($all_product_rs->num_rows > 0) {
 
 
 ?>
-        <div class="result" onclick="choseProd(<?php echo $all_product_data['id'] ?>);"><?php echo $all_product_data["title"] ?></div>
+        <div class="result" onclick="choseProd(<?php echo h($all_product_data['id']) ?>);"><?php echo h($all_product_data["title"]) ?></div>
     <?php
     }
 } else {

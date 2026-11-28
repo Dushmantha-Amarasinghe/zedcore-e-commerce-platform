@@ -20,7 +20,7 @@ if (isset($_SESSION["u"])) {
 ?>
                     <div class="sendMsgBox">
                         <div class="sendMsg">
-                            <?php echo $msg["content"] ?>
+                            <?php echo h($msg["content"]) ?>
                         </div>
                     </div>
 
@@ -29,7 +29,7 @@ if (isset($_SESSION["u"])) {
                 ?>
                     <div class="recMsgBox">
                         <div class="recMsg">
-                            <?php echo $msg["content"] ?>
+                            <?php echo h($msg["content"]) ?>
 
                         </div>
                     </div>
@@ -60,7 +60,7 @@ if (isset($_SESSION["u"])) {
                 ?>
                         <div class="sendMsgBox">
                             <div class="sendMsg">
-                                <?php echo $msg["content"] ?>
+                                <?php echo h($msg["content"]) ?>
                             </div>
                         </div>
 
@@ -69,7 +69,7 @@ if (isset($_SESSION["u"])) {
                     ?>
                         <div class="recMsgBox">
                             <div class="recMsg">
-                                <?php echo $msg["content"] ?>
+                                <?php echo h($msg["content"]) ?>
 
                             </div>
                         </div>
